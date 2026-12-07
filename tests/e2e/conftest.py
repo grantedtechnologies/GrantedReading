@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -387,7 +388,10 @@ def base_url(e2e_env):
 @pytest.fixture
 def unique_email(run_id, request) -> str:
     suffix = uuid.uuid4().hex[:6]
-    return f"e2e+{run_id}-{request.node.name[:20]}-{suffix}@granted.test"
+    # Playwright parametrizes as name[chromium]; "[" is invalid in email local-parts
+    # and HTML5 type=email blocks submit with no JS error.
+    safe_name = re.sub(r"[^A-Za-z0-9._+-]+", "-", request.node.name)[:24].strip("-")
+    return f"e2e+{run_id}-{safe_name}-{suffix}@granted.test"
 
 
 @pytest.fixture

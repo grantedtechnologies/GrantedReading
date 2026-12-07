@@ -194,6 +194,7 @@ def test_generate_persists_initial_version(monkeypatch):
             {"final": {"estimated_grade": 3}},
             False,
             None,
+            None,
         )
 
     def fake_insert(teacher_id, generation_id, record, store_pdf=None):

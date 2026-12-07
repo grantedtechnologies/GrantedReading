@@ -85,6 +85,49 @@ def subscription_created_event(
     }
 
 
+def subscription_deleted_event(
+    *,
+    teacher_id: int,
+    customer_id: str = "cus_e2e_test",
+    subscription_id: str | None = None,
+    price_id: str | None = None,
+    event_id: str | None = None,
+) -> dict[str, Any]:
+    """Signed-shaped payload for customer.subscription.deleted (local cancel)."""
+    price_id = price_id or (os.getenv("STRIPE_PRICE_ID") or "price_e2e")
+    now = int(time.time())
+    subscription_id = subscription_id or f"sub_e2e_{teacher_id}_{now}"
+    return {
+        "id": event_id or f"evt_e2e_del_{teacher_id}_{now}",
+        "object": "event",
+        "type": "customer.subscription.deleted",
+        "data": {
+            "object": {
+                "id": subscription_id,
+                "object": "subscription",
+                "customer": customer_id,
+                "status": "canceled",
+                "created": now - 100,
+                "ended_at": now,
+                "canceled_at": now,
+                "current_period_end": now,
+                "metadata": {"teacherid": str(teacher_id)},
+                "items": {
+                    "data": [
+                        {
+                            "current_period_end": now,
+                            "price": {
+                                "id": price_id,
+                                "unit_amount": 599,
+                            },
+                        }
+                    ]
+                },
+            }
+        },
+    }
+
+
 def post_signed_event(base_url: str, event: dict[str, Any]):
     body = json.dumps(event, separators=(",", ":")).encode("utf-8")
     return requests.post(
@@ -93,6 +136,15 @@ def post_signed_event(base_url: str, event: dict[str, Any]):
         headers=signed_headers(body),
         timeout=20,
     )
+
+
+def create_test_customer(email: str) -> str:
+    """Create a real Stripe test-mode customer (needed for Billing Portal)."""
+    client = stripe.StripeClient(stripe_secret())
+    customer = client.v1.customers.create(
+        params={"email": email, "metadata": {"granted_e2e": "1"}},
+    )
+    return customer.id
 
 
 def cleanup_stripe_customer(customer_id: str | None) -> None:

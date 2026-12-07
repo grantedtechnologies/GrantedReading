@@ -367,33 +367,33 @@
   <section class="card">
     <h2>Your profile</h2>
     <p class="hint">Email and password stay the same here.</p>
-    <form id="profile-form">
+    <form id="profile-form" data-testid="account-profile-form">
       <div class="row">
         <div class="field">
           <label for="first-name">First name</label>
-          <input id="first-name" name="first_name" autocomplete="given-name" />
+          <input id="first-name" name="first_name" autocomplete="given-name" data-testid="account-first-name" />
         </div>
         <div class="field">
           <label for="last-name">Last name</label>
-          <input id="last-name" name="last_name" autocomplete="family-name" />
+          <input id="last-name" name="last_name" autocomplete="family-name" data-testid="account-last-name" />
         </div>
         <div class="field">
           <label for="school">School</label>
-          <input id="school" name="school" autocomplete="organization" />
+          <input id="school" name="school" autocomplete="organization" data-testid="account-school" />
         </div>
         <div class="field">
           <label for="country">Country</label>
-          <input id="country" name="country" value="United States" disabled />
+          <input id="country" name="country" value="United States" disabled data-testid="account-country" />
         </div>
         <div class="field">
           <label for="state">State</label>
-          <select id="state" name="state" autocomplete="address-level1">
+          <select id="state" name="state" autocomplete="address-level1" data-testid="account-state">
             <option value="">Select a state</option>
           </select>
         </div>
         <div class="field">
           <label for="city">City</label>
-          <select id="city" name="city" autocomplete="address-level2">
+          <select id="city" name="city" autocomplete="address-level2" data-testid="account-city">
             <option value="">Select a city</option>
           </select>
         </div>
@@ -401,23 +401,23 @@
       <div id="place-manual">
         <div class="field">
           <label for="district">District <span class="optional">(optional)</span></label>
-          <input id="district" name="district" autocomplete="off" />
+          <input id="district" name="district" autocomplete="off" data-testid="account-district" />
           <select id="district-list" class="district-list hidden" size="6"></select>
           <p class="place-note" id="place-note"></p>
         </div>
       </div>
       <div class="field">
         <label for="email">Email</label>
-        <input id="email" type="email" disabled />
+        <input id="email" type="email" disabled data-testid="account-email" />
       </div>
-      <button class="submit" type="submit">Save profile</button>
-      <div class="status" id="profile-status"></div>
+      <button class="submit" type="submit" data-testid="account-profile-save">Save profile</button>
+      <div class="status" id="profile-status" data-testid="account-profile-status"></div>
     </form>
   </section>
 
   <section class="card" id="billing-card" hidden data-testid="billing-card">
     <h2>Plan</h2>
-    <p class="hint" id="billing-hint">Switch plans anytime. Pro is billed on Stripe.</p>
+    <p class="hint" id="billing-hint" data-testid="billing-hint">Switch plans anytime. Pro is billed on Stripe.</p>
     <div class="plan-grid">
       <button type="button" class="plan-card" id="plan-standard" data-testid="account-plan-standard">
         <div class="plan-name">Standard</div>
@@ -428,16 +428,16 @@
         <div class="plan-price" id="plan-pro-price">$5.99 · unlimited worksheets</div>
       </button>
     </div>
-    <div id="pilot-panel" class="pilot-callout" hidden>
+    <div id="pilot-panel" class="pilot-callout" hidden data-testid="pilot-panel">
       <div class="pilot-callout-label">Your pilot</div>
-      <div class="pilot-callout-title" id="pilot-title"></div>
+      <div class="pilot-callout-title" id="pilot-title" data-testid="pilot-title"></div>
       <p class="pilot-callout-meta" id="pilot-hint"></p>
     </div>
     <div class="field" id="pilot-redeem">
       <label for="pilot-code">Pilot code</label>
       <div class="row">
-        <input id="pilot-code" type="text" autocomplete="off" placeholder="School pilot code" />
-        <button class="submit" type="button" id="pilot-redeem-btn">Redeem &amp; pay</button>
+        <input id="pilot-code" type="text" autocomplete="off" placeholder="School pilot code" data-testid="account-pilot-code" />
+        <button class="submit" type="button" id="pilot-redeem-btn" data-testid="account-pilot-redeem">Redeem &amp; pay</button>
       </div>
       <p class="hint" id="pilot-redeem-hint">Redeems pilot access, then opens Stripe Checkout so you can enter that same code for 100% off Pro.</p>
     </div>

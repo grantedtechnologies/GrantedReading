@@ -85,14 +85,16 @@ def test_downloaded_versions_match_the_previous_counts_and_order():
             other["sheetid"],
         ]
         with db.engine.begin() as conn:
+            # Far-future timestamps so leftover seed-teacher downloads from
+            # earlier local/e2e runs cannot sort ahead of these rows.
             conn.execute(
                 text(
                     """
                     INSERT INTO downloads (versionid, downloadedAt, format) VALUES
-                      (:first, '2026-10-01 10:00:00', 'pdf'),
-                      (:first_again, '2026-10-03 10:00:00', 'pdf'),
-                      (:second, '2026-10-02 10:00:00', 'pdf'),
-                      (:other, '2026-10-04 10:00:00', 'pdf')
+                      (:first, '2099-10-01 10:00:00', 'pdf'),
+                      (:first_again, '2099-10-03 10:00:00', 'pdf'),
+                      (:second, '2099-10-02 10:00:00', 'pdf'),
+                      (:other, '2099-10-04 10:00:00', 'pdf')
                     """
                 ),
                 {
@@ -125,9 +127,11 @@ def test_downloaded_versions_match_the_previous_counts_and_order():
         assert [item["versionid"] for item in current] == [row["versionid"] for row in previous]
         assert [item["download_count"] for item in current] == [int(row["download_count"]) for row in previous]
         assert [item["last_downloaded"] for item in current] == [row["last_downloaded"] for row in previous]
-        assert current[0]["versionid"] == first["versionid"]
-        assert current[0]["download_count"] == 2
-        assert current[1]["versionid"] == second["versionid"]
+        seeded = {first["versionid"], second["versionid"]}
+        current_seeded = [item for item in current if item["versionid"] in seeded]
+        assert current_seeded[0]["versionid"] == first["versionid"]
+        assert current_seeded[0]["download_count"] == 2
+        assert current_seeded[1]["versionid"] == second["versionid"]
         assert undownloaded["versionid"] not in {item["versionid"] for item in current}
         assert other["versionid"] not in {item["versionid"] for item in current}
         limited = db.list_downloaded_versions(maya["teacher_id"], limit=1)

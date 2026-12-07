@@ -86,8 +86,9 @@ Optional: point at an already-running app with `BASE_URL=http://127.0.0.1:5000`.
 | Login | Valid login, logout + auth gate | Empty fields (HTML required), wrong password |
 | Forgot password | Mailpit reset link → new password → sign in | Empty email; weak / mismatched reset password |
 | Signup | Standard + Mailpit verify; Pro + signed Stripe webhook | Empty name/school/state-city; weak/mismatched password; pilot without code |
+| Account | Per-field profile edits; **upgrade** Standard→Pro (Checkout + webhook); **downgrade** portal + cancel webhook; CA pilot redeem; combined “change everything” | Empty first/last name |
 | Classes | Class + **3 students** each with a **vocab list**; edit notes; delete student | Empty class name/subject; empty student name; vocab missing name/words |
-| Generation | Full generate → preview → download → history; **Update PDF** (text); **Regenerate Illustration** (image) | Missing grade / reading level / interests; empty title+story on update; regen without image feedback |
+| Generation | Full generate → live editor → download → history; edit text in editor; **Regenerate Illustration** via image click | Missing grade / reading level / interests; empty title+story on download; regen without image feedback |
 | History feedback | Column layout → rate + comment → Saved; update feedback; rating-only | (empty text with rating is allowed) |
 
 ## Markers

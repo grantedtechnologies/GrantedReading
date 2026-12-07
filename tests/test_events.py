@@ -176,6 +176,7 @@ def test_each_action_writes_one_event(mysql, monkeypatch):
             {"final": {"estimated_grade": 2}},
             False,
             None,
+            None,
         )
 
     monkeypatch.setattr(app_module.llm_pipeline, "generate_full_worksheet", fake_generate)

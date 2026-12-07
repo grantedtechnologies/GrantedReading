@@ -796,6 +796,8 @@ VERSION_COLUMNS = """
   v.versionid, v.generationid, v.parentVersionid, v.source, v.title, v.content,
   v.trueLevel, v.DOKMix AS dokMix, v.pdfBlobKey, v.imageBlobKey,
   v.rating, v.feedback, v.createdAt AS versionCreatedAt, v.costUsd,
+  v.stageMetrics, v.initialLevel, v.rewriteApplied,
+  v.vocabMissRate, v.phonicsMissRate, v.coverageDetail,
   s.fname AS student_first_name, s.lname AS student_last_name,
   c.classid AS class_id, c.name AS class_name,
   vl.listName AS vocab_list_name,
@@ -817,8 +819,12 @@ def _version_row(row):
     sheet = dict(row)
     sheet["dokMix"] = _json_field(sheet.get("dokMix"))
     sheet["dokRequest"] = _json_field(sheet.get("dokRequest"))
+    sheet["stageMetrics"] = _json_field(sheet.get("stageMetrics"))
+    sheet["coverageDetail"] = _json_field(sheet.get("coverageDetail"))
     sheet["original"] = bool(sheet["original"])
     sheet["informational"] = bool(sheet["informational"])
+    if sheet.get("rewriteApplied") is not None:
+        sheet["rewriteApplied"] = bool(sheet["rewriteApplied"])
     sheet["bloburl"] = sheet.get("pdfBlobKey")
     return sheet
 
@@ -1048,15 +1054,22 @@ def _insert_worksheet_and_version(conn, teacher_id, generation_id, record):
         )
         sheet_id = result.lastrowid
     dok_mix = record.get("dokMix")
+    stage_metrics = record.get("stageMetrics")
+    coverage_detail = record.get("coverageDetail")
+    rewrite_applied = record.get("rewriteApplied")
     result = conn.execute(
         text(
             """
             INSERT INTO versions
               (generationid, sheetid, parentVersionid, source, title, content,
-               trueLevel, DOKMix, pdfBlobKey, imageBlobKey, costUsd)
+               trueLevel, DOKMix, pdfBlobKey, imageBlobKey, costUsd,
+               stageMetrics, initialLevel, rewriteApplied,
+               vocabMissRate, phonicsMissRate, coverageDetail)
             VALUES
               (:generation_id, :sheet_id, :parent_id, :source, :title, :content,
-               :true_level, :dok_mix, NULL, NULL, :cost_usd)
+               :true_level, :dok_mix, NULL, NULL, :cost_usd,
+               :stage_metrics, :initial_level, :rewrite_applied,
+               :vocab_miss_rate, :phonics_miss_rate, :coverage_detail)
             """
         ),
         {
@@ -1069,6 +1082,18 @@ def _insert_worksheet_and_version(conn, teacher_id, generation_id, record):
             "true_level": int(record["trueLevel"]),
             "dok_mix": json.dumps(dok_mix) if dok_mix is not None else None,
             "cost_usd": record.get("costUsd"),
+            "stage_metrics": (
+                json.dumps(stage_metrics) if stage_metrics is not None else None
+            ),
+            "initial_level": _int_or_none(record.get("initialLevel")),
+            "rewrite_applied": (
+                None if rewrite_applied is None else (1 if rewrite_applied else 0)
+            ),
+            "vocab_miss_rate": record.get("vocabMissRate"),
+            "phonics_miss_rate": record.get("phonicsMissRate"),
+            "coverage_detail": (
+                json.dumps(coverage_detail) if coverage_detail is not None else None
+            ),
         },
     )
     return int(sheet_id), int(result.lastrowid)

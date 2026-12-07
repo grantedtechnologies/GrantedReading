@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import os
 import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
@@ -16,6 +17,15 @@ from typing import Any, Callable
 import file
 from image_gen import create_image_prompt, generate_image, image_data_url
 from llm import FOUNDRY_DOWN, generate_json, generate_text, user_error_message
+from perf_audit import (
+    PERF_AUDIT_ENABLED,
+    coverage_snapshot,
+    measure,
+    miss_rate,
+    stage_entry,
+    sum_stage_cpu_ms,
+    sum_stage_duration_ms,
+)
 from reading_level import ReadingLevelError, score_text
 from reading_level import dok as rl_dok
 from reading_level import score as rl_score
@@ -23,6 +33,10 @@ from reading_level.word_frequency import LEVEL_VOCAB_PROMPT_LIMIT, vocab_for_lev
 from worksheet_blocks import BLOCK_TYPES, WorksheetBlock, segment_worksheet_bytes
 
 logger = logging.getLogger(__name__)
+
+# Transient RunPod failures: one retry (2 attempts total). Does not change the
+# happy path; only affects failed first tries.
+IMAGE_MAX_ATTEMPTS = 2
 
 
 STORY_MAX_CHARS = 900
@@ -1071,6 +1085,31 @@ def generate_worksheet_content(
     return model_data, json.dumps(model_data)
 
 
+def _generate_image_with_attempts(image_prompt):
+    """Call generate_image; retry once on failure. Returns (b64, stage_entry)."""
+    last_error: Exception | None = None
+    last_metrics: dict[str, Any] = {"durationMs": 0, "memPeakKb": None}
+    last_attempt = 0
+    for attempt in range(1, IMAGE_MAX_ATTEMPTS + 1):
+        last_attempt = attempt
+        with measure("image") as metrics:
+            try:
+                image_base64 = generate_image(image_prompt)
+            except Exception as exc:
+                last_error = exc
+                last_metrics = dict(metrics)
+                logger.exception(
+                    "Illustration attempt %s/%s failed", attempt, IMAGE_MAX_ATTEMPTS
+                )
+                continue
+        return image_base64, stage_entry(metrics, attempts=attempt, succeeded=True)
+    # All attempts failed — attach last attempt metrics for the caller/audit.
+    failed_entry = stage_entry(last_metrics, attempts=last_attempt, succeeded=False)
+    assert last_error is not None
+    last_error.perf_audit_image_stage = failed_entry  # type: ignore[attr-defined]
+    raise last_error
+
+
 def build_pdf_bytes(
     worksheet_content,
     image_feedback=None,
@@ -1078,6 +1117,7 @@ def build_pdf_bytes(
     grade=None,
     *,
     include_image=True,
+    audit: dict[str, Any] | None = None,
 ):
     pdf_json = normalize_model_output(worksheet_content)
     student_grade = grade if grade is not None else worksheet_content.get("grade")
@@ -1091,18 +1131,27 @@ def build_pdf_bytes(
                 feedback=image_feedback,
                 grade=student_grade,
             )
-            image_base64 = generate_image(image_prompt)
+            image_base64, image_stage = _generate_image_with_attempts(image_prompt)
+            if audit is not None and image_stage is not None:
+                audit.setdefault("stageMetrics", {})["image"] = image_stage
         elif existing_image_base64:
             image_base64 = existing_image_base64
         else:
             image_prompt = create_image_prompt(
                 pdf_json["Title"], pdf_json["Story"], grade=student_grade
             )
-            image_base64 = generate_image(image_prompt)
+            image_base64, image_stage = _generate_image_with_attempts(image_prompt)
+            if audit is not None and image_stage is not None:
+                audit.setdefault("stageMetrics", {})["image"] = image_stage
 
     if image_base64:
         pdf_json["image"] = image_data_url(image_base64)
-    pdf_bytes = file.generate_worksheet_pdf(pdf_json)
+    with measure("pdf") as pdf_metrics:
+        pdf_bytes = file.generate_worksheet_pdf(pdf_json)
+    if audit is not None:
+        entry = stage_entry(pdf_metrics)
+        if entry is not None:
+            audit.setdefault("stageMetrics", {})["pdf"] = entry
     return pdf_bytes, image_base64
 
 
@@ -1118,6 +1167,7 @@ def generate_full_worksheet(
     dok_counts=None,
     dok_slots=None,
     include_image=True,
+    existing_image_base64=None,
 ):
     """Generate a worksheet, then level the story with the simple pipeline.
 
@@ -1128,37 +1178,109 @@ def generate_full_worksheet(
 
     When include_image is True but picture generation fails, the worksheet
     still ships without a picture and image_failed is set so the UI can ask
-    what to do.
+    what to do. Pass existing_image_base64 to embed a teacher-uploaded image
+    instead of calling the illustration model.
     """
     terms = parse_focus_vocabulary(focus_vocabulary)
     phonics = parse_focus_phonics(focus_phonics)
-    model_data, raw_text = generate_worksheet_content(
-        grade,
-        reading_level,
-        interests,
-        focus_vocabulary=terms,
-        focus_phonics=phonics,
-    )
-    model_data["grade"] = grade
-    original_story = model_data["story"]
-    protected = _unique_protected_terms(
-        terms, words_matching_phonics(original_story, phonics)
+    phonics_expected = [phonics] if phonics else []
+    audit: dict[str, Any] | None = (
+        {"stageMetrics": {}} if PERF_AUDIT_ENABLED else None
     )
 
-    try:
-        outcome = level_story(
-            original_story,
+    with measure("initial") as initial_metrics:
+        model_data, raw_text = generate_worksheet_content(
+            grade,
             reading_level,
-            protected_terms=protected,
-            allow_rewrite=True,
-            generate=generate_text,
-            passage_type="narrative",
+            interests,
+            focus_vocabulary=terms,
+            focus_phonics=phonics,
         )
+    if audit is not None:
+        entry = stage_entry(initial_metrics)
+        if entry is not None:
+            audit["stageMetrics"]["initial"] = entry
+
+    model_data["grade"] = grade
+    original_story = model_data["story"]
+    rewrite_applied = False
+    vocab_missed_after: list[str] | None = None
+    phonics_missed_after: list[str] | None = None
+    initial_level = None
+    # Fold first-draft scoring + coverage scans into rewrite wall/CPU so
+    # orphan score_text work is not left outside stageMetrics.
+    try:
+        with measure("rewrite") as rewrite_metrics:
+            protected = _unique_protected_terms(
+                terms, words_matching_phonics(original_story, phonics)
+            )
+            vocab_missed_first = missing_protected_terms(original_story, terms)
+            phonics_missed_first = (
+                list(phonics_expected)
+                if phonics and not words_matching_phonics(original_story, phonics)
+                else []
+            )
+            try:
+                first_score_pre = score_text(original_story)
+                initial_level = max(
+                    0, int(round(float(first_score_pre.estimated_grade)))
+                )
+            except Exception:
+                logger.exception("Could not score first draft for initialLevel")
+            outcome = level_story(
+                original_story,
+                reading_level,
+                protected_terms=protected,
+                allow_rewrite=True,
+                generate=generate_text,
+                passage_type="narrative",
+            )
+        rewrite_applied = bool(outcome.llm_rewrite_applied)
         model_data["story"] = outcome.text
         leveling = leveling_report_for_ui(original_story, outcome)
+        if initial_level is None:
+            try:
+                initial_level = max(
+                    0,
+                    int(round(float(leveling["first_draft"]["estimated_grade"]))),
+                )
+            except Exception:
+                pass
+        if rewrite_applied:
+            if audit is not None:
+                entry = stage_entry(rewrite_metrics)
+                if entry is not None:
+                    audit["stageMetrics"]["rewrite"] = entry
+            vocab_missed_after = missing_protected_terms(outcome.text, terms)
+            phonics_missed_after = (
+                list(phonics_expected)
+                if phonics and not words_matching_phonics(outcome.text, phonics)
+                else []
+            )
+        else:
+            # UI shows Rewrite: Skipped (no tile CPU). Fold this score-only
+            # pass into a scoring stage so total CPU still adds up.
+            if audit is not None:
+                audit["stageMetrics"]["rewrite"] = None
+                entry = stage_entry(rewrite_metrics)
+                if entry is not None:
+                    audit["stageMetrics"]["scoring"] = entry
+            vocab_missed_after = list(vocab_missed_first)
+            phonics_missed_after = list(phonics_missed_first)
     except (ReadingLevelError, ValueError):
         logger.exception("Reading-level pipeline failed; shipping the first draft")
-        first_score = score_text(original_story)
+        vocab_missed_first = missing_protected_terms(original_story, terms)
+        phonics_missed_first = (
+            list(phonics_expected)
+            if phonics and not words_matching_phonics(original_story, phonics)
+            else []
+        )
+        with measure("scoring") as scoring_metrics:
+            first_score = score_text(original_story)
+        if audit is not None:
+            entry = stage_entry(scoring_metrics)
+            if entry is not None:
+                audit["stageMetrics"]["scoring"] = entry
         try:
             fallback_band = rl_score.target_band(reading_level)
             target_display = fallback_band.display
@@ -1183,6 +1305,12 @@ def generate_full_worksheet(
             "improved": False,
             "llm_rewrite_applied": False,
         }
+        if initial_level is None:
+            initial_level = max(0, int(round(float(first_score.estimated_grade))))
+        if audit is not None:
+            audit["stageMetrics"]["rewrite"] = None
+        vocab_missed_after = list(vocab_missed_first)
+        phonics_missed_after = list(phonics_missed_first)
 
     count = parse_question_count(question_count)
     slots = assign_dok_slots(
@@ -1195,15 +1323,20 @@ def generate_full_worksheet(
     for level in slots:
         if level not in levels:
             levels.append(level)
-    model_data["questions"] = generate_worksheet_questions(
-        model_data["story"],
-        model_data.get("title", ""),
-        levels[0],
-        question_count=count,
-        dok_levels=levels,
-        dok_counts=dok_counts,
-        dok_slots=slots,
-    )
+    with measure("questions") as questions_metrics:
+        model_data["questions"] = generate_worksheet_questions(
+            model_data["story"],
+            model_data.get("title", ""),
+            levels[0],
+            question_count=count,
+            dok_levels=levels,
+            dok_counts=dok_counts,
+            dok_slots=slots,
+        )
+    if audit is not None:
+        entry = stage_entry(questions_metrics)
+        if entry is not None:
+            audit["stageMetrics"]["questions"] = entry
     model_data["dok_level"] = levels[0] if len(levels) == 1 else None
     model_data["dok_levels"] = levels
     model_data["dok_slots"] = slots
@@ -1212,22 +1345,53 @@ def generate_full_worksheet(
 
     image_failed = False
     image_error = None
+    uploaded = (existing_image_base64 or "").strip() or None
     if include_image:
         try:
             pdf_bytes, image_base64 = build_pdf_bytes(
-                model_data, grade=grade, include_image=True
+                model_data,
+                grade=grade,
+                include_image=True,
+                existing_image_base64=uploaded,
+                audit=audit,
             )
         except Exception as exc:
+            # Uploaded images skip Flux; failures here are unexpected PDF/build issues.
+            if uploaded:
+                raise
             logger.exception("Illustration failed; building PDF without an image")
             image_failed = True
             image_error = user_error_message(exc, "flux")
+            failed_stage = getattr(exc, "perf_audit_image_stage", None)
+            if audit is not None and failed_stage is not None:
+                audit.setdefault("stageMetrics", {})["image"] = failed_stage
             pdf_bytes, image_base64 = build_pdf_bytes(
-                model_data, grade=grade, include_image=False
+                model_data, grade=grade, include_image=False, audit=audit
             )
     else:
         pdf_bytes, image_base64 = build_pdf_bytes(
-            model_data, grade=grade, include_image=False
+            model_data, grade=grade, include_image=False, audit=audit
         )
+
+    if audit is not None:
+        audit["initialLevel"] = initial_level
+        audit["rewriteApplied"] = rewrite_applied
+        audit["vocabMissRate"] = miss_rate(terms, vocab_missed_first)
+        audit["phonicsMissRate"] = miss_rate(phonics_expected, phonics_missed_first)
+        audit["coverageDetail"] = coverage_snapshot(
+            vocab_expected=terms,
+            vocab_missed_first=vocab_missed_first,
+            vocab_missed_after=vocab_missed_after,
+            phonics_expected=phonics_expected,
+            phonics_missed_first=phonics_missed_first,
+            phonics_missed_after=phonics_missed_after,
+        )
+        stages = audit.get("stageMetrics") or {}
+        audit["totalDurationMs"] = sum_stage_duration_ms(stages)
+        audit["totalCpuMs"] = sum_stage_cpu_ms(stages)
+        # CORRECTION_MODE is not implemented as a pipeline switch yet; surface
+        # the env value (if any) for structured logs / future modes.
+        audit["correctionMode"] = (os.getenv("CORRECTION_MODE") or "").strip() or None
 
     return (
         model_data,
@@ -1237,6 +1401,7 @@ def generate_full_worksheet(
         leveling,
         image_failed,
         image_error,
+        audit,
     )
 
 

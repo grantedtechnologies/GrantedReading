@@ -130,10 +130,49 @@
   }
   .sidebar-fab:hover { transform: scale(1.08); box-shadow: 0 6px 18px rgba(245,166,35,0.5); }
 
-  .main { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+    min-height: 0;
+  }
+  .main.layout-half {
+    grid-template-columns: 1fr 1fr;
+  }
 
-  .prompt-panel, .preview-panel { padding: 36px 32px; border-right: 1px solid var(--border); overflow: visible; }
-  .review-panel { padding: 36px 32px; }
+  .prompt-panel {
+    padding: 36px 32px;
+    border-right: 1px solid var(--border);
+    overflow: visible;
+  }
+  .editor-panel {
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+  .panel-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .panel-title-row .panel-title { margin-bottom: 0; }
+  .layout-toggle {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .layout-toggle:hover { color: var(--green-dark); border-color: var(--green); }
 
   .panel-title {
     font-family: var(--font); font-size: 28px; font-weight: 800;
@@ -298,9 +337,61 @@
     cursor: pointer;
   }
   .include-image-field .field-hint {
-    margin-top: 6px;
+    margin-top: 8px;
     margin-bottom: 0;
   }
+  .image-mode {
+    display: flex;
+    gap: 8px;
+  }
+  .image-upload-row {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .image-upload-row.is-visible { display: flex; }
+  .image-upload-btn {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 800;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .image-upload-btn:hover { border-color: var(--green); color: var(--green-dark); }
+  .image-upload-name {
+    font-size: 13px;
+    color: var(--muted);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 220px;
+  }
+  .image-upload-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: #f3f4f6;
+    display: none;
+  }
+  .image-upload-thumb.is-visible { display: block; }
+  .image-regen-modal .choice-modal-card {
+    width: min(460px, 100%);
+  }
+  .image-regen-modes {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+  .image-regen-panel[hidden] { display: none !important; }
 
   .choice-modal {
     position: fixed;
@@ -503,63 +594,147 @@
     font-size: 13px; color: #b91c1c;
   }
 
-  .review-panel { display: flex; flex-direction: column; }
-
-  .review-empty,
-  .review-ready {
+  .editor-empty {
     flex: 1; display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     color: var(--muted); text-align: center; gap: 12px;
     border: 1px dashed var(--border); border-radius: 14px; padding: 24px;
     background: var(--white);
   }
-
-  .review-ready { display: none; }
-
-  .review-ready p {
-    font-size: 14px;
-    line-height: 1.6;
-    max-width: 240px;
+  .editor-empty-icon {
+    width: 64px; height: 64px; background: var(--green-light);
+    border-radius: 16px; display: flex; align-items: center; justify-content: center;
   }
+  .editor-empty p { font-size: 14px; max-width: 280px; line-height: 1.6; }
 
-  .btn-edit-worksheet {
-    background: var(--green);
-    color: white;
-    border: none;
-    border-radius: var(--radius);
-    padding: 12px 20px;
+  .perf-audit {
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    text-align: left;
+    overflow: auto;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  }
+  .perf-audit:not([hidden]) { display: flex; }
+  .perf-audit[hidden] { display: none !important; }
+  .perf-audit > .panel-title {
+    margin: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .perf-audit-body { display: flex; flex-direction: column; gap: 14px; }
+
+  .perf-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .perf-stage {
+    background: var(--green-light);
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .perf-stage.is-empty {
+    background: #f3f4f6;
+    color: var(--muted);
+  }
+  .perf-stage-name {
     font-family: var(--font);
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 800;
-    cursor: pointer;
-    transition: background 0.15s;
+    color: var(--green-dark);
+    text-transform: capitalize;
   }
-  .btn-edit-worksheet:hover { background: var(--green-dark); }
-
-  .review-form {
-    display: none; flex-direction: column; gap: 14px; flex: 1;
+  .perf-stage.is-empty .perf-stage-name { color: var(--muted); }
+  .perf-stage-latency {
+    font-family: var(--font);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 2px;
+    line-height: 1.2;
   }
-
-  .review-field {
-    display: flex; flex-direction: column; gap: 8px;
-  }
-
-  .review-field label {
-    font-size: 13px; font-weight: 700; color: var(--ink);
-  }
-
-  .review-field input,
-  .review-field textarea {
-    width: 100%;
+  .perf-stage-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.35;
   }
 
-  .review-field textarea {
-    min-height: 140px;
+  .perf-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
   }
+  .perf-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    background: #f3f4f6;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .perf-chip strong {
+    font-family: var(--font);
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .perf-chip.ok { background: var(--green-light); color: var(--green-dark); }
+  .perf-chip.ok strong { color: var(--green-dark); }
 
-  .review-actions {
-    display: flex; gap: 12px; margin-top: 4px;
+  .perf-coverage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
+  .perf-coverage {
+    background: #f8faf8;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .perf-coverage-name {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green-dark);
+  }
+  .perf-coverage-rate {
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 2px;
+    line-height: 1.2;
+  }
+  .perf-coverage-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+  .perf-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .perf-tag {
+    background: #f3f4f6;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .perf-tag.miss { background: #fef3c7; color: #92400e; }
+  .perf-tag.ok { background: var(--green-light); color: var(--green-dark); }
+  .perf-tag.muted { color: var(--muted); }
 
   .btn-create-pdf {
     flex: 1; background: var(--green); color: white; border: none;
@@ -579,63 +754,230 @@
   .btn-secondary:hover:not(:disabled) { background: var(--green-light); }
   .btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
 
-  .review-intro {
+  #editor-section {
     display: none;
-    background: var(--green-light);
-    border: 1px solid #c8ebc6;
-    border-radius: var(--radius);
-    padding: 12px 14px;
-    font-size: 13px;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 16px;
+  }
+
+  /* PDF-like worksheet page (Word-style continuous doc). */
+  .worksheet-doc {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    padding: 36px 40px 40px;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    font-family: Helvetica, Arial, "Nunito Sans", sans-serif;
+    color: #1a1a1a;
+  }
+  /* Wide editor: fill the panel so the page reads larger and scrolls. */
+  .main:not(.layout-half) .worksheet-doc {
+    max-width: min(1040px, 100%);
+    padding: 48px 56px 56px;
+  }
+  .main:not(.layout-half) .ws-title {
+    font-size: 28px;
+    margin: 10px 0 22px;
+  }
+  .main:not(.layout-half) .ws-meta {
+    margin-bottom: 18px;
+    gap: 36px;
+  }
+  .main:not(.layout-half) .ws-meta-label { font-size: 15px; }
+  .main:not(.layout-half) .ws-meta-line { height: 20px; }
+  .main:not(.layout-half) .ws-story-row.has-image {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .main:not(.layout-half) .ws-story {
+    font-size: 17px;
     line-height: 1.5;
-    color: var(--green-dark);
+    min-height: 220px;
+  }
+  .main:not(.layout-half) .ws-image-wrap {
+    width: 240px;
+    height: 240px;
+  }
+  .main:not(.layout-half) .ws-questions { gap: 18px; }
+  .main:not(.layout-half) .ws-question { font-size: 17px; }
+  .main:not(.layout-half) .ws-answer-line {
+    height: 26px;
+    margin-top: 10px;
+  }
+  .ws-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
     margin-bottom: 14px;
   }
-
-  .image-feedback-section {
-    border-top: 1px solid var(--border);
-    padding-top: 14px;
+  .ws-meta-label {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .ws-meta-line {
+    border-bottom: 1px solid #1a1a1a;
+    height: 16px;
+  }
+  .ws-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 6px 0 16px;
+    padding: 2px 4px;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    min-height: 1.3em;
+    box-shadow: none;
+  }
+  .ws-title:focus { background: rgba(200, 235, 198, 0.25); }
+  .ws-story-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 18px;
+  }
+  .ws-story-row.has-image {
+    grid-template-columns: minmax(0, 1fr) 180px;
+  }
+  .ws-title[data-placeholder]:empty:before,
+  .ws-story[data-placeholder]:empty:before {
+    content: attr(data-placeholder);
+    color: #9ca3af;
+    pointer-events: none;
+  }
+  .ws-story {
+    font-size: 15px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 160px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+  }
+  .ws-story:focus { background: rgba(200, 235, 198, 0.18); }
+  .ws-image-wrap {
+    position: relative;
+    display: none;
+    width: 180px;
+    height: 180px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 2px;
+    background: #f3f4f6;
+    cursor: pointer;
+    overflow: hidden;
+    flex-shrink: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    font: inherit;
+    color: inherit;
+  }
+  .ws-image-wrap.is-visible { display: block; }
+  .ws-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ws-image-hover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 26, 26, 0.55);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .ws-image-wrap:hover .ws-image-hover,
+  .ws-image-wrap:focus-visible .ws-image-hover {
+    opacity: 1;
+  }
+  .ws-questions {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
   }
-
-  .image-feedback-section label {
-    font-size: 13px;
+  .ws-question {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .ws-question-line {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .ws-question-number {
     font-weight: 700;
-    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .ws-question-text {
+    flex: 1;
+    min-width: 0;
+    outline: none;
+    border: none;
+    border-radius: 0;
+    padding: 0 2px;
+    box-shadow: none;
+  }
+  .ws-question-text:focus {
+    background: rgba(200, 235, 198, 0.18);
+  }
+  .ws-answer-line {
+    border-bottom: 1px solid #9ca3af;
+    height: 20px;
+    margin-top: 6px;
+    margin-left: 1.1em;
+  }
+  @media (max-width: 900px) {
+    .ws-story-row {
+      grid-template-columns: 1fr;
+    }
+    .ws-image-wrap.is-visible {
+      width: 100%;
+      max-width: 220px;
+      height: 220px;
+      margin: 0 auto;
+    }
   }
 
-  .image-feedback-section textarea {
-    min-height: 80px;
+  .image-regen-preview {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f3f4f6;
+    margin-bottom: 12px;
+  }
+  .image-regen-preview[hidden] { display: none !important; }
+  .image-regen-modal textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-bottom: 12px;
   }
 
-  .image-feedback-section .field-label-row {
-    margin-bottom: 0;
-  }
+  .mobile-worksheet-hub { display: none; }
+  .mobile-edit-bar { display: none; }
 
-  .preview-panel { padding: 36px 32px; display: flex; flex-direction: column; }
-
-  .preview-empty {
-    flex: 1; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    color: var(--muted); text-align: center; gap: 12px;
-  }
-  .preview-empty-icon {
-    width: 64px; height: 64px; background: var(--green-light);
-    border-radius: 16px; display: flex; align-items: center; justify-content: center;
-  }
-  .preview-empty p { font-size: 14px; max-width: 220px; line-height: 1.6; }
-
-  #pdf-section { display: none; flex-direction: column; flex: 1; }
-
-  .pdf-frame-wrap {
-    flex: 1; border: 1px solid var(--border); border-radius: 14px;
-    overflow: hidden; background: #fff;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.06); min-height: 500px;
-  }
-  #pdf-frame { width: 100%; height: 100%; min-height: 500px; border: none; display: block; }
-
-  .pdf-actions { display: flex; gap: 12px; margin-top: 16px; }
+  .pdf-actions { display: flex; gap: 12px; flex-shrink: 0; }
 
   .btn-view {
     flex: 1; background: var(--gold); color: white; border: none;
@@ -750,8 +1092,7 @@
     }
 
     .prompt-panel,
-    .preview-panel,
-    .review-panel {
+    .editor-panel {
       display: none;
       border-right: none;
       padding: 12px 12px calc(28px + env(safe-area-inset-bottom, 0px));
@@ -763,10 +1104,95 @@
     }
 
     .main[data-mobile-step="prompt"] .prompt-panel,
-    .main[data-mobile-step="preview"] .preview-panel,
-    .main[data-mobile-step="review"] .review-panel {
+    .main[data-mobile-step="editor"] .editor-panel {
       display: flex;
       flex-direction: column;
+    }
+    .layout-toggle { display: none !important; }
+    .worksheet-doc { padding: 20px 16px 24px; max-width: none; }
+    .ws-title { font-size: 18px; }
+
+    .mobile-worksheet-hub {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+    }
+    .mobile-worksheet-hub.is-visible { display: flex !important; }
+    .mobile-hub-kicker {
+      font-family: var(--font);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+    .mobile-hub-note {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .mobile-hub-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .mobile-hub-actions .btn-view,
+    .mobile-hub-actions .btn-secondary,
+    .mobile-hub-actions .btn-retry {
+      width: 100%;
+      flex: none;
+      aspect-ratio: auto;
+      max-height: none;
+      height: auto;
+      padding: 14px 16px;
+      font-size: 15px;
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    .mobile-edit-bar {
+      display: none;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      padding: 8px 0 12px;
+      background: linear-gradient(to bottom, var(--bg) 70%, transparent);
+    }
+    .mobile-edit-bar.is-visible { display: flex !important; }
+    .mobile-edit-bar .btn-secondary,
+    .mobile-edit-bar .generate-btn {
+      flex: 1;
+      margin: 0;
+    }
+
+    /* Mobile: hub by default; doc fields only in focused edit modes. */
+    #editor-section.mobile-mode-hub .worksheet-doc,
+    #editor-section.mobile-mode-hub .desktop-download-actions,
+    #editor-section.mobile-mode-hub .perf-audit {
+      display: none !important;
+    }
+    #editor-section.mobile-mode-passage .ws-image-wrap,
+    #editor-section.mobile-mode-passage .ws-questions,
+    #editor-section.mobile-mode-passage .ws-meta,
+    #editor-section.mobile-mode-passage .desktop-download-actions,
+    #editor-section.mobile-mode-questions .ws-title,
+    #editor-section.mobile-mode-questions .ws-story-row,
+    #editor-section.mobile-mode-questions .ws-meta,
+    #editor-section.mobile-mode-questions .desktop-download-actions {
+      display: none !important;
+    }
+    #editor-section.mobile-mode-passage .ws-story-row {
+      grid-template-columns: 1fr;
+    }
+    #editor-section.mobile-mode-passage .mobile-worksheet-hub,
+    #editor-section.mobile-mode-questions .mobile-worksheet-hub {
+      display: none !important;
     }
 
     .panel-title { font-size: 20px; margin-bottom: 14px; }
@@ -821,24 +1247,7 @@
     .mobile-only { display: flex !important; }
 
     /* Phones: no inline PDF — offer fullscreen view instead. */
-    .pdf-frame-wrap { display: none !important; }
-    .mobile-pdf-ready {
-      display: flex !important;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 16px;
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-      min-width: 0;
-    }
-    .mobile-pdf-ready[hidden] { display: none !important; }
+    /* Live editor is the mobile surface; no iframe preview. */
     .mobile-pdf-icon {
       width: 56px;
       height: 56px;
@@ -848,58 +1257,6 @@
       align-items: center;
       justify-content: center;
     }
-    .mobile-pdf-title {
-      font-family: var(--font);
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--ink);
-      margin: 0;
-      word-break: break-word;
-      max-width: 100%;
-    }
-    .mobile-pdf-note {
-      font-size: 14px;
-      line-height: 1.45;
-      color: var(--muted);
-      margin: 0;
-      max-width: 260px;
-    }
-    .mobile-pdf-ready .btn-view {
-      width: 100%;
-      max-width: 280px;
-      margin-top: 4px;
-    }
-
-    .mobile-image-ready {
-      display: flex !important;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 16px;
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-      margin-bottom: 14px;
-    }
-    .mobile-image-ready[hidden] { display: none !important; }
-    .mobile-image-ready .btn-view {
-      width: 100%;
-      max-width: 280px;
-      margin-top: 4px;
-    }
-
-    #pdf-section {
-      gap: 14px;
-      min-width: 0;
-      width: 100%;
-      max-width: 100%;
-    }
-
     .pdf-actions {
       flex-direction: row;
       flex-wrap: nowrap;
@@ -917,8 +1274,7 @@
       box-sizing: border-box;
     }
     .pdf-actions .btn-view,
-    .pdf-actions .btn-retry,
-    .pdf-actions .btn-edit-worksheet {
+    .pdf-actions .btn-retry {
       flex: 1 1 0;
       min-width: 0;
       width: auto;
@@ -955,11 +1311,6 @@
       letter-spacing: -0.02em;
     }
     .pdf-actions .dl-stack span { display: block; }
-
-    .review-actions {
-      flex-direction: column;
-    }
-    .review-empty { display: none !important; }
   }
 
   @media (max-width: 390px) {
@@ -968,22 +1319,17 @@
     .ws-step-label { font-size: 10px; }
     .form-section-label { font-size: 13px; }
     .pdf-actions .btn-view,
-    .pdf-actions .btn-retry,
-    .pdf-actions .btn-edit-worksheet {
+    .pdf-actions .btn-retry {
       font-size: clamp(18px, 8vw, 28px);
       max-height: 112px;
     }
     .prompt-panel,
-    .preview-panel,
-    .review-panel {
+    .editor-panel {
       padding: 10px 8px calc(24px + env(safe-area-inset-bottom, 0px));
     }
     .form-card { padding: 12px 10px; }
     .panel-title { font-size: 18px; margin-bottom: 12px; }
   }
-
-  .mobile-pdf-ready { display: none; }
-  .mobile-image-ready { display: none; }
 
   .pdf-fullscreen {
     position: fixed;
@@ -1093,13 +1439,9 @@
       <span class="ws-step-num">1</span>
       <span class="ws-step-label">Prompt</span>
     </button>
-    <button type="button" class="ws-step" data-step="preview" disabled>
+    <button type="button" class="ws-step" data-step="editor" disabled>
       <span class="ws-step-num">2</span>
-      <span class="ws-step-label">Preview</span>
-    </button>
-    <button type="button" class="ws-step" data-step="review" disabled>
-      <span class="ws-step-num">3</span>
-      <span class="ws-step-label">Edit</span>
+      <span class="ws-step-label">Worksheet</span>
     </button>
   </nav>
 
@@ -1196,11 +1538,27 @@
         <div class="form-section-label optional">Optional</div>
 
         <div class="field include-image-field">
-          <label class="checkbox-row" for="include-image">
-            <input type="checkbox" id="include-image" checked />
-            <span>Include an illustration</span>
-          </label>
-          <p class="field-hint">Uncheck to skip the picture and generate a text-only worksheet.</p>
+          <div class="field-label-row">
+            <span class="field-label" id="image-mode-label">Illustration</span>
+          </div>
+          <div class="mode-toggle image-mode" id="image-mode" role="group" aria-labelledby="image-mode-label">
+            <button type="button" class="mode-btn" data-image-mode="none" data-testid="image-mode-none">No image</button>
+            <button type="button" class="mode-btn selected" data-image-mode="ai" data-testid="image-mode-ai">AI image</button>
+            <button type="button" class="mode-btn" data-image-mode="upload" data-testid="image-mode-upload">My image</button>
+          </div>
+          <div class="image-upload-row" id="prompt-image-upload-row">
+            <button type="button" class="image-upload-btn" id="prompt-image-pick" data-testid="prompt-image-pick">Choose image…</button>
+            <img id="prompt-image-thumb" class="image-upload-thumb" alt="" />
+            <span class="image-upload-name" id="prompt-image-name" data-testid="prompt-image-name">No file chosen</span>
+          </div>
+          <input
+            type="file"
+            id="prompt-image-file"
+            accept="image/png,image/jpeg,image/jpg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif"
+            hidden
+            data-testid="prompt-image-file"
+          />
+          <p class="field-hint" id="image-mode-hint">We’ll create a matching illustration for the story.</p>
         </div>
 
         <div class="field">
@@ -1284,12 +1642,17 @@
       </div>
     </div>
 
-    <div class="preview-panel">
-      <button type="button" class="ws-back" onclick="setMobileStep('prompt')">← Prompt</button>
-      <div class="panel-title">Preview</div>
+    <div class="editor-panel">
+      <button type="button" class="ws-back" id="editor-ws-back" data-testid="editor-ws-back">← Prompt</button>
+      <div class="panel-title-row">
+        <div class="panel-title">Worksheet</div>
+        <button type="button" class="layout-toggle desktop-only" id="layout-toggle" title="Compare 1/3–2/3 vs half/half">
+          Layout: wide editor
+        </button>
+      </div>
 
-      <div class="preview-empty" id="preview-empty">
-        <div class="preview-empty-icon">
+      <div class="editor-empty" id="editor-empty">
+        <div class="editor-empty-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3aaa35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
@@ -1297,94 +1660,81 @@
             <line x1="16" y1="17" x2="8" y2="17"/>
           </svg>
         </div>
-        <p>Fill in the prompt and click <strong>Generate</strong> to create and preview your worksheet PDF here.</p>
+        <p>Fill in the prompt and click <strong>Generate</strong>. Your worksheet opens here as a live page you can edit like a document, then download as PDF.</p>
       </div>
 
-      <div id="pdf-section">
-        <div class="pdf-frame-wrap">
-          <iframe id="pdf-frame" title="Worksheet preview" data-testid="worksheet-preview"></iframe>
-        </div>
-        <div class="mobile-pdf-ready" id="mobile-pdf-ready" hidden>
-          <div class="mobile-pdf-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3aaa35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" y1="13" x2="8" y2="13"/>
-              <line x1="16" y1="17" x2="8" y2="17"/>
-            </svg>
+      <div id="editor-section" data-testid="worksheet-editor">
+        <div class="mobile-worksheet-hub" id="mobile-worksheet-hub" data-testid="mobile-worksheet-hub" hidden>
+          <p class="mobile-hub-kicker" id="mobile-hub-title">Worksheet ready</p>
+          <p class="mobile-hub-note">Preview the PDF, download it, or edit one part at a time.</p>
+          <div class="mobile-hub-actions">
+            <button type="button" class="btn-view" data-testid="mobile-see-preview" id="mobile-see-preview">See preview</button>
+            <button type="button" class="btn-view" data-testid="mobile-download" id="mobile-download">Download</button>
+            <button type="button" class="btn-secondary" data-testid="mobile-edit-image" id="mobile-edit-image">Edit image</button>
+            <button type="button" class="btn-secondary" data-testid="mobile-edit-passage" id="mobile-edit-passage">Edit passage</button>
+            <button type="button" class="btn-secondary" data-testid="mobile-edit-questions" id="mobile-edit-questions">Edit questions</button>
+            <button type="button" class="btn-retry" onclick="resetForm()">Start over</button>
           </div>
-          <p class="mobile-pdf-title" id="mobile-pdf-title">Worksheet ready</p>
-          <p class="mobile-pdf-note">Want to view the PDF? It opens full screen so you can read the whole page.</p>
-          <button type="button" class="btn-view" id="view-pdf-btn" onclick="openPdfFullscreen()">View PDF</button>
         </div>
-        <div class="pdf-actions">
-          <a id="download-btn" class="btn-view" download="worksheet.pdf" aria-label="Download" data-testid="download-btn">
+
+        <div class="mobile-edit-bar" id="mobile-edit-bar" hidden>
+          <button type="button" class="btn-secondary" id="mobile-edit-back" data-testid="mobile-edit-back">Back</button>
+          <button type="button" class="generate-btn" id="mobile-edit-save" data-testid="mobile-edit-save">Save</button>
+        </div>
+
+        <div class="worksheet-doc" id="worksheet-doc">
+          <div class="ws-meta" aria-hidden="true">
+            <div>
+              <div class="ws-meta-label">Name</div>
+              <div class="ws-meta-line"></div>
+            </div>
+            <div>
+              <div class="ws-meta-label">Date</div>
+              <div class="ws-meta-line"></div>
+            </div>
+          </div>
+          <div
+            id="review-title"
+            class="ws-title"
+            contenteditable="true"
+            role="textbox"
+            aria-label="Worksheet title"
+            data-testid="review-title"
+            data-placeholder="Title"
+          ></div>
+          <div class="ws-story-row">
+            <div
+              id="review-story"
+              class="ws-story"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              aria-label="Worksheet story"
+              data-testid="review-story"
+              data-placeholder="Story"
+            ></div>
+            <button type="button" class="ws-image-wrap" id="editor-image-wrap" data-testid="editor-image-wrap" hidden aria-label="Edit image">
+              <img id="editor-image" alt="Worksheet illustration" data-testid="editor-image" />
+              <span class="ws-image-hover">edit image</span>
+            </button>
+          </div>
+          <div id="review-questions" class="ws-questions" data-testid="review-questions"></div>
+        </div>
+
+        <div class="perf-audit" id="perf-audit" data-testid="perf-audit" hidden>
+          <div class="panel-title">Generation metrics</div>
+          <div id="perf-audit-body" class="perf-audit-body"></div>
+        </div>
+
+        <div class="pdf-actions desktop-download-actions">
+          <a id="download-btn" class="btn-view" download="worksheet.pdf" aria-label="Download" data-testid="download-btn" href="#">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span id="download-label">
               <span class="dl-full">Download</span>
               <span class="dl-stack" aria-hidden="true"><span>Down</span><span>load</span></span>
             </span>
           </a>
-          <button class="btn-edit-worksheet mobile-only" type="button" onclick="openEditPanel()">Edit</button>
-          <button class="btn-retry" onclick="resetForm()">Start over</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="review-panel">
-      <button type="button" class="ws-back" onclick="setMobileStep('preview')">← Preview</button>
-      <div class="panel-title">Review &amp; Edit</div>
-
-      <div class="review-empty" id="review-empty">
-        <p>After you generate, your PDF appears in the center. You can choose to edit the story, questions, or illustration from here.</p>
-      </div>
-
-      <div class="review-ready" id="review-ready">
-        <p>Your worksheet is ready. Happy with the PDF? Download or print from the preview. Need changes?</p>
-        <button class="btn-edit-worksheet" type="button" data-testid="edit-worksheet-btn" onclick="openEditPanel()">Edit worksheet</button>
-      </div>
-
-      <div class="review-form" id="review-form" data-testid="review-form">
-        <div class="review-intro" id="review-intro">
-          Edit the fields below, then update the PDF or regenerate the illustration.
-        </div>
-        <div class="review-field">
-          <label for="review-title">Title</label>
-          <input id="review-title" type="text" data-testid="review-title" />
-        </div>
-        <div class="review-field">
-          <label for="review-story">Story</label>
-          <textarea id="review-story" data-testid="review-story"></textarea>
-        </div>
-        <div id="review-questions" data-testid="review-questions"></div>
-
-        <div class="mobile-image-ready" id="mobile-image-ready" hidden>
-          <div class="mobile-pdf-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3aaa35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <path d="M21 15l-5-5L5 21"/>
-            </svg>
-          </div>
-          <p class="mobile-pdf-title">Illustration ready</p>
-          <p class="mobile-pdf-note">Want to see the picture? It opens full screen so you can check the details.</p>
-          <button type="button" class="btn-view" id="view-image-btn" onclick="openImageFullscreen()">View illustration</button>
-        </div>
-
-        <div class="image-feedback-section">
-          <div class="field-label-row">
-            <label for="image-feedback">Illustration feedback (optional)</label>
-            <span class="info-tip">
-              <button type="button" class="info-tip-btn" aria-label="About illustration feedback" aria-describedby="image-hint">i</button>
-              <span class="info-tip-bubble" id="image-hint" role="tooltip">Use this when you want a new illustration. Leave blank to keep the current image when updating text only.</span>
-            </span>
-          </div>
-          <textarea id="image-feedback" placeholder="e.g. Make the character younger, add a soccer ball, use brighter colors…" data-testid="image-feedback"></textarea>
-        </div>
-
-        <div class="review-actions">
-          <button class="btn-secondary" id="update-pdf-btn" data-testid="update-pdf-btn" onclick="updatePdf(false)">Update PDF</button>
-          <button class="btn-create-pdf" id="regenerate-image-btn" data-testid="regenerate-image-btn" onclick="updatePdf(true)">Regenerate Illustration</button>
+          <button class="btn-retry" type="button" onclick="resetForm()">Start over</button>
         </div>
       </div>
     </div>
@@ -1419,6 +1769,51 @@
   </div>
 </div>
 
+<div class="choice-modal image-regen-modal" id="image-regen-modal" hidden>
+  <div class="choice-modal-card" role="dialog" aria-modal="true" aria-labelledby="image-regen-title">
+    <h3 id="image-regen-title">Illustration</h3>
+    <img id="regen-modal-image" class="image-regen-preview" alt="Current illustration" />
+    <div class="mode-toggle image-regen-modes" id="image-regen-modes" role="group" aria-label="Edit illustration">
+      <button type="button" class="mode-btn selected" data-regen-mode="ai" data-testid="regen-mode-ai">AI image</button>
+      <button type="button" class="mode-btn" data-regen-mode="upload" data-testid="regen-mode-upload">My image</button>
+    </div>
+    <div class="image-regen-panel" id="image-regen-ai-panel">
+      <label for="image-feedback" class="field-label">What should change?</label>
+      <textarea id="image-feedback" placeholder="e.g. Make the character younger, add a soccer ball, use brighter colors…" data-testid="image-feedback"></textarea>
+    </div>
+    <div class="image-regen-panel" id="image-regen-upload-panel" hidden>
+      <p class="field-hint" style="margin:0 0 10px;">Upload a PNG, JPG, WEBP, or GIF to replace the illustration.</p>
+      <div class="image-upload-row is-visible">
+        <button type="button" class="image-upload-btn" id="regen-image-pick" data-testid="regen-image-pick">Choose image…</button>
+        <img id="regen-image-thumb" class="image-upload-thumb" alt="" />
+        <span class="image-upload-name" id="regen-image-name" data-testid="regen-image-name">No file chosen</span>
+      </div>
+      <input
+        type="file"
+        id="regen-image-file"
+        accept="image/png,image/jpeg,image/jpg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif"
+        hidden
+        data-testid="regen-image-file"
+      />
+    </div>
+    <div class="choice-modal-actions">
+      <button type="button" class="btn-secondary" id="image-regen-cancel">Cancel</button>
+      <button type="button" class="generate-btn choice-modal-primary" id="regenerate-image-btn" data-testid="regenerate-image-btn">Regenerate</button>
+    </div>
+  </div>
+</div>
+
+<div class="choice-modal" id="unsaved-leave-modal" hidden>
+  <div class="choice-modal-card" role="dialog" aria-modal="true" aria-labelledby="unsaved-leave-title">
+    <h3 id="unsaved-leave-title">Leave without saving?</h3>
+    <p>You have unsaved edits. Are you sure you want to leave without saving?</p>
+    <div class="choice-modal-actions">
+      <button type="button" class="btn-secondary" id="unsaved-leave-stay" data-testid="unsaved-leave-stay">Keep editing</button>
+      <button type="button" class="generate-btn choice-modal-primary" id="unsaved-leave-discard" data-testid="unsaved-leave-discard">Leave without saving</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
   let selectedGrade = "";
@@ -1431,9 +1826,17 @@
   let reviewContent = null;
   let currentGenerationId = null;
   let pendingImageFailData = null;
-  let wantsIllustration = true;
+  let imageMode = "ai"; // none | ai | upload
+  let promptImageBase64 = null;
+  let promptImageName = "";
+  let regenMode = "ai"; // ai | upload
+  let regenUploadBase64 = null;
+  let regenUploadName = "";
   let downloadInFlight = false;
   let fullscreenPdfRenderToken = 0;
+  let mobileEditorMode = "hub"; // hub | passage | questions
+  let mobileEditSnapshot = null;
+  let mobileUnsavedResolver = null;
 
   if (window.pdfjsLib) {
     pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -1447,23 +1850,31 @@
   function setMobileStep(step) {
     const main = document.querySelector(".main");
     if (!main) return;
-    main.dataset.mobileStep = step;
+    const normalized = step === "preview" || step === "review" ? "editor" : step;
+    main.dataset.mobileStep = normalized;
     document.querySelectorAll(".ws-step").forEach((btn) => {
-      const on = btn.dataset.step === step;
+      const on = btn.dataset.step === normalized;
       btn.classList.toggle("active", on);
       btn.setAttribute("aria-current", on ? "step" : "false");
     });
-    if (step === "review" && reviewContent) {
-      openEditPanel(false);
-    }
     if (isMobileWorksheet()) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
-  function unlockMobileSteps(hasPdf) {
-    document.querySelectorAll('.ws-step[data-step="preview"], .ws-step[data-step="review"]').forEach((btn) => {
-      btn.disabled = !hasPdf;
+  function unlockMobileSteps(hasWorksheet) {
+    document.querySelectorAll('.ws-step[data-step="editor"]').forEach((btn) => {
+      btn.disabled = !hasWorksheet;
+    });
+  }
+
+  const layoutToggle = document.getElementById("layout-toggle");
+  if (layoutToggle) {
+    layoutToggle.addEventListener("click", () => {
+      const main = document.querySelector(".main");
+      if (!main) return;
+      const half = main.classList.toggle("layout-half");
+      layoutToggle.textContent = half ? "Layout: half / half" : "Layout: wide editor";
     });
   }
 
@@ -1506,6 +1917,35 @@
       '<span class="dl-stack" aria-hidden="true"><span>Down</span><span>load</span></span>';
   }
 
+  async function syncLiveContentToServer() {
+    const payload = buildWorksheetPayload();
+    if (!payload.title || !payload.story) {
+      throw new Error("Title and story are required before downloading the PDF.");
+    }
+    if (currentImageBase64) {
+      payload.image_base64 = currentImageBase64;
+      payload.include_image = true;
+    } else {
+      payload.include_image = false;
+    }
+    payload.generation_id = currentGenerationId;
+    const response = await fetch("/update-pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      throw new Error(await errorFromResponse(response));
+    }
+    const data = await response.json();
+    if (data.generation_id) currentGenerationId = data.generation_id;
+    if (data.image_base64) currentImageBase64 = data.image_base64;
+    if (data.pdf_base64) {
+      currentPdfBytes = Uint8Array.from(atob(data.pdf_base64), (c) => c.charCodeAt(0));
+    }
+    return data;
+  }
+
   async function saveAndDownload(event) {
     const link = document.getElementById("download-btn");
     if (!currentGenerationId) return;
@@ -1515,17 +1955,23 @@
     const label = document.getElementById("download-label");
     label.textContent = "Saving…";
     try {
+      // One-shot PDF rebuild from live editor fields, then download.
+      await syncLiveContentToServer();
+      label.textContent = "Downloading…";
       const response = await fetch(`/worksheets/download/${currentGenerationId}`, { method: "POST" });
       if (!response.ok) {
         throw new Error(await errorFromResponse(response));
       }
       const blob = await response.blob();
       const url = URL.createObjectURL(blob);
+      const safeName = (editableText(document.getElementById("review-title")) || "worksheet")
+        .replace(/[^\w\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "_") || "worksheet";
+      link.download = `${safeName}.pdf`;
       if (isMobileWorksheet()) {
-        // Open the PDF in a new tab so the generator stays on Preview.
         const opened = window.open(url, "_blank");
         if (!opened) {
-          // Popup blocked — fall back to a same-tab download.
           const temp = document.createElement("a");
           temp.href = url;
           temp.download = link.download || "worksheet.pdf";
@@ -1779,15 +2225,26 @@
       .sort((left, right) => left[0] - right[0]);
   }
 
+  function editableText(el) {
+    if (!el) return "";
+    // Prefer innerText so soft line breaks from the doc surface are preserved.
+    return String(el.innerText ?? el.textContent ?? "").replace(/\u00a0/g, " ").trim();
+  }
+
+  function setEditableText(el, text) {
+    if (!el) return;
+    el.textContent = text == null ? "" : String(text);
+  }
+
   function buildWorksheetPayload() {
     const questions = {};
-    document.querySelectorAll("#review-questions input").forEach((input) => {
-      const number = input.id.replace("review-q", "");
-      questions[`q${number}`] = input.value.trim();
+    document.querySelectorAll("#review-questions [data-question-number]").forEach((el) => {
+      const number = el.getAttribute("data-question-number");
+      questions[`q${number}`] = editableText(el);
     });
     return {
-      title: document.getElementById("review-title").value.trim(),
-      story: document.getElementById("review-story").value.trim(),
+      title: editableText(document.getElementById("review-title")),
+      story: editableText(document.getElementById("review-story")),
       grade: selectedGrade,
       questions
     };
@@ -1829,7 +2286,11 @@
     const openBtn = document.getElementById("fullscreen-open-btn");
     if (!overlay || !pages) return;
 
-    if (currentBlobUrl) openBtn.href = currentBlobUrl;
+    if (currentPdfBytes && !currentBlobUrl) {
+      const blob = new Blob([currentPdfBytes], { type: "application/pdf" });
+      currentBlobUrl = URL.createObjectURL(blob);
+    }
+    if (currentBlobUrl && openBtn) openBtn.href = currentBlobUrl;
     const token = ++fullscreenPdfRenderToken;
     pages.innerHTML = '<p class="mobile-pdf-status" style="color:#ccc">Loading…</p>';
     overlay.hidden = false;
@@ -1857,43 +2318,187 @@
     document.body.style.overflow = "";
   }
 
-  function showPdfFromBase64(pdfBase64, title) {
-    const byteChars = atob(pdfBase64);
-    const byteNumbers = new Array(byteChars.length);
-    for (let i = 0; i < byteChars.length; i++) {
-      byteNumbers[i] = byteChars.charCodeAt(i);
-    }
-    const bytes = new Uint8Array(byteNumbers);
-    currentPdfBytes = bytes;
-    const blob = new Blob([bytes], { type: "application/pdf" });
-
-    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
-    currentBlobUrl = URL.createObjectURL(blob);
-
-    const label = (title || "").trim() || "Worksheet ready";
-    const safeName = (title || "worksheet").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_") || "worksheet";
-    document.getElementById("pdf-frame").src = currentBlobUrl;
-    document.getElementById("download-btn").href = currentBlobUrl;
-    document.getElementById("download-btn").download = `${safeName}.pdf`;
-    document.getElementById("fullscreen-open-btn").href = currentBlobUrl;
-    document.getElementById("mobile-pdf-title").textContent = label;
-
-    document.getElementById("preview-empty").style.display = "none";
-    document.getElementById("pdf-section").style.display = "flex";
-
-    const ready = document.getElementById("mobile-pdf-ready");
-    if (isMobileWorksheet()) {
-      ready.hidden = false;
-    } else {
-      ready.hidden = true;
+  function stashPdfBytesFromBase64(pdfBase64) {
+    if (!pdfBase64) return;
+    try {
+      const byteChars = atob(pdfBase64);
+      const byteNumbers = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) {
+        byteNumbers[i] = byteChars.charCodeAt(i);
+      }
+      currentPdfBytes = new Uint8Array(byteNumbers);
+    } catch (_) {
+      currentPdfBytes = null;
     }
   }
 
-  function syncMobileImageReady() {
-    const ready = document.getElementById("mobile-image-ready");
-    if (!ready) return;
-    const show = isMobileWorksheet() && !!currentImageBase64;
-    ready.hidden = !show;
+  function imageDataUrl(b64) {
+    if (!b64) return "";
+    return b64.startsWith("data:") ? b64 : `data:image/png;base64,${b64}`;
+  }
+
+  const IMAGE_ACCEPT_TYPES = new Set([
+    "image/png",
+    "image/jpeg",
+    "image/jpg",
+    "image/webp",
+    "image/gif",
+  ]);
+  const IMAGE_ACCEPT_EXT = /\.(png|jpe?g|webp|gif)$/i;
+  const IMAGE_MAX_BYTES = 8 * 1024 * 1024;
+
+  function stripImageDataUrl(dataUrl) {
+    const raw = String(dataUrl || "");
+    const match = /^data:image\/[\w+.-]+;base64,(.+)$/i.exec(raw);
+    return match ? match[1] : raw.replace(/^data:[^;]+;base64,/i, "");
+  }
+
+  function readImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) {
+        reject(new Error("Choose an image file."));
+        return;
+      }
+      const typeOk = IMAGE_ACCEPT_TYPES.has(String(file.type || "").toLowerCase());
+      const nameOk = IMAGE_ACCEPT_EXT.test(file.name || "");
+      if (!typeOk && !nameOk) {
+        reject(new Error("Please choose a PNG, JPG, WEBP, or GIF."));
+        return;
+      }
+      if (file.size > IMAGE_MAX_BYTES) {
+        reject(new Error("Please choose an image under 8 MB."));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        const base64 = stripImageDataUrl(dataUrl);
+        if (!base64) {
+          reject(new Error("Could not read that image."));
+          return;
+        }
+        resolve({ base64, dataUrl, name: file.name || "image" });
+      };
+      reader.onerror = () => reject(new Error("Could not read that image."));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function setImageMode(mode, { openPicker = false } = {}) {
+    const next = mode === "none" || mode === "upload" ? mode : "ai";
+    imageMode = next;
+    document.querySelectorAll("#image-mode .mode-btn").forEach((btn) => {
+      btn.classList.toggle("selected", btn.dataset.imageMode === next);
+    });
+    const row = document.getElementById("prompt-image-upload-row");
+    const hint = document.getElementById("image-mode-hint");
+    if (row) row.classList.toggle("is-visible", next === "upload");
+    if (hint) {
+      if (next === "none") {
+        hint.textContent = "Generate a text-only worksheet with no illustration.";
+      } else if (next === "upload") {
+        hint.textContent = "Use your own picture. PNG, JPG, WEBP, or GIF up to 8 MB.";
+      } else {
+        hint.textContent = "We’ll create a matching illustration for the story.";
+      }
+    }
+    if (next === "upload" && openPicker) {
+      document.getElementById("prompt-image-file")?.click();
+    }
+  }
+
+  function clearPromptImageUpload() {
+    promptImageBase64 = null;
+    promptImageName = "";
+    const fileInput = document.getElementById("prompt-image-file");
+    if (fileInput) fileInput.value = "";
+    const nameEl = document.getElementById("prompt-image-name");
+    if (nameEl) nameEl.textContent = "No file chosen";
+    const thumb = document.getElementById("prompt-image-thumb");
+    if (thumb) {
+      thumb.removeAttribute("src");
+      thumb.classList.remove("is-visible");
+    }
+  }
+
+  function setPromptImageUpload({ base64, dataUrl, name }) {
+    promptImageBase64 = base64;
+    promptImageName = name || "image";
+    const nameEl = document.getElementById("prompt-image-name");
+    if (nameEl) nameEl.textContent = promptImageName;
+    const thumb = document.getElementById("prompt-image-thumb");
+    if (thumb) {
+      thumb.src = dataUrl || imageDataUrl(base64);
+      thumb.classList.add("is-visible");
+    }
+  }
+
+  function setRegenMode(mode, { openPicker = false } = {}) {
+    const next = mode === "upload" ? "upload" : "ai";
+    regenMode = next;
+    document.querySelectorAll("#image-regen-modes .mode-btn").forEach((btn) => {
+      btn.classList.toggle("selected", btn.dataset.regenMode === next);
+    });
+    const aiPanel = document.getElementById("image-regen-ai-panel");
+    const uploadPanel = document.getElementById("image-regen-upload-panel");
+    const actionBtn = document.getElementById("regenerate-image-btn");
+    if (aiPanel) aiPanel.hidden = next !== "ai";
+    if (uploadPanel) uploadPanel.hidden = next !== "upload";
+    if (actionBtn) {
+      actionBtn.textContent = next === "upload" ? "Use this image" : "Regenerate";
+    }
+    if (next === "upload" && openPicker) {
+      document.getElementById("regen-image-file")?.click();
+    }
+  }
+
+  function clearRegenUpload() {
+    regenUploadBase64 = null;
+    regenUploadName = "";
+    const fileInput = document.getElementById("regen-image-file");
+    if (fileInput) fileInput.value = "";
+    const nameEl = document.getElementById("regen-image-name");
+    if (nameEl) nameEl.textContent = "No file chosen";
+    const thumb = document.getElementById("regen-image-thumb");
+    if (thumb) {
+      thumb.removeAttribute("src");
+      thumb.classList.remove("is-visible");
+    }
+  }
+
+  function setRegenUpload({ base64, dataUrl, name }) {
+    regenUploadBase64 = base64;
+    regenUploadName = name || "image";
+    const nameEl = document.getElementById("regen-image-name");
+    if (nameEl) nameEl.textContent = regenUploadName;
+    const thumb = document.getElementById("regen-image-thumb");
+    if (thumb) {
+      thumb.src = dataUrl || imageDataUrl(base64);
+      thumb.classList.add("is-visible");
+    }
+    const preview = document.getElementById("regen-modal-image");
+    if (preview) {
+      preview.src = dataUrl || imageDataUrl(base64);
+      preview.hidden = false;
+    }
+  }
+
+  function syncEditorImage() {
+    const wrap = document.getElementById("editor-image-wrap");
+    const img = document.getElementById("editor-image");
+    const row = document.querySelector(".ws-story-row");
+    if (!wrap || !img) return;
+    if (currentImageBase64) {
+      img.src = imageDataUrl(currentImageBase64);
+      wrap.hidden = false;
+      wrap.classList.add("is-visible");
+      row?.classList.add("has-image");
+    } else {
+      img.removeAttribute("src");
+      wrap.hidden = true;
+      wrap.classList.remove("is-visible");
+      row?.classList.remove("has-image");
+    }
   }
 
   function openImageFullscreen() {
@@ -1901,10 +2506,7 @@
     const overlay = document.getElementById("image-fullscreen");
     const img = document.getElementById("fullscreen-image");
     if (!overlay || !img) return;
-    const raw = currentImageBase64.startsWith("data:")
-      ? currentImageBase64
-      : `data:image/png;base64,${currentImageBase64}`;
-    img.src = raw;
+    img.src = imageDataUrl(currentImageBase64);
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -1916,6 +2518,192 @@
     const img = document.getElementById("fullscreen-image");
     if (img) img.removeAttribute("src");
     document.body.style.overflow = "";
+  }
+
+  function openImageRegenModal({ preferUpload = false } = {}) {
+    const modal = document.getElementById("image-regen-modal");
+    const preview = document.getElementById("regen-modal-image");
+    const feedback = document.getElementById("image-feedback");
+    if (!modal || !preview) return;
+    if (currentImageBase64) {
+      preview.src = imageDataUrl(currentImageBase64);
+      preview.hidden = false;
+    } else {
+      preview.removeAttribute("src");
+      preview.hidden = true;
+    }
+    if (feedback) feedback.value = "";
+    clearRegenUpload();
+    const startUpload = preferUpload || !currentImageBase64;
+    setRegenMode(startUpload ? "upload" : "ai", { openPicker: startUpload && !currentImageBase64 });
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (!startUpload && feedback) feedback.focus();
+  }
+
+  function closeImageRegenModal() {
+    const modal = document.getElementById("image-regen-modal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    clearRegenUpload();
+    setRegenMode("ai");
+  }
+
+  function captureMobileEditSnapshot() {
+    const payload = buildWorksheetPayload();
+    return {
+      title: payload.title || "",
+      story: payload.story || "",
+      questions: JSON.stringify(payload.questions || {}),
+    };
+  }
+
+  function mobileEditIsDirty() {
+    if (!mobileEditSnapshot) return false;
+    const now = captureMobileEditSnapshot();
+    return (
+      now.title !== mobileEditSnapshot.title ||
+      now.story !== mobileEditSnapshot.story ||
+      now.questions !== mobileEditSnapshot.questions
+    );
+  }
+
+  function restoreMobileEditSnapshot() {
+    if (!mobileEditSnapshot || !reviewContent) return;
+    let questions = {};
+    try {
+      questions = JSON.parse(mobileEditSnapshot.questions || "{}");
+    } catch (_) {
+      questions = reviewContent.questions || {};
+    }
+    populateReviewPanel({
+      title: mobileEditSnapshot.title,
+      story: mobileEditSnapshot.story,
+      questions,
+    });
+  }
+
+  function setMobileEditorMode(mode) {
+    const section = document.getElementById("editor-section");
+    const hub = document.getElementById("mobile-worksheet-hub");
+    const bar = document.getElementById("mobile-edit-bar");
+    if (!section) return;
+    mobileEditorMode = mode || "hub";
+    section.classList.remove(
+      "mobile-mode-hub",
+      "mobile-mode-passage",
+      "mobile-mode-questions"
+    );
+    if (!isMobileWorksheet()) {
+      if (hub) {
+        hub.hidden = true;
+        hub.classList.remove("is-visible");
+      }
+      if (bar) {
+        bar.hidden = true;
+        bar.classList.remove("is-visible");
+      }
+      mobileEditSnapshot = null;
+      mobileEditorMode = "hub";
+      return;
+    }
+    if (mobileEditorMode === "passage") {
+      section.classList.add("mobile-mode-passage");
+      if (hub) {
+        hub.hidden = true;
+        hub.classList.remove("is-visible");
+      }
+      if (bar) {
+        bar.hidden = false;
+        bar.classList.add("is-visible");
+      }
+      mobileEditSnapshot = captureMobileEditSnapshot();
+    } else if (mobileEditorMode === "questions") {
+      section.classList.add("mobile-mode-questions");
+      if (hub) {
+        hub.hidden = true;
+        hub.classList.remove("is-visible");
+      }
+      if (bar) {
+        bar.hidden = false;
+        bar.classList.add("is-visible");
+      }
+      mobileEditSnapshot = captureMobileEditSnapshot();
+    } else {
+      section.classList.add("mobile-mode-hub");
+      if (hub) {
+        hub.hidden = false;
+        hub.classList.add("is-visible");
+      }
+      if (bar) {
+        bar.hidden = true;
+        bar.classList.remove("is-visible");
+      }
+      mobileEditSnapshot = null;
+    }
+  }
+
+  function openUnsavedLeaveModal() {
+    return new Promise((resolve) => {
+      mobileUnsavedResolver = resolve;
+      const modal = document.getElementById("unsaved-leave-modal");
+      if (!modal) {
+        resolve(false);
+        return;
+      }
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
+  }
+
+  function closeUnsavedLeaveModal(leave) {
+    const modal = document.getElementById("unsaved-leave-modal");
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = "";
+    if (mobileUnsavedResolver) {
+      mobileUnsavedResolver(!!leave);
+      mobileUnsavedResolver = null;
+    }
+  }
+
+  async function leaveMobileEditIfAllowed() {
+    if (mobileEditIsDirty()) {
+      const leave = await openUnsavedLeaveModal();
+      if (!leave) return false;
+      restoreMobileEditSnapshot();
+    }
+    setMobileEditorMode("hub");
+    return true;
+  }
+
+  async function saveMobileEdit() {
+    const saveBtn = document.getElementById("mobile-edit-save");
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving…";
+    }
+    try {
+      await syncLiveContentToServer();
+      // Keep local reviewContent aligned with saved fields.
+      const payload = buildWorksheetPayload();
+      reviewContent = {
+        title: payload.title,
+        story: payload.story,
+        questions: Object.fromEntries(
+          questionEntries(payload.questions).map(([n, t]) => [`q${n}`, t])
+        ),
+      };
+      mobileEditSnapshot = captureMobileEditSnapshot();
+      setMobileEditorMode("hub");
+    } catch (err) {
+      showError(friendlyError(err));
+    } finally {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save";
+      }
+    }
   }
 
   function showWorksheetResult(data) {
@@ -1932,33 +2720,196 @@
     currentImageBase64 = data.image_base64 || null;
     currentGenerationId = data.generation_id || null;
     if (typeof data.include_image === "boolean") {
-      wantsIllustration = data.include_image;
-      document.getElementById("include-image").checked = data.include_image;
+      if (!data.include_image || !currentImageBase64) {
+        setImageMode("none");
+      } else if (imageMode !== "upload") {
+        setImageMode("ai");
+      }
     }
     populateReviewPanel(reviewContent);
-    showPdfFromBase64(data.pdf_base64, reviewContent.title);
-    syncMobileImageReady();
+    syncEditorImage();
+    stashPdfBytesFromBase64(data.pdf_base64);
 
-    const editOpen = document.getElementById("review-form").style.display === "flex";
-    document.getElementById("review-empty").style.display = "none";
-    document.getElementById("image-feedback").value = "";
-    unlockMobileSteps(true);
-
-    if (isMobileWorksheet()) {
-      // Keep the edit form ready, but return to Preview so they can see the result.
-      document.getElementById("review-ready").style.display = "none";
-      document.getElementById("review-form").style.display = "flex";
-      document.getElementById("review-intro").style.display = "block";
-      setMobileStep("preview");
-    } else if (editOpen) {
-      document.getElementById("review-ready").style.display = "none";
-      document.getElementById("review-form").style.display = "flex";
-      document.getElementById("review-intro").style.display = "block";
-    } else {
-      document.getElementById("review-ready").style.display = "flex";
-      document.getElementById("review-form").style.display = "none";
-      document.getElementById("review-intro").style.display = "none";
+    document.getElementById("editor-empty").style.display = "none";
+    document.getElementById("editor-section").style.display = "flex";
+    const hubTitle = document.getElementById("mobile-hub-title");
+    if (hubTitle) {
+      hubTitle.textContent = (reviewContent.title || "Worksheet").trim() || "Worksheet ready";
     }
+    const feedback = document.getElementById("image-feedback");
+    if (feedback) feedback.value = "";
+    unlockMobileSteps(true);
+    setMobileStep("editor");
+    setMobileEditorMode("hub");
+    renderPerfAudit(data.perf_audit);
+  }
+
+  function _escHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function _fmtLatency(ms) {
+    if (ms == null || ms === undefined) return "—";
+    const n = Number(ms);
+    if (!Number.isFinite(n)) return "—";
+    if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 1 : 2)} s`;
+    return `${Math.round(n)} ms`;
+  }
+
+  function _fmtMem(kb) {
+    if (kb == null || kb === undefined) return null;
+    const n = Number(kb);
+    if (!Number.isFinite(n)) return null;
+    if (n >= 1024) return `${(n / 1024).toFixed(1)} MB peak`;
+    return `${Math.round(n)} KB peak`;
+  }
+
+  function _fmtRate(r) {
+    if (r == null || r === undefined) return "Not requested";
+    const pct = Number(r) * 100;
+    if (!Number.isFinite(pct)) return "Not requested";
+    if (pct === 0) return "0% missed";
+    return `${pct.toFixed(1)}% missed`;
+  }
+
+  function _tagList(items, cls) {
+    if (!items || !items.length) {
+      return `<span class="perf-tag ${cls || "muted"}">(none)</span>`;
+    }
+    return items.map((t) => `<span class="perf-tag ${cls || ""}">${_escHtml(t)}</span>`).join("");
+  }
+
+  function _coverageCard(title, rate, expected, missedFirst, missedAfter, emptyLabel) {
+    const requested = (expected || []).length > 0;
+    if (!requested) {
+      return `
+        <div class="perf-coverage">
+          <div class="perf-coverage-name">${_escHtml(title)}</div>
+          <div class="perf-coverage-rate">Not requested</div>
+          <div class="perf-coverage-meta">${_escHtml(emptyLabel)}</div>
+        </div>`;
+    }
+    const missed = missedFirst || [];
+    const after = missedAfter;
+    let tags;
+    if (missed.length) {
+      tags = `
+        <div class="perf-coverage-meta">Missing in first draft</div>
+        <div class="perf-tags">${_tagList(missed, "miss")}</div>`;
+      if (after && after.length === 0) {
+        tags += `<div class="perf-tags"><span class="perf-tag ok">All recovered after rewrite</span></div>`;
+      } else if (after && after.length) {
+        tags += `
+          <div class="perf-coverage-meta">Still missing after rewrite</div>
+          <div class="perf-tags">${_tagList(after, "miss")}</div>`;
+      }
+    } else {
+      tags = `<div class="perf-tags"><span class="perf-tag ok">Nothing missing</span></div>`;
+    }
+    return `
+      <div class="perf-coverage">
+        <div class="perf-coverage-name">${_escHtml(title)}</div>
+        <div class="perf-coverage-rate">${_escHtml(_fmtRate(rate))}</div>
+        <div class="perf-coverage-meta">${expected.length} requested</div>
+        ${tags}
+      </div>`;
+  }
+
+  function renderPerfAudit(audit) {
+    const panel = document.getElementById("perf-audit");
+    const body = document.getElementById("perf-audit-body");
+    if (!panel || !body) return;
+    if (!audit) {
+      panel.hidden = true;
+      body.innerHTML = "";
+      return;
+    }
+
+    const stages = audit.stageMetrics || {};
+    const stageLabels = {
+      initial: "Draft",
+      rewrite: "Rewrite",
+      scoring: "Scoring",
+      questions: "Questions",
+      image: "Illustration",
+      pdf: "PDF build",
+    };
+    const stageOrder = ["initial", "rewrite", "scoring", "questions", "image", "pdf"];
+    const stageCards = stageOrder.map((name) => {
+      const s = stages[name];
+      if (s == null) {
+        if (name !== "rewrite") return "";
+        return `
+          <div class="perf-stage is-empty">
+            <div class="perf-stage-name">${stageLabels[name]}</div>
+            <div class="perf-stage-latency">Skipped</div>
+            <div class="perf-stage-meta">No rewrite needed</div>
+          </div>`;
+      }
+      const meta = [];
+      const mem = _fmtMem(s.memPeakKb);
+      if (mem) meta.push(mem);
+      if (s.cpuMs != null && s.cpuMs !== undefined) {
+        meta.push(`${_fmtLatency(s.cpuMs)} CPU`);
+      }
+      if (name === "image") {
+        meta.push(`${s.attempts ?? "?"} attempt${s.attempts === 1 ? "" : "s"}`);
+        if (s.succeeded === false) meta.push("failed");
+      }
+      return `
+        <div class="perf-stage">
+          <div class="perf-stage-name">${stageLabels[name]}</div>
+          <div class="perf-stage-latency">${_escHtml(_fmtLatency(s.durationMs))}</div>
+          <div class="perf-stage-meta">Latency${meta.length ? " · " + _escHtml(meta.join(" · ")) : ""}</div>
+        </div>`;
+    }).join("");
+
+    const cov = audit.coverageDetail || {};
+    const vocab = cov.vocab || {};
+    const phon = cov.phonics || {};
+    const coverageHtml = `
+      <div class="perf-coverage-grid">
+        ${_coverageCard(
+          "Missing vocabulary",
+          audit.vocabMissRate,
+          vocab.expected,
+          vocab.missedFirstDraft,
+          vocab.missedAfterRewrite,
+          "No focus vocabulary on this run"
+        )}
+        ${_coverageCard(
+          "Missing phonics",
+          audit.phonicsMissRate,
+          phon.expected,
+          phon.missedFirstDraft,
+          phon.missedAfterRewrite,
+          "No focus phonics on this run"
+        )}
+      </div>`;
+
+    const totalLatency = audit.totalDurationMs != null
+      ? _fmtLatency(audit.totalDurationMs)
+      : "—";
+    const totalCpu = audit.totalCpuMs != null
+      ? _fmtLatency(audit.totalCpuMs)
+      : "—";
+    body.innerHTML = `
+      <div class="perf-stage-grid">${stageCards}</div>
+      <div class="perf-summary">
+        <span class="perf-chip">Expected <strong>${_escHtml(audit.expectedLevel ?? "—")}</strong></span>
+        <span class="perf-chip">Initial <strong>${_escHtml(audit.initialLevel ?? "—")}</strong></span>
+        <span class="perf-chip">Final <strong>${_escHtml(audit.trueLevel ?? "—")}</strong></span>
+        <span class="perf-chip ${audit.rewriteApplied ? "ok" : ""}">Rewrite <strong>${audit.rewriteApplied ? "applied" : "not needed"}</strong></span>
+        <span class="perf-chip">Total latency <strong>${_escHtml(totalLatency)}</strong></span>
+        <span class="perf-chip">Total CPU <strong>${_escHtml(totalCpu)}</strong></span>
+      </div>
+      ${coverageHtml}`;
+
+    panel.hidden = false;
   }
 
   function openImageFailModal(data) {
@@ -1980,8 +2931,7 @@
     pendingImageFailData = null;
     closeImageFailModal();
     if (!data) return;
-    wantsIllustration = false;
-    document.getElementById("include-image").checked = false;
+    setImageMode("none");
     showWorksheetResult({ ...data, include_image: false });
   }
 
@@ -2031,11 +2981,10 @@
   }
 
   function openEditPanel(advanceStep = true) {
-    document.getElementById("review-ready").style.display = "none";
-    document.getElementById("review-form").style.display = "flex";
-    document.getElementById("review-intro").style.display = "block";
-    syncMobileImageReady();
-    if (advanceStep) setMobileStep("review");
+    if (!reviewContent) return;
+    document.getElementById("editor-empty").style.display = "none";
+    document.getElementById("editor-section").style.display = "flex";
+    if (advanceStep) setMobileStep("editor");
   }
 
   function gradeValue(level) {
@@ -2291,9 +3240,14 @@
       return;
     }
 
-    wantsIllustration = document.getElementById("include-image").checked;
-    const includeImage = wantsIllustration;
-    document.getElementById("step-3").style.display = includeImage ? "" : "none";
+    if (imageMode === "upload" && !promptImageBase64) {
+      showError("Choose an image to upload, or switch to AI image / No image.");
+      return;
+    }
+
+    const includeImage = imageMode !== "none";
+    const usingUpload = imageMode === "upload" && !!promptImageBase64;
+    document.getElementById("step-3").style.display = includeImage && !usingUpload ? "" : "none";
 
     const btn = document.getElementById("generate-btn");
     btn.disabled = true;
@@ -2304,27 +3258,31 @@
     setStep(1);
 
     const t2 = setTimeout(() => setStep(2), 8000);
-    const t3 = includeImage ? setTimeout(() => setStep(3), 20000) : null;
-    const t4 = setTimeout(() => setStep(4), includeImage ? 30000 : 20000);
+    const t3 = includeImage && !usingUpload ? setTimeout(() => setStep(3), 20000) : null;
+    const t4 = setTimeout(() => setStep(4), includeImage && !usingUpload ? 30000 : 20000);
 
     try {
+      const generateBody = {
+        grade: selectedGrade,
+        reading_level: readingLevel,
+        interests,
+        focus_vocabulary: focusVocabulary,
+        focus_phonics: focusPhonics,
+        dok_level: dokLevel,
+        dok_levels: dokLevels,
+        dok_slots: dokSlots,
+        question_count: questionCount,
+        student_id: selectedStudent ? selectedStudent.student_id : null,
+        vocab_list_id: vocabListId,
+        include_image: includeImage
+      };
+      if (usingUpload) {
+        generateBody.image_base64 = promptImageBase64;
+      }
       const response = await fetch("/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          grade: selectedGrade,
-          reading_level: readingLevel,
-          interests,
-          focus_vocabulary: focusVocabulary,
-          focus_phonics: focusPhonics,
-          dok_level: dokLevel,
-          dok_levels: dokLevels,
-          dok_slots: dokSlots,
-          question_count: questionCount,
-          student_id: selectedStudent ? selectedStudent.student_id : null,
-          vocab_list_id: vocabListId,
-          include_image: includeImage
-        })
+        body: JSON.stringify(generateBody)
       });
 
       clearTimeout(t2); if (t3) clearTimeout(t3); clearTimeout(t4);
@@ -2352,51 +3310,70 @@
   }
 
   function populateReviewPanel(content) {
-    document.getElementById("review-title").value = content.title;
-    document.getElementById("review-story").value = content.story;
+    setEditableText(document.getElementById("review-title"), content.title || "");
+    setEditableText(document.getElementById("review-story"), content.story || "");
     const box = document.getElementById("review-questions");
     const entries = questionEntries(content.questions || {});
-    box.innerHTML = entries.map(([number]) => `
-      <div class="review-field">
-        <label for="review-q${number}">Question ${number}</label>
-        <input id="review-q${number}" type="text" />
+    box.innerHTML = entries.map(([number, text]) => `
+      <div class="ws-question">
+        <div class="ws-question-line">
+          <span class="ws-question-number">${number}.</span>
+          <span
+            id="review-q${number}"
+            class="ws-question-text"
+            contenteditable="true"
+            role="textbox"
+            data-question-number="${number}"
+            data-testid="review-q${number}"
+            aria-label="Question ${number}"
+          >${_escHtml(text || "")}</span>
+        </div>
+        <div class="ws-answer-line" aria-hidden="true"></div>
       </div>
     `).join("");
-    entries.forEach(([number, text]) => {
-      document.getElementById(`review-q${number}`).value = text || "";
-    });
   }
 
   async function updatePdf(regenerateImage) {
-    const updateBtn = document.getElementById("update-pdf-btn");
     const regenBtn = document.getElementById("regenerate-image-btn");
-    const imageFeedback = document.getElementById("image-feedback").value.trim();
+    const imageFeedback = (document.getElementById("image-feedback")?.value || "").trim();
     const payload = buildWorksheetPayload();
+    const uploadingOwn = regenerateImage && regenMode === "upload";
+    const regeneratingAi = regenerateImage && regenMode === "ai";
 
     if (!payload.title || !payload.story) {
-      showError("Title and story are required before updating the PDF.");
+      showError(
+        uploadingOwn
+          ? "Title and story are required before updating the illustration."
+          : "Title and story are required before regenerating the illustration."
+      );
       return;
     }
 
-    if (regenerateImage && !imageFeedback) {
+    if (regeneratingAi && !imageFeedback) {
       showError("Add illustration feedback before regenerating the image.");
       return;
     }
-
-    updateBtn.disabled = true;
-    regenBtn.disabled = true;
-    updateBtn.textContent = regenerateImage ? "Updating…" : "Updating PDF…";
-    regenBtn.textContent = regenerateImage ? "Regenerating…" : "Regenerate Illustration";
-
-    if (!regenerateImage && currentImageBase64) {
-      payload.image_base64 = currentImageBase64;
+    if (uploadingOwn && !regenUploadBase64) {
+      showError("Choose an image to upload.");
+      return;
     }
-    if (regenerateImage) {
+
+    if (regenBtn) {
+      regenBtn.disabled = true;
+      regenBtn.textContent = uploadingOwn ? "Updating…" : "Regenerating…";
+    }
+
+    if (uploadingOwn) {
+      payload.image_base64 = regenUploadBase64;
+      payload.include_image = true;
+    } else if (regeneratingAi) {
       payload.image_feedback = imageFeedback;
       payload.include_image = true;
+    } else if (currentImageBase64) {
+      payload.image_base64 = currentImageBase64;
+      payload.include_image = true;
     } else {
-      // Keep an existing picture on text edits; do not call Flux again.
-      payload.include_image = !!currentImageBase64;
+      payload.include_image = false;
     }
     payload.generation_id = currentGenerationId;
 
@@ -2412,6 +3389,12 @@
       }
 
       const data = await response.json();
+      closeImageRegenModal();
+      if (uploadingOwn && data.image_base64) {
+        setImageMode("upload");
+      } else if (regeneratingAi && data.image_base64) {
+        setImageMode("ai");
+      }
       if (data.image_failed) {
         openImageFailModal(data);
       } else {
@@ -2420,10 +3403,10 @@
     } catch (err) {
       showError(friendlyError(err));
     } finally {
-      updateBtn.disabled = false;
-      regenBtn.disabled = false;
-      updateBtn.textContent = "Update PDF";
-      regenBtn.textContent = "Regenerate Illustration";
+      if (regenBtn) {
+        regenBtn.disabled = false;
+        regenBtn.textContent = regenMode === "upload" ? "Use this image" : "Regenerate";
+      }
     }
   }
 
@@ -2437,19 +3420,20 @@
     fullscreenPdfRenderToken += 1;
     closePdfFullscreen();
     closeImageFullscreen();
+    closeImageRegenModal();
 
-    document.getElementById("pdf-section").style.display = "none";
-    document.getElementById("preview-empty").style.display = "flex";
-    document.getElementById("mobile-pdf-ready").hidden = true;
-    document.getElementById("mobile-image-ready").hidden = true;
-    document.getElementById("pdf-frame").removeAttribute("src");
-    document.getElementById("review-empty").style.display = "flex";
-    document.getElementById("review-ready").style.display = "none";
-    document.getElementById("review-form").style.display = "none";
-    document.getElementById("review-intro").style.display = "none";
+    document.getElementById("editor-section").style.display = "none";
+    document.getElementById("editor-empty").style.display = "flex";
+    syncEditorImage();
+    setMobileEditorMode("hub");
     document.getElementById("status-area").style.display = "none";
     document.getElementById("error-box").style.display = "none";
-    document.getElementById("image-feedback").value = "";
+    const feedback = document.getElementById("image-feedback");
+    if (feedback) feedback.value = "";
+    clearPromptImageUpload();
+    clearRegenUpload();
+    setImageMode("ai");
+    renderPerfAudit(null);
     const btn = document.getElementById("generate-btn");
     btn.disabled = false;
     btn.innerHTML = "Generate";
@@ -2467,6 +3451,10 @@
     if (e.key === "Escape") {
       closePdfFullscreen();
       closeImageFullscreen();
+      closeImageRegenModal();
+      if (!document.getElementById("unsaved-leave-modal").hidden) {
+        closeUnsavedLeaveModal(false);
+      }
       if (!document.getElementById("image-fail-modal").hidden) {
         continueWithoutImage();
       }
@@ -2475,11 +3463,126 @@
 
   document.getElementById("image-fail-continue").addEventListener("click", continueWithoutImage);
   document.getElementById("image-fail-retry").addEventListener("click", retryFailedImage);
+  document.getElementById("editor-image-wrap")?.addEventListener("click", openImageRegenModal);
+  document.getElementById("image-regen-cancel")?.addEventListener("click", closeImageRegenModal);
+  document.getElementById("regenerate-image-btn")?.addEventListener("click", () => updatePdf(true));
+
+  document.querySelectorAll("#image-mode .mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.imageMode;
+      const switchingToUpload = mode === "upload" && imageMode !== "upload";
+      setImageMode(mode, { openPicker: switchingToUpload });
+      if (mode !== "upload") clearPromptImageUpload();
+    });
+  });
+  document.getElementById("prompt-image-pick")?.addEventListener("click", () => {
+    document.getElementById("prompt-image-file")?.click();
+  });
+  document.getElementById("prompt-image-file")?.addEventListener("change", async (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const uploaded = await readImageFile(file);
+      setPromptImageUpload(uploaded);
+      setImageMode("upload");
+    } catch (err) {
+      clearPromptImageUpload();
+      showError(friendlyError(err));
+    }
+  });
+
+  document.querySelectorAll("#image-regen-modes .mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.regenMode;
+      const switchingToUpload = mode === "upload" && regenMode !== "upload";
+      setRegenMode(mode, { openPicker: switchingToUpload });
+      if (mode === "ai") {
+        clearRegenUpload();
+        const preview = document.getElementById("regen-modal-image");
+        if (preview && currentImageBase64) preview.src = imageDataUrl(currentImageBase64);
+      }
+    });
+  });
+  document.getElementById("regen-image-pick")?.addEventListener("click", () => {
+    document.getElementById("regen-image-file")?.click();
+  });
+  document.getElementById("regen-image-file")?.addEventListener("change", async (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const uploaded = await readImageFile(file);
+      setRegenUpload(uploaded);
+      setRegenMode("upload");
+    } catch (err) {
+      clearRegenUpload();
+      showError(friendlyError(err));
+    }
+  });
+
+  setImageMode("ai");
+  setRegenMode("ai");
+
+  // Keep the worksheet surface plain-text so edits mirror the PDF, not rich HTML.
+  document.getElementById("worksheet-doc")?.addEventListener("paste", (event) => {
+    const target = event.target.closest("[contenteditable='true']");
+    if (!target || !document.getElementById("worksheet-doc").contains(target)) return;
+    event.preventDefault();
+    const text = (event.clipboardData || window.clipboardData)?.getData("text/plain") || "";
+    document.execCommand("insertText", false, text);
+  });
+
+  document.getElementById("editor-ws-back")?.addEventListener("click", async () => {
+    if (isMobileWorksheet() && (mobileEditorMode === "passage" || mobileEditorMode === "questions")) {
+      const left = await leaveMobileEditIfAllowed();
+      if (!left) return;
+    }
+    setMobileStep("prompt");
+  });
+
+  document.getElementById("mobile-see-preview")?.addEventListener("click", () => {
+    if (!currentPdfBytes) {
+      showError("Preview isn’t ready yet. Try downloading once, or generate again.");
+      return;
+    }
+    openPdfFullscreen();
+  });
+  document.getElementById("mobile-download")?.addEventListener("click", (event) => {
+    saveAndDownload(event);
+  });
+  document.getElementById("mobile-edit-image")?.addEventListener("click", () => {
+    openImageRegenModal({ preferUpload: !currentImageBase64 });
+  });
+  document.getElementById("mobile-edit-passage")?.addEventListener("click", () => {
+    setMobileEditorMode("passage");
+  });
+  document.getElementById("mobile-edit-questions")?.addEventListener("click", () => {
+    setMobileEditorMode("questions");
+  });
+  document.getElementById("mobile-edit-back")?.addEventListener("click", () => {
+    leaveMobileEditIfAllowed();
+  });
+  document.getElementById("mobile-edit-save")?.addEventListener("click", () => {
+    saveMobileEdit();
+  });
+  document.getElementById("unsaved-leave-stay")?.addEventListener("click", () => {
+    closeUnsavedLeaveModal(false);
+  });
+  document.getElementById("unsaved-leave-discard")?.addEventListener("click", () => {
+    closeUnsavedLeaveModal(true);
+  });
+
+  window.addEventListener("resize", () => {
+    if (!reviewContent) return;
+    // Re-apply hub vs desktop chrome when crossing the mobile breakpoint.
+    setMobileEditorMode(isMobileWorksheet() ? (mobileEditorMode || "hub") : "hub");
+  });
 
   function showError(msg) {
     const el = document.getElementById("error-box");
     el.textContent = msg;
     el.style.display = "block";
+    // Errors live in the prompt column; surface them on mobile.
+    if (isMobileWorksheet()) setMobileStep("prompt");
   }
 </script>
 </body>

@@ -1,0 +1,15 @@
+bank.n.03
+bank.n.04
+bank.n.05
+bank.n.06
+bank.n.07
+savings_bank.n.02
+bank.n.09
+bank.n.10
+bank.v.01
+bank.v.02
+bank.v.03
+bank.v.04
+bank.v.05
+deposit.v.02
+bank.v.07

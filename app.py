@@ -167,6 +167,16 @@ if _env_text("RAILWAY_ENVIRONMENT") or _env_text("RAILWAY_PROJECT_ID") or _env_t
 
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
+from perf_audit import (
+    PERF_AUDIT_ENABLED,
+    ensure_tracemalloc_started,
+    measure,
+    sum_stage_cpu_ms,
+    sum_stage_duration_ms,
+)
+
+ensure_tracemalloc_started()
+
 
 def generate_confirmation_token(email):
     serializer = URLSafeTimedSerializer(app.secret_key)
@@ -216,6 +226,23 @@ GENERATION_ID_PATTERN = re.compile(r"[0-9a-f]{32}")
 def _json_error(exc, *, resource="foundry", status=500, log="Request failed"):
     app.logger.exception(log)
     return jsonify({"error": llm.user_error_message(exc, resource)}), status
+
+
+def _normalize_image_base64(raw):
+    """Accept raw base64 or a data:image/...;base64, URL from the upload UI."""
+    value = str(raw or "").strip()
+    if not value:
+        return ""
+    if value.startswith("data:"):
+        match = re.match(r"data:image/[\w+.-]+;base64,(.+)", value, re.DOTALL | re.I)
+        if not match:
+            return ""
+        value = match.group(1)
+    # Reject obviously non-base64 payloads early (keeps request bodies sane).
+    compact = re.sub(r"\s+", "", value)
+    if len(compact) < 32 or not re.fullmatch(r"[A-Za-z0-9+/]+=*", compact):
+        return ""
+    return compact
 
 
 def _phonics_value(raw):
@@ -430,13 +457,91 @@ def _level_label(level):
     return "K" if int(level) == 0 else str(level)
 
 
+def _perf_audit_payload(sheet_or_audit):
+    """Build the non-prod audit blob, or None when gated off / empty."""
+    if not PERF_AUDIT_ENABLED or not sheet_or_audit:
+        return None
+    if "stageMetrics" in sheet_or_audit or "coverageDetail" in sheet_or_audit:
+        src = sheet_or_audit
+    else:
+        return None
+    stages = src.get("stageMetrics") or {}
+    return {
+        "stageMetrics": stages,
+        "initialLevel": src.get("initialLevel"),
+        "rewriteApplied": src.get("rewriteApplied"),
+        "vocabMissRate": (
+            float(src["vocabMissRate"]) if src.get("vocabMissRate") is not None else None
+        ),
+        "phonicsMissRate": (
+            float(src["phonicsMissRate"]) if src.get("phonicsMissRate") is not None else None
+        ),
+        "coverageDetail": src.get("coverageDetail"),
+        "expectedLevel": src.get("expectedLevel"),
+        "trueLevel": src.get("trueLevel"),
+        "totalDurationMs": src.get("totalDurationMs")
+        if src.get("totalDurationMs") is not None
+        else sum_stage_duration_ms(stages),
+        "totalCpuMs": src.get("totalCpuMs")
+        if src.get("totalCpuMs") is not None
+        else sum_stage_cpu_ms(stages),
+        "correctionMode": src.get("correctionMode"),
+    }
+
+
+def _log_generation_perf(generation_id, audit, *, success):
+    """One structured perf line per generation. Never includes PII or passage text."""
+    if not PERF_AUDIT_ENABLED or not audit:
+        return
+    try:
+        stages = audit.get("stageMetrics") or {}
+        app.logger.info(
+            json.dumps(
+                {
+                    "event": "generation_perf",
+                    "generationId": generation_id,
+                    "success": bool(success),
+                    "correctionMode": audit.get("correctionMode"),
+                    "rewriteApplied": audit.get("rewriteApplied"),
+                    "totalDurationMs": audit.get("totalDurationMs"),
+                    "totalCpuMs": audit.get("totalCpuMs"),
+                    "stageMetrics": {
+                        name: (
+                            {
+                                "durationMs": stage.get("durationMs"),
+                                "memPeakKb": stage.get("memPeakKb"),
+                                "cpuMs": stage.get("cpuMs"),
+                                **(
+                                    {"attempts": stage["attempts"]}
+                                    if isinstance(stage, dict) and "attempts" in stage
+                                    else {}
+                                ),
+                                **(
+                                    {"succeeded": stage["succeeded"]}
+                                    if isinstance(stage, dict) and "succeeded" in stage
+                                    else {}
+                                ),
+                            }
+                            if isinstance(stage, dict)
+                            else None
+                        )
+                        for name, stage in stages.items()
+                    },
+                },
+                default=str,
+            )
+        )
+    except Exception:
+        app.logger.exception("generation_perf log failed")
+
+
 def _history_item(sheet):
     student = " ".join(
         part for part in (sheet.get("student_first_name"), sheet.get("student_last_name")) if part
     )
     last_downloaded = sheet.get("last_downloaded")
     created = sheet.get("versionCreatedAt") or sheet.get("createdAt")
-    return {
+    item = {
         "sheetid": sheet["sheetid"],
         "versionid": sheet.get("versionid"),
         "generation_id": sheet.get("generationid"),
@@ -462,6 +567,10 @@ def _history_item(sheet):
         "rating": sheet["rating"],
         "source": sheet.get("source") or "",
     }
+    audit = _perf_audit_payload(sheet)
+    if audit is not None:
+        item["perf_audit"] = audit
+    return item
 
 
 def _client_device():
@@ -2572,6 +2681,12 @@ def generate():
         include_image = True
     else:
         include_image = bool(include_image)
+    uploaded_image = _normalize_image_base64(body.get("image_base64"))
+    if uploaded_image and not include_image:
+        include_image = True
+    if include_image and body.get("image_base64") and not uploaded_image:
+        _log_generation_failure(teacher_id, 400, "invalid_request")
+        return jsonify({"error": "That image upload looks invalid. Try a PNG, JPG, WEBP, or GIF."}), 400
 
     try:
         (
@@ -2582,6 +2697,7 @@ def generate():
             leveling,
             image_failed,
             image_error,
+            audit,
         ) = llm_pipeline.generate_full_worksheet(
             grade,
             reading_level,
@@ -2594,6 +2710,7 @@ def generate():
             dok_counts=dok_counts,
             dok_slots=dok_slots,
             include_image=include_image,
+            existing_image_base64=uploaded_image or None,
         )
         if not is_pro:
             cache.mark_worksheet_used(teacher_id)
@@ -2605,7 +2722,7 @@ def generate():
             if custom
             else None
         )
-        generation_id = _stash_or_none(teacher_id, pdf_bytes, {
+        record = {
             "original": True,
             "sheettype": "worksheet",
             "title": (model_data.get("title") or "Worksheet")[:255],
@@ -2636,13 +2753,32 @@ def generate():
                 "phonics": _phonics_value(focus_phonics),
                 "focus_vocabulary": (focus_vocabulary or "").strip(),
             }),
-        })
+        }
+        if PERF_AUDIT_ENABLED and audit:
+            record["stageMetrics"] = audit.get("stageMetrics")
+            record["initialLevel"] = audit.get("initialLevel")
+            record["rewriteApplied"] = audit.get("rewriteApplied")
+            record["vocabMissRate"] = audit.get("vocabMissRate")
+            record["phonicsMissRate"] = audit.get("phonicsMissRate")
+            record["coverageDetail"] = audit.get("coverageDetail")
+        generation_id = _stash_or_none(teacher_id, pdf_bytes, record)
 
         sheet = (
             db.find_worksheet_by_generation(teacher_id, generation_id)
             if generation_id
             else None
         )
+        gen_metrics = (audit or {}).get("stageMetrics") or {}
+        # Sum stage durations for the Events row when audit is on.
+        total_ms = None
+        total_mem = None
+        if PERF_AUDIT_ENABLED and gen_metrics:
+            total_ms = sum_stage_duration_ms(gen_metrics)
+            for stage in gen_metrics.values():
+                if isinstance(stage, dict):
+                    peak = stage.get("memPeakKb")
+                    if peak is not None:
+                        total_mem = max(total_mem or 0, int(peak))
         if sheet is not None:
             events.log_event(
                 events.WORKSHEET_GENERATED,
@@ -2651,9 +2787,11 @@ def generate():
                 entity_id=sheet["sheetid"],
                 success=True,
                 status_code=200,
+                duration_ms=total_ms,
+                mem_peak_kb=total_mem,
             )
 
-        return jsonify({
+        payload = {
             "content": model_data,
             "image_base64": image_base64,
             "pdf_base64": base64.b64encode(pdf_bytes).decode(),
@@ -2662,7 +2800,19 @@ def generate():
             "include_image": include_image,
             "image_failed": bool(image_failed),
             "image_error": image_error,
-        })
+        }
+        if PERF_AUDIT_ENABLED and audit:
+            payload["perf_audit"] = {
+                **audit,
+                "expectedLevel": expected_level,
+                "trueLevel": record["trueLevel"],
+            }
+            _log_generation_perf(
+                generation_id,
+                payload["perf_audit"],
+                success=not image_failed,
+            )
+        return jsonify(payload)
     except Exception as exc:
         timed_out = isinstance(exc, (TimeoutError, RequestsTimeout)) or "timeout" in str(type(exc).__name__).lower()
         if timed_out:
@@ -2708,7 +2858,7 @@ def _ensure_parent_version(teacher_id, generation_id, pending):
         return None
 
 
-def _restash_edited_generation(body, pdf_bytes, source):
+def _restash_edited_generation(body, pdf_bytes, source, audit=None):
     """PDF edits and image regen each write a new version row."""
     generation_id = (body.get("generation_id") or "").strip()
     teacher = _verified_teacher()
@@ -2758,6 +2908,10 @@ def _restash_edited_generation(body, pdf_bytes, source):
             record["trueLevel"] = _measured_level(score_text(body["story"]).estimated_grade)
         except Exception:
             pass
+    if PERF_AUDIT_ENABLED and audit:
+        record["stageMetrics"] = audit.get("stageMetrics")
+        # Edits/regens do not re-run the vocab/phonics rewrite path; leave
+        # coverage fields unset so charts can distinguish initial vs edit.
     return _persist_and_stash(teacher_id, pdf_bytes, record)
 
 
@@ -2780,10 +2934,14 @@ def update_pdf():
 
     try:
         llm_pipeline.validate_structure(body)
-        existing_image = (body.get("image_base64") or "").strip()
+        existing_image = _normalize_image_base64(body.get("image_base64"))
+        if body.get("image_base64") and not existing_image and not (image_feedback or force_new_image):
+            _log_update_failure(teacher_id, 400, "invalid_request")
+            return jsonify({"error": "That image upload looks invalid. Try a PNG, JPG, WEBP, or GIF."}), 400
         if force_new_image:
             existing_image = ""
 
+        audit = {"stageMetrics": {}} if PERF_AUDIT_ENABLED else None
         try:
             pdf_bytes, image_base64 = llm_pipeline.build_pdf_bytes(
                 body,
@@ -2791,6 +2949,7 @@ def update_pdf():
                 existing_image_base64=existing_image or None,
                 grade=body.get("grade"),
                 include_image=include_image,
+                audit=audit,
             )
             image_failed = False
             image_error = None
@@ -2799,24 +2958,32 @@ def update_pdf():
             if not include_image or source == "edit":
                 raise
             app.logger.exception("Illustration failed during PDF update")
+            failed_stage = getattr(image_exc, "perf_audit_image_stage", None)
+            if audit is not None and failed_stage is not None:
+                audit.setdefault("stageMetrics", {})["image"] = failed_stage
             pdf_bytes, image_base64 = llm_pipeline.build_pdf_bytes(
                 body,
                 existing_image_base64=None,
                 grade=body.get("grade"),
                 include_image=False,
+                audit=audit,
             )
             image_failed = True
             image_error = llm.user_error_message(image_exc, "flux")
 
-        return jsonify({
+        generation_id = _restash_edited_generation(body, pdf_bytes, source, audit=audit)
+        payload = {
             "content": body,
             "image_base64": image_base64,
             "pdf_base64": base64.b64encode(pdf_bytes).decode(),
-            "generation_id": _restash_edited_generation(body, pdf_bytes, source),
+            "generation_id": generation_id,
             "include_image": include_image,
             "image_failed": bool(image_failed),
             "image_error": image_error,
-        })
+        }
+        if PERF_AUDIT_ENABLED and audit:
+            payload["perf_audit"] = audit
+        return jsonify(payload)
     except Exception as exc:
         timed_out = isinstance(exc, (TimeoutError, RequestsTimeout)) or "timeout" in str(type(exc).__name__).lower()
         if timed_out:
@@ -3097,6 +3264,59 @@ def inject_nav():
         "survey_pending_count": survey_pending,
         **_posthog_template_vars(),
     }
+
+
+@app.route("/api/admin/events")
+def api_admin_events():
+    """Admin Events list including durationMs / memPeakKb (non-prod useful)."""
+    teacher_id, error = _require_teacher_id()
+    if error:
+        return error
+    # No separate admin role yet — verified teachers can inspect; gate metrics
+    # display via PERF_AUDIT_ENABLED on the client/consumer.
+    import admin_metrics
+
+    try:
+        limit = min(int(request.args.get("limit") or 100), 500)
+        offset = max(int(request.args.get("offset") or 0), 0)
+    except ValueError:
+        return jsonify({"error": "Invalid limit or offset."}), 400
+    rows = admin_metrics.list_events_with_timing(limit=limit, offset=offset)
+    if not PERF_AUDIT_ENABLED:
+        for row in rows:
+            row.pop("durationMs", None)
+            row.pop("memPeakKb", None)
+    return jsonify({"events": rows, "perf_audit_enabled": PERF_AUDIT_ENABLED})
+
+
+@app.route("/api/admin/versions/<int:version_id>/perf")
+def api_admin_version_perf(version_id):
+    teacher_id, error = _require_teacher_id()
+    if error:
+        return error
+    import admin_metrics
+
+    detail = admin_metrics.version_perf_detail(version_id)
+    if detail is None:
+        return jsonify({"error": "Version not found."}), 404
+    if not PERF_AUDIT_ENABLED:
+        return jsonify({"perf_audit_enabled": False, "version": None})
+    return jsonify({"perf_audit_enabled": True, "version": detail})
+
+
+@app.route("/api/admin/perf/charts")
+def api_admin_perf_charts():
+    teacher_id, error = _require_teacher_id()
+    if error:
+        return error
+    import admin_metrics
+
+    filters = {
+        "date_from": request.args.get("from"),
+        "date_to": request.args.get("to"),
+        "app_version": request.args.get("app_version"),
+    }
+    return jsonify(admin_metrics.charts_bundle(**filters))
 
 
 if __name__ == "__main__":

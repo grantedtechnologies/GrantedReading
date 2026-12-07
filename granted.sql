@@ -154,6 +154,12 @@ CREATE TABLE `versions`(
     `feedback` TEXT NULL,
     `createdAt` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `costUsd` DECIMAL(10, 6) NULL,
+    `stageMetrics` JSON NULL,
+    `initialLevel` SMALLINT NULL,
+    `rewriteApplied` BOOLEAN NULL,
+    `vocabMissRate` DECIMAL(5,4) NULL,
+    `phonicsMissRate` DECIMAL(5,4) NULL,
+    `coverageDetail` JSON NULL,
     CONSTRAINT `versions_rating_check` CHECK (`rating` IS NULL OR (`rating` BETWEEN 1 AND 5))
 );
 ALTER TABLE
@@ -222,6 +228,8 @@ CREATE TABLE `Events`(
     `errorMessage` VARCHAR(500) NULL,
     `success` BOOLEAN NOT NULL,
     `ip` VARCHAR(255) NULL,
+    `durationMs` INT UNSIGNED NULL,
+    `memPeakKb` INT UNSIGNED NULL,
     CONSTRAINT `events_entity_pair_check` CHECK ((`entity` IS NULL) = (`entityid` IS NULL)),
     CONSTRAINT `events_success_message_check` CHECK (
         (`success` = 1 AND `errorMessage` IS NULL)

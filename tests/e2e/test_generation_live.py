@@ -71,10 +71,12 @@ def test_live_generation_structure_level_and_judge(page, base_url, live_teacher)
     )
     page.get_by_test_id("interests").fill(interest)
     page.get_by_test_id("generate-btn").click()
+    page.get_by_test_id("worksheet-editor").wait_for(state="visible", timeout=300000)
     page.wait_for_function(
         """() => {
-          const frame = document.querySelector('[data-testid="worksheet-preview"]');
-          return frame && frame.getAttribute('src');
+          const title = document.querySelector('[data-testid="review-title"]');
+          const text = (title && (title.innerText || title.textContent) || '').trim();
+          return text.length > 0;
         }""",
         timeout=300000,
     )

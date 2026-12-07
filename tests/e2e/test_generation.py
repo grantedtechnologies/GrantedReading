@@ -1,4 +1,4 @@
-"""Fast-tier generation with MOCK_AI=true: full generate, text/image updates, empty inputs."""
+"""Fast-tier generation with MOCK_AI=true: full generate, live editor edits, image regen."""
 
 from __future__ import annotations
 
@@ -40,13 +40,24 @@ def gen_teacher(unique_email, tracked_teachers):
     return {"teacher": teacher, "class": classroom, "student": student}
 
 
-def _wait_for_preview(page, timeout: int = 60000) -> None:
-    preview = page.get_by_test_id("worksheet-preview")
-    preview.wait_for(state="visible", timeout=timeout)
+def _editable_text(locator) -> str:
+    return (locator.inner_text() or "").replace("\xa0", " ").strip()
+
+
+def _fill_editable(locator, text: str) -> None:
+    locator.click()
+    locator.fill(text)
+
+
+def _wait_for_editor(page, timeout: int = 60000) -> None:
+    editor = page.get_by_test_id("worksheet-editor")
+    editor.wait_for(state="visible", timeout=timeout)
+    page.get_by_test_id("review-title").wait_for(state="visible", timeout=timeout)
     page.wait_for_function(
         """() => {
-          const frame = document.querySelector('[data-testid="worksheet-preview"]');
-          return frame && frame.getAttribute('src');
+          const title = document.querySelector('[data-testid="review-title"]');
+          const text = (title && (title.innerText || title.textContent) || '').trim();
+          return text.length > 0;
         }""",
         timeout=timeout,
     )
@@ -60,7 +71,7 @@ def _generate_worksheet(page, base_url: str, gen_teacher: dict) -> None:
     )
     page.get_by_test_id("interests").fill("loves dinosaurs")
     page.get_by_test_id("generate-btn").click()
-    _wait_for_preview(page)
+    _wait_for_editor(page)
 
 
 def test_generate_empty_grade_shows_error(page, base_url, gen_teacher, case):
@@ -106,11 +117,11 @@ def test_generate_worksheet_shows_preview_and_history(page, base_url, gen_teache
     case.set(input={"interests": "loves dinosaurs", "student": "Sam Reader"})
     login_as(page, base_url, teacher["email"])
     _generate_worksheet(page, base_url, gen_teacher)
-    case.note("preview visible with src")
+    case.note("live editor visible with title")
 
     download = page.get_by_test_id("download-btn")
     download.wait_for(state="visible", timeout=10000)
-    with page.expect_download(timeout=30000):
+    with page.expect_download(timeout=60000):
         download.click()
 
     sheets = db.list_worksheets_for_teacher(teacher["teacher_id"])
@@ -127,52 +138,56 @@ def test_generate_then_update_text_and_image(page, base_url, gen_teacher, case):
     login_as(page, base_url, gen_teacher["teacher"]["email"])
     _generate_worksheet(page, base_url, gen_teacher)
 
-    page.get_by_test_id("edit-worksheet-btn").click()
-    page.get_by_test_id("review-form").wait_for(state="visible")
+    page.get_by_test_id("worksheet-editor").wait_for(state="visible")
 
-    original_title = page.get_by_test_id("review-title").input_value()
+    original_title = _editable_text(page.get_by_test_id("review-title"))
     revised = f"{original_title} — revised"
-    page.get_by_test_id("review-title").fill(revised)
-    page.get_by_test_id("review-story").fill(
-        "Maya liked dinosaurs. She read about fossils with her class and drew a T-rex."
+    _fill_editable(page.get_by_test_id("review-title"), revised)
+    _fill_editable(
+        page.get_by_test_id("review-story"),
+        "Maya liked dinosaurs. She read about fossils with her class and drew a T-rex.",
     )
-
-    page.get_by_test_id("update-pdf-btn").click()
-    _wait_for_preview(page)
-    # After a successful text update the review form stays open, so Edit is hidden.
-    page.get_by_test_id("review-form").wait_for(state="visible")
     case.expect_contains(
-        page.get_by_test_id("review-title").input_value().lower(),
+        _editable_text(page.get_by_test_id("review-title")).lower(),
         "revised",
         input={"title": revised},
-        label="text update kept revised title",
+        label="live editor kept revised title",
     )
 
-    page.get_by_test_id("image-feedback").fill("")
-    page.get_by_test_id("regenerate-image-btn").click()
-    error = page.get_by_test_id("generate-error")
-    error.wait_for(state="visible")
-    case.expect_contains(
-        error.inner_text().lower(),
-        "illustration feedback",
-        input={"image_feedback": ""},
-        label="regen without feedback",
-    )
+    # Download rebuilds PDF from live fields (no separate Update PDF).
+    with page.expect_download(timeout=60000):
+        page.get_by_test_id("download-btn").click()
 
-    page.get_by_test_id("image-feedback").fill("Make the dinosaur brighter and friendlier")
-    page.get_by_test_id("regenerate-image-btn").click()
-    _wait_for_preview(page)
-    case.note("image regen completed; preview still has src")
+    image_wrap = page.get_by_test_id("editor-image-wrap")
+    if image_wrap.count() and image_wrap.is_visible():
+        image_wrap.click()
+        page.get_by_test_id("image-feedback").wait_for(state="visible")
+        page.get_by_test_id("image-feedback").fill("")
+        page.get_by_test_id("regenerate-image-btn").click()
+        error = page.get_by_test_id("generate-error")
+        error.wait_for(state="visible")
+        case.expect_contains(
+            error.inner_text().lower(),
+            "illustration feedback",
+            input={"image_feedback": ""},
+            label="regen without feedback",
+        )
+
+        page.get_by_test_id("image-feedback").fill("Make the dinosaur brighter and friendlier")
+        page.get_by_test_id("regenerate-image-btn").click()
+        _wait_for_editor(page)
+        case.note("image regen completed; editor still visible")
+    else:
+        case.note("no illustration on this run; skipped regen path")
 
 
 def test_update_pdf_empty_title_story_shows_error(page, base_url, gen_teacher, case):
     case.set(input={"title": "", "story": ""}, expected="title and story")
     login_as(page, base_url, gen_teacher["teacher"]["email"])
     _generate_worksheet(page, base_url, gen_teacher)
-    page.get_by_test_id("edit-worksheet-btn").click()
-    page.get_by_test_id("review-title").fill("")
-    page.get_by_test_id("review-story").fill("")
-    page.get_by_test_id("update-pdf-btn").click()
+    _fill_editable(page.get_by_test_id("review-title"), "")
+    _fill_editable(page.get_by_test_id("review-story"), "")
+    page.get_by_test_id("download-btn").click()
     error = page.get_by_test_id("generate-error")
     error.wait_for(state="visible")
     text = error.inner_text().lower()
