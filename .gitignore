@@ -6,4 +6,12 @@ worksheets/
 venv/
 __pycache__/
 .pytest_cache/
+.rag_cache/
+data/corpus.csv
+data/corpus_passages/
+data/corpus_labels.csv
+data/corpus_flow_baseline.txt
+rewritefeature/*.npy
+rewritefeature/*.npz
+rewritefeature/*.pdf
 .DS_Store

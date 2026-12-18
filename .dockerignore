@@ -7,6 +7,12 @@ worksheets
 __pycache__
 **/__pycache__
 .pytest_cache
+.rag_cache
+rewritefeature
+data/corpus.csv
+data/corpus_passages
+data/corpus_labels.csv
+data/corpus_flow_baseline.txt
 .DS_Store
 *.pyc
 tests

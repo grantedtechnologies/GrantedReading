@@ -359,22 +359,58 @@ def _structured_model_name():
         return _structured_model
 
 
-def generate_text(prompt, system=None):
-    """Free-text model call (rewrites, open-ended writing)."""
+def _with_rag_system(
+    system: str | None,
+    query: str,
+    *,
+    default_system: str,
+    use_rag: bool,
+) -> str:
+    """Attach local RAG reference context to the system message; fail soft."""
+    base = (system or default_system).strip()
+    if not use_rag:
+        return base
+    try:
+        from rag import build_rag_context
+
+        context = build_rag_context(query)
+    except Exception as exc:
+        logger.warning("Manual RAG unavailable; continuing without context: %s", exc)
+        return base
+    if not context:
+        return base
+    return f"{base}\n\n{context}"
+
+
+def generate_text(prompt, system=None, *, use_rag=True, rag_query=None):
+    """Free-text model call via direct chat.completions + manual RAG."""
     from ai_fixtures import mock_ai_enabled, mock_generate_text
 
     if mock_ai_enabled():
         return mock_generate_text(prompt, system=system)
     ensure_ai_configured()
-    content = prompt
-    if system:
-        content = f"{system.strip()}\n\n{prompt}"
+    sys_msg = _with_rag_system(
+        system,
+        rag_query or prompt,
+        default_system="You are a helpful K-12 reading and writing assistant.",
+        use_rag=use_rag,
+    )
+    messages = [
+        {"role": "system", "content": sys_msg},
+        {"role": "user", "content": prompt},
+    ]
     try:
-        _, openai_client = _get_openai_client()
-        response = openai_client.responses.create(input=content)
+        client = _get_structured_client()
+        response = client.chat.completions.create(
+            model=_structured_model_name(),
+            messages=messages,
+        )
     except Exception as exc:
         raise RuntimeError(user_error_message(exc, "foundry")) from exc
-    text = response.output_text
+    try:
+        text = response.choices[0].message.content
+    except (AttributeError, IndexError, TypeError) as exc:
+        raise RuntimeError(FOUNDRY_DOWN) from exc
     if text is None or not str(text).strip():
         raise RuntimeError(FOUNDRY_DOWN)
     return text
@@ -393,19 +429,29 @@ def _parse_json_object(raw_text) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
-def generate_json(prompt, schema, *, name="response", system=None) -> dict:
-    """Enforced JSON via chat.completions response_format (strict schema)."""
+def generate_json(
+    prompt,
+    schema,
+    *,
+    name="response",
+    system=None,
+    use_rag=True,
+    rag_query=None,
+) -> dict:
+    """Enforced JSON via chat.completions response_format (strict schema) + manual RAG."""
     from ai_fixtures import mock_ai_enabled, mock_generate_json
 
     if mock_ai_enabled():
         return mock_generate_json(prompt, schema, name=name)
     ensure_ai_configured()
+    sys_msg = _with_rag_system(
+        system,
+        rag_query or prompt,
+        default_system="Return only valid JSON that matches the required schema.",
+        use_rag=use_rag,
+    )
     messages = [
-        {
-            "role": "system",
-            "content": system
-            or "Return only valid JSON that matches the required schema.",
-        },
+        {"role": "system", "content": sys_msg},
         {"role": "user", "content": prompt},
     ]
     try:

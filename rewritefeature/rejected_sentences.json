@@ -1,0 +1,3209 @@
+{
+  "bank.n.05": [
+    {
+      "sentence": "The hospital keeps a blood bank for emergencies.",
+      "reason": "wrong_sense",
+      "best_match": "deposit.v.02",
+      "own_score": 0.025,
+      "best_score": 0.18
+    },
+    {
+      "sentence": "Our school has a food bank for families in need.",
+      "reason": "wrong_sense",
+      "best_match": "depository_financial_institution.n.01",
+      "own_score": 0.036,
+      "best_score": 0.145
+    },
+    {
+      "sentence": "The blood bank saved many lives during the disaster.",
+      "reason": "wrong_sense",
+      "best_match": "depository_financial_institution.n.01",
+      "own_score": -0.012,
+      "best_score": 0.129
+    },
+    {
+      "sentence": "The community set up a toy bank for holiday gifts.",
+      "reason": "wrong_sense",
+      "best_match": "savings_bank.n.02",
+      "own_score": 0.106,
+      "best_score": 0.262
+    },
+    {
+      "sentence": "The family had a wood bank to use during winter storms.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.03",
+      "own_score": -0.105,
+      "best_score": 0.207
+    },
+    {
+      "sentence": "They created a book bank for children without any books.",
+      "reason": "wrong_sense",
+      "best_match": "savings_bank.n.02",
+      "own_score": 0.152,
+      "best_score": 0.341
+    }
+  ],
+  "bank.n.07": [
+    {
+      "sentence": "The race car slowed down as it drove around the steep bank.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.01",
+      "own_score": 0.207,
+      "best_score": 0.624
+    },
+    {
+      "sentence": "The roller coaster's bank made the ride feel faster.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.01",
+      "own_score": 0.143,
+      "best_score": 0.388
+    },
+    {
+      "sentence": "The go-kart tilted on the bank of the track.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.01",
+      "own_score": 0.196,
+      "best_score": 0.617
+    },
+    {
+      "sentence": "The bank in the road kept the truck from tipping over.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.10",
+      "own_score": 0.177,
+      "best_score": 0.31
+    },
+    {
+      "sentence": "I leaned into the bank while riding my bicycle.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.01",
+      "own_score": 0.075,
+      "best_score": 0.616
+    },
+    {
+      "sentence": "The bank on the curve stopped the car from sliding.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.10",
+      "own_score": 0.296,
+      "best_score": 0.476
+    },
+    {
+      "sentence": "The sled flew up the bank as it turned the corner.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.01",
+      "own_score": 0.117,
+      "best_score": 0.752
+    }
+  ],
+  "savings_bank.n.02": [
+    {
+      "sentence": "She painted a yellow flower on her wooden bank.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.01",
+      "own_score": -0.057,
+      "best_score": 0.531
+    }
+  ],
+  "bank.n.09": [
+    {
+      "sentence": "My mom deposited money at the bank on Main Street.",
+      "reason": "wrong_sense",
+      "best_match": "depository_financial_institution.n.01",
+      "own_score": 0.367,
+      "best_score": 0.571
+    },
+    {
+      "sentence": "We went to the bank to open a new savings account.",
+      "reason": "wrong_sense",
+      "best_match": "depository_financial_institution.n.01",
+      "own_score": 0.411,
+      "best_score": 0.612
+    },
+    {
+      "sentence": "The bank teller counted out my allowance for me.",
+      "reason": "wrong_sense",
+      "best_match": "depository_financial_institution.n.01",
+      "own_score": 0.297,
+      "best_score": 0.49
+    },
+    {
+      "sentence": "Our school took a field trip to see the bank's lobby.",
+      "reason": "wrong_sense",
+      "best_match": "depository_financial_institution.n.01",
+      "own_score": 0.403,
+      "best_score": 0.567
+    },
+    {
+      "sentence": "Dad waited in line at the bank to pay a bill.",
+      "reason": "wrong_sense",
+      "best_match": "depository_financial_institution.n.01",
+      "own_score": 0.304,
+      "best_score": 0.542
+    }
+  ],
+  "bank.v.01": [
+    {
+      "sentence": "He watched the sled bank on the snowy hill.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.01",
+      "own_score": 0.202,
+      "best_score": 0.484
+    }
+  ],
+  "bank.v.02": [
+    {
+      "sentence": "The farmer banks the field's edge with a low wall of mud.",
+      "reason": "wrong_sense",
+      "best_match": "bank.n.03",
+      "own_score": 0.134,
+      "best_score": 0.322
+    },
+    {
+      "sentence": "I am banking the sand around the tent to block the wind.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.01",
+      "own_score": -0.013,
+      "best_score": 0.421
+    },
+    {
+      "sentence": "She banked the fire pit with a ring of bricks.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.01",
+      "own_score": 0.21,
+      "best_score": 0.421
+    },
+    {
+      "sentence": "The crew banks the ditch with logs to make it stronger.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.01",
+      "own_score": 0.14,
+      "best_score": 0.345
+    },
+    {
+      "sentence": "He banks the snow into a high pile around the tree.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.01",
+      "own_score": 0.014,
+      "best_score": 0.44
+    }
+  ],
+  "bank.v.03": [
+    {
+      "sentence": "I need to bank my allowance every week.",
+      "reason": "wrong_sense",
+      "best_match": "deposit.v.02",
+      "own_score": 0.164,
+      "best_score": 0.388
+    },
+    {
+      "sentence": "She banks at the credit union downtown.",
+      "reason": "wrong_sense",
+      "best_match": "deposit.v.02",
+      "own_score": 0.166,
+      "best_score": 0.269
+    },
+    {
+      "sentence": "We should bank this check before it expires.",
+      "reason": "wrong_sense",
+      "best_match": "deposit.v.02",
+      "own_score": 0.182,
+      "best_score": 0.311
+    },
+    {
+      "sentence": "They decided to bank with a local bank instead.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "My mom banks her paycheck every Friday.",
+      "reason": "wrong_sense",
+      "best_match": "deposit.v.02",
+      "own_score": -0.041,
+      "best_score": 0.555
+    },
+    {
+      "sentence": "The business needs to bank its daily earnings.",
+      "reason": "wrong_sense",
+      "best_match": "deposit.v.02",
+      "own_score": 0.095,
+      "best_score": 0.217
+    }
+  ],
+  "bank.v.04": [
+    {
+      "sentence": "Please bank for our group so we can start playing Monopoly.",
+      "reason": "wrong_sense",
+      "best_match": "deposit.v.02",
+      "own_score": 0.128,
+      "best_score": 0.234
+    },
+    {
+      "sentence": "To keep things fair, our neighbor will bank for the next three hands.",
+      "reason": "wrong_sense",
+      "best_match": "trust.v.01",
+      "own_score": 0.085,
+      "best_score": 0.214
+    }
+  ],
+  "bank.v.05": [
+    {
+      "sentence": "My aunt wants to bank in our town.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.03",
+      "own_score": 0.227,
+      "best_score": 0.576
+    },
+    {
+      "sentence": "They plan to bank in the new office building.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.03",
+      "own_score": 0.236,
+      "best_score": 0.478
+    },
+    {
+      "sentence": "I will bank with my brother next year.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.03",
+      "own_score": 0.231,
+      "best_score": 0.394
+    },
+    {
+      "sentence": "Our neighbor decided to bank in a small city.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.03",
+      "own_score": 0.245,
+      "best_score": 0.561
+    },
+    {
+      "sentence": "You need a license to bank in this state.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.03",
+      "own_score": 0.482,
+      "best_score": 0.701
+    }
+  ],
+  "deposit.v.02": [
+    {
+      "sentence": "I always bank my coins in the piggy bank at home.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "bank.v.07": [
+    {
+      "sentence": "The scout carefully banked the flames to slow their burn.",
+      "reason": "wrong_sense",
+      "best_match": "bank.v.01",
+      "own_score": 0.21,
+      "best_score": 0.471
+    }
+  ],
+  "play.n.06": [
+    {
+      "sentence": "The full play of his muscles helped him lift the heavy box.",
+      "reason": "wrong_sense",
+      "best_match": "looseness.n.05",
+      "own_score": 0.127,
+      "best_score": 0.235
+    },
+    {
+      "sentence": "She made good play of her tools to build a birdhouse.",
+      "reason": "wrong_sense",
+      "best_match": "bid.n.02",
+      "own_score": 0.086,
+      "best_score": 0.236
+    },
+    {
+      "sentence": "The play of sunlight through the leaves created patterns.",
+      "reason": "wrong_sense",
+      "best_match": "shimmer.n.01",
+      "own_score": 0.157,
+      "best_score": 0.612
+    },
+    {
+      "sentence": "The chef's play of flavors made the soup delicious.",
+      "reason": "wrong_sense",
+      "best_match": "shimmer.n.01",
+      "own_score": 0.143,
+      "best_score": 0.282
+    },
+    {
+      "sentence": "The play of gears in the machine was smooth.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.24",
+      "own_score": 0.045,
+      "best_score": 0.356
+    }
+  ],
+  "bid.n.02": [
+    {
+      "sentence": "The team's play for the trophy was bold and smart.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.03",
+      "own_score": 0.199,
+      "best_score": 0.322
+    },
+    {
+      "sentence": "His play for the lead role surprised everyone.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.10",
+      "own_score": 0.132,
+      "best_score": 0.402
+    }
+  ],
+  "play.n.08": [
+    {
+      "sentence": "Through imaginative play, she became a brave knight saving a dragon.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.01",
+      "own_score": 0.299,
+      "best_score": 0.442
+    },
+    {
+      "sentence": "Play like this, where they pretend to be animals, helps them learn.",
+      "reason": "wrong_sense",
+      "best_match": "dally.v.01",
+      "own_score": 0.233,
+      "best_score": 0.571
+    },
+    {
+      "sentence": "During free play, the kids invented a new game with rules they made up.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.218,
+      "best_score": 0.351
+    }
+  ],
+  "playing_period.n.01": [
+    {
+      "sentence": "Play continued after the soccer players took a short break.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "The referee stopped play because a player was injured.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "fun.n.02": [
+    {
+      "sentence": "His teasing was all in play, not meant to hurt.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.05",
+      "own_score": 0.087,
+      "best_score": 0.429
+    },
+    {
+      "sentence": "She joined the play, joking about his messy hair.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.02",
+      "own_score": 0.182,
+      "best_score": 0.712
+    },
+    {
+      "sentence": "The friends' play included gentle jokes about each other's lunches.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.02",
+      "own_score": 0.217,
+      "best_score": 0.578
+    },
+    {
+      "sentence": "Her play was sharp but always made him smile.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.17",
+      "own_score": 0.105,
+      "best_score": 0.254
+    },
+    {
+      "sentence": "They engaged in playful banter, a kind of harmless play.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "play.n.14": [
+    {
+      "sentence": "The children's laughter was pure play during recess.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.08",
+      "own_score": 0.271,
+      "best_score": 0.457
+    },
+    {
+      "sentence": "We joined in the play of tag on the grassy field.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.03",
+      "own_score": 0.173,
+      "best_score": 0.281
+    },
+    {
+      "sentence": "Her idea of play included jumping rope and singing.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.08",
+      "own_score": 0.039,
+      "best_score": 0.446
+    },
+    {
+      "sentence": "The park was filled with the sounds of happy play.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.218,
+      "best_score": 0.351
+    },
+    {
+      "sentence": "For fun, we had a play of hide-and-seek in the garden.",
+      "reason": "wrong_sense",
+      "best_match": "play.n.02",
+      "own_score": 0.189,
+      "best_score": 0.39
+    },
+    {
+      "sentence": "Play at the carnival meant rides and silly games.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.29",
+      "own_score": 0.092,
+      "best_score": 0.663
+    },
+    {
+      "sentence": "Even as rain fell, they continued their play in puddles.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.201,
+      "best_score": 0.341
+    }
+  ],
+  "play.n.17": [
+    {
+      "sentence": "She won the match with her expert play of the blade.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.31",
+      "own_score": 0.323,
+      "best_score": 0.426
+    }
+  ],
+  "play.v.13": [
+    {
+      "sentence": "My dad pressed play on the CD player.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "The speaker plays music from my tablet.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.07",
+      "own_score": 0.283,
+      "best_score": 0.503
+    },
+    {
+      "sentence": "After school, I played my favorite audiobook.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.06",
+      "own_score": 0.18,
+      "best_score": 0.447
+    },
+    {
+      "sentence": "The car radio plays songs while we drive.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.07",
+      "own_score": 0.351,
+      "best_score": 0.467
+    },
+    {
+      "sentence": "She plays lullabies on the record player.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "I pressed play to hear the story.",
+      "reason": "wrong_sense",
+      "best_match": "free_rein.n.01",
+      "own_score": 0.081,
+      "best_score": 0.245
+    },
+    {
+      "sentence": "The old cassette player plays my mom's favorite songs.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "play.v.14": [
+    {
+      "sentence": "The choir played the cathedral during the festival.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.03",
+      "own_score": 0.458,
+      "best_score": 0.56
+    }
+  ],
+  "play.v.15": [
+    {
+      "sentence": "The player hesitated, unsure which card to play next.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "play.v.17": [
+    {
+      "sentence": "She decided to play fair in the game.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.31",
+      "own_score": 0.156,
+      "best_score": 0.345
+    },
+    {
+      "sentence": "He chose to play safe during the hike.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.12,
+      "best_score": 0.328
+    },
+    {
+      "sentence": "The leader asked everyone to play nice.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.12",
+      "own_score": 0.264,
+      "best_score": 0.436
+    },
+    {
+      "sentence": "I try to play honestly in all situations.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.32",
+      "own_score": 0.119,
+      "best_score": 0.336
+    },
+    {
+      "sentence": "They promised to play by the rules.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.32",
+      "own_score": 0.22,
+      "best_score": 0.362
+    },
+    {
+      "sentence": "She told her friend to play kindly.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.152,
+      "best_score": 0.369
+    },
+    {
+      "sentence": "He always plays fair in group projects.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.07",
+      "own_score": -0.051,
+      "best_score": 0.391
+    }
+  ],
+  "toy.v.02": [
+    {
+      "sentence": "She liked to play with her hair when she was thinking.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.398,
+      "best_score": 0.507
+    },
+    {
+      "sentence": "He played with the small ball in his pocket during class.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.01",
+      "own_score": 0.235,
+      "best_score": 0.46
+    }
+  ],
+  "play.v.20": [
+    {
+      "sentence": "He played his charm to get the last cookie.",
+      "reason": "wrong_sense",
+      "best_match": "bet.v.02",
+      "own_score": 0.195,
+      "best_score": 0.357
+    },
+    {
+      "sentence": "He played his knowledge of history to win the debate.",
+      "reason": "wrong_sense",
+      "best_match": "bet.v.02",
+      "own_score": 0.087,
+      "best_score": 0.257
+    },
+    {
+      "sentence": "The team played on the referee's bad eyesight to get away with fouls.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.33",
+      "own_score": 0.124,
+      "best_score": 0.278
+    },
+    {
+      "sentence": "He played his mother's worry about grades to stay home from school.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.03",
+      "own_score": 0.123,
+      "best_score": 0.337
+    }
+  ],
+  "play.v.22": [
+    {
+      "sentence": "His loud voice played poorly in the sleepy classroom.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.09",
+      "own_score": 0.276,
+      "best_score": 0.425
+    }
+  ],
+  "dally.v.01": [
+    {
+      "sentence": "She played with his hope, offering help she never gave.",
+      "reason": "wrong_sense",
+      "best_match": "toy.v.02",
+      "own_score": 0.069,
+      "best_score": 0.505
+    },
+    {
+      "sentence": "The king played with his subjects' loyalty for fun.",
+      "reason": "wrong_sense",
+      "best_match": "toy.v.02",
+      "own_score": 0.046,
+      "best_score": 0.453
+    },
+    {
+      "sentence": "They played with the old man's kindness, taking advantage.",
+      "reason": "wrong_sense",
+      "best_match": "toy.v.02",
+      "own_score": 0.13,
+      "best_score": 0.448
+    },
+    {
+      "sentence": "He plays with the team's morale by changing his mind.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.20",
+      "own_score": -0.024,
+      "best_score": 0.356
+    },
+    {
+      "sentence": "She played with the job applicant's excitement and then withdrew.",
+      "reason": "wrong_sense",
+      "best_match": "toy.v.02",
+      "own_score": -0.014,
+      "best_score": 0.472
+    }
+  ],
+  "play.v.24": [
+    {
+      "sentence": "The loose rope played freely in the pulley.",
+      "reason": "wrong_sense",
+      "best_match": "toy.v.02",
+      "own_score": 0.316,
+      "best_score": 0.424
+    }
+  ],
+  "act.v.10": [
+    {
+      "sentence": "She hopes to play the lead role in the school musical.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.03",
+      "own_score": 0.324,
+      "best_score": 0.471
+    },
+    {
+      "sentence": "They are playing two characters each in the big play.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "We played for an audience of parents last night.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.14",
+      "own_score": 0.233,
+      "best_score": 0.388
+    },
+    {
+      "sentence": "The actor plays a detective in the new film.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.03",
+      "own_score": 0.369,
+      "best_score": 0.564
+    },
+    {
+      "sentence": "I want to play a funny part in the skit.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.05",
+      "own_score": 0.215,
+      "best_score": 0.382
+    },
+    {
+      "sentence": "He practiced his lines to act better in the class drama.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.06",
+      "own_score": 0.102,
+      "best_score": 0.246
+    },
+    {
+      "sentence": "The actress will act her role in the musical tonight.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "We watched him act nervously in the school play.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.02",
+      "own_score": 0.069,
+      "best_score": 0.263
+    }
+  ],
+  "play.v.26": [
+    {
+      "sentence": "The orchestra played beautifully in the concert hall.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.03",
+      "own_score": 0.204,
+      "best_score": 0.609
+    },
+    {
+      "sentence": "Our school play is playing for three nights only.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "The play was played on a small outdoor stage.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "play.v.28": [
+    {
+      "sentence": "The fountain plays cool water into the pool.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.09",
+      "own_score": 0.276,
+      "best_score": 0.406
+    },
+    {
+      "sentence": "She played the garden hose on the thirsty plants.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.09",
+      "own_score": 0.24,
+      "best_score": 0.437
+    },
+    {
+      "sentence": "Water plays from the sprinkler onto the green grass.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.09",
+      "own_score": 0.244,
+      "best_score": 0.442
+    },
+    {
+      "sentence": "He played the fire hose at the burning building.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.07",
+      "own_score": 0.188,
+      "best_score": 0.465
+    },
+    {
+      "sentence": "The hose played a stream of water across the driveway.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.09",
+      "own_score": 0.299,
+      "best_score": 0.596
+    },
+    {
+      "sentence": "Water plays from the showerhead in a steady flow.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.09",
+      "own_score": 0.293,
+      "best_score": 0.412
+    },
+    {
+      "sentence": "They played the water cannon at the cheering crowd.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.06",
+      "own_score": 0.252,
+      "best_score": 0.385
+    },
+    {
+      "sentence": "The small hose played a gentle spray on the flowers.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.09",
+      "own_score": 0.238,
+      "best_score": 0.673
+    }
+  ],
+  "play.v.29": [
+    {
+      "sentence": "My uncle likes to play the horses every weekend.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.062,
+      "best_score": 0.452
+    },
+    {
+      "sentence": "They went to the casino to play blackjack for money.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.15",
+      "own_score": 0.282,
+      "best_score": 0.456
+    },
+    {
+      "sentence": "She will play her savings on the poker game tonight.",
+      "reason": "wrong_sense",
+      "best_match": "bet.v.02",
+      "own_score": 0.267,
+      "best_score": 0.495
+    },
+    {
+      "sentence": "He learned to play the stock market with small bets.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.15",
+      "own_score": 0.312,
+      "best_score": 0.481
+    },
+    {
+      "sentence": "At the fair, you can play the ring toss for a prize.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.15",
+      "own_score": 0.31,
+      "best_score": 0.427
+    },
+    {
+      "sentence": "I will not play if I cannot afford to lose.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.32",
+      "own_score": 0.149,
+      "best_score": 0.353
+    }
+  ],
+  "bet.v.02": [
+    {
+      "sentence": "My uncle loves to play on horse races.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.187,
+      "best_score": 0.461
+    },
+    {
+      "sentence": "She will play her allowance on the card game.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.15",
+      "own_score": 0.42,
+      "best_score": 0.542
+    }
+  ],
+  "play.v.31": [
+    {
+      "sentence": "He played the puck straight into the goal.",
+      "reason": "wrong_sense",
+      "best_match": "maneuver.n.03",
+      "own_score": 0.306,
+      "best_score": 0.415
+    },
+    {
+      "sentence": "The tennis player played a perfect lob shot.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "Our coach showed us how to play a fastball.",
+      "reason": "wrong_sense",
+      "best_match": "maneuver.n.03",
+      "own_score": 0.332,
+      "best_score": 0.446
+    },
+    {
+      "sentence": "The batter played the ball to the left field.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.33",
+      "own_score": 0.22,
+      "best_score": 0.44
+    }
+  ],
+  "play.v.32": [
+    {
+      "sentence": "She carefully played her best card to win the game.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.15",
+      "own_score": 0.162,
+      "best_score": 0.613
+    },
+    {
+      "sentence": "The knight was played to block the opponent's move.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.15",
+      "own_score": 0.194,
+      "best_score": 0.378
+    },
+    {
+      "sentence": "He played the queen early in the match.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.31",
+      "own_score": 0.031,
+      "best_score": 0.35
+    },
+    {
+      "sentence": "The player played the last piece on the board.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "During the game, she played her highest card triumphantly.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.15",
+      "own_score": 0.09,
+      "best_score": 0.611
+    },
+    {
+      "sentence": "They played the king to escape a trap.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.03",
+      "own_score": 0.139,
+      "best_score": 0.352
+    }
+  ],
+  "play.v.33": [
+    {
+      "sentence": "He played the quarterback in the championship game.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.01",
+      "own_score": 0.361,
+      "best_score": 0.592
+    },
+    {
+      "sentence": "She plays the best player at every tournament.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "play.v.35": [
+    {
+      "sentence": "The fisherman let the big fish play until it was tired.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.009,
+      "best_score": 0.465
+    },
+    {
+      "sentence": "Dad taught me to play the trout so it wouldn't break the line.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.131,
+      "best_score": 0.347
+    },
+    {
+      "sentence": "When the salmon fights, you must play it slowly.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.15",
+      "own_score": 0.164,
+      "best_score": 0.387
+    },
+    {
+      "sentence": "The angler let the bass play for a while before reeling it in.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.07",
+      "own_score": 0.021,
+      "best_score": 0.353
+    },
+    {
+      "sentence": "To land a big fish, you need to play it carefully.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.32",
+      "own_score": 0.164,
+      "best_score": 0.363
+    },
+    {
+      "sentence": "She let the fish play against the current until it gave up.",
+      "reason": "wrong_sense",
+      "best_match": "toy.v.02",
+      "own_score": 0.014,
+      "best_score": 0.226
+    },
+    {
+      "sentence": "The guide showed us how to play a hooked fish without losing it.",
+      "reason": "wrong_sense",
+      "best_match": "play.v.05",
+      "own_score": 0.229,
+      "best_score": 0.399
+    }
+  ],
+  "form.n.09": [
+    {
+      "sentence": "That form of butterfly has orange spots on its wings.",
+      "reason": "wrong_sense",
+      "best_match": "kind.n.01",
+      "own_score": 0.203,
+      "best_score": 0.321
+    }
+  ],
+  "form.n.10": [
+    {
+      "sentence": "Her report used a question-and-answer form.",
+      "reason": "wrong_sense",
+      "best_match": "form.n.08",
+      "own_score": 0.239,
+      "best_score": 0.541
+    }
+  ],
+  "form.n.11": [
+    {
+      "sentence": "The water changed form and became ice.",
+      "reason": "wrong_sense",
+      "best_match": "phase.n.02",
+      "own_score": 0.04,
+      "best_score": 0.28
+    },
+    {
+      "sentence": "The artist used clay to create a beautiful form.",
+      "reason": "wrong_sense",
+      "best_match": "form.n.16",
+      "own_score": -0.08,
+      "best_score": 0.327
+    },
+    {
+      "sentence": "The cloud shifted form and looked like a rabbit.",
+      "reason": "wrong_sense",
+      "best_match": "human_body.n.01",
+      "own_score": 0.107,
+      "best_score": 0.216
+    },
+    {
+      "sentence": "The poem took the form of a funny rhyme.",
+      "reason": "wrong_sense",
+      "best_match": "form.n.10",
+      "own_score": 0.389,
+      "best_score": 0.522
+    }
+  ],
+  "form.v.07": [
+    {
+      "sentence": "The cookie dough began to form little balls on the pan.",
+      "reason": "wrong_sense",
+      "best_match": "shape.v.03",
+      "own_score": 0.374,
+      "best_score": 0.6
+    },
+    {
+      "sentence": "Clouds started to form in the blue sky this morning.",
+      "reason": "wrong_sense",
+      "best_match": "form.v.03",
+      "own_score": 0.202,
+      "best_score": 0.324
+    },
+    {
+      "sentence": "As the clay spun, it began to form a pot.",
+      "reason": "wrong_sense",
+      "best_match": "shape.v.03",
+      "own_score": 0.344,
+      "best_score": 0.569
+    },
+    {
+      "sentence": "The ice crystals form delicate patterns on the window.",
+      "reason": "wrong_sense",
+      "best_match": "form.v.02",
+      "own_score": 0.304,
+      "best_score": 0.467
+    },
+    {
+      "sentence": "The sand started to form a mountain under my fingers.",
+      "reason": "wrong_sense",
+      "best_match": "shape.v.03",
+      "own_score": 0.307,
+      "best_score": 0.452
+    },
+    {
+      "sentence": "The wet snow will form a snowball if you pack it tight.",
+      "reason": "wrong_sense",
+      "best_match": "shape.v.03",
+      "own_score": 0.341,
+      "best_score": 0.554
+    }
+  ],
+  "club.n.03": [
+    {
+      "sentence": "The museum displayed a stone age hunting club.",
+      "reason": "wrong_sense",
+      "best_match": "club.n.02",
+      "own_score": 0.045,
+      "best_score": 0.297
+    }
+  ],
+  "golf_club.n.02": [
+    {
+      "sentence": "After the shot, she carefully placed the club in her bag.",
+      "reason": "wrong_sense",
+      "best_match": "club.n.03",
+      "own_score": 0.281,
+      "best_score": 0.453
+    }
+  ],
+  "club.n.06": [
+    {
+      "sentence": "She drew a club from the deck of cards.",
+      "reason": "wrong_sense",
+      "best_match": "golf_club.n.02",
+      "own_score": 0.229,
+      "best_score": 0.371
+    },
+    {
+      "sentence": "The magician showed the audience a club card.",
+      "reason": "wrong_sense",
+      "best_match": "cabaret.n.01",
+      "own_score": 0.057,
+      "best_score": 0.222
+    }
+  ],
+  "club.v.02": [
+    {
+      "sentence": "We clubbed at my house to watch a movie on Friday.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": 0.175,
+      "best_score": 0.31
+    },
+    {
+      "sentence": "The families clubbed together to share snacks at the zoo.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": 0.369,
+      "best_score": 0.484
+    },
+    {
+      "sentence": "Kids from the block club in the backyard to draw with chalk.",
+      "reason": "wrong_sense",
+      "best_match": "club.n.02",
+      "own_score": 0.129,
+      "best_score": 0.307
+    },
+    {
+      "sentence": "They clubbed at the library to read stories aloud.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": 0.295,
+      "best_score": 0.413
+    },
+    {
+      "sentence": "We clubbed on the porch to chat about our day.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": 0.245,
+      "best_score": 0.407
+    },
+    {
+      "sentence": "The cousins clubbed together to build a giant fort.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": 0.28,
+      "best_score": 0.603
+    }
+  ],
+  "club.v.03": [
+    {
+      "sentence": "The angry mob tried to club the thief with wooden sticks.",
+      "reason": "wrong_sense",
+      "best_match": "club.n.03",
+      "own_score": 0.099,
+      "best_score": 0.258
+    },
+    {
+      "sentence": "She watched the guard club the snake to protect the children.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": 0.043,
+      "best_score": 0.222
+    },
+    {
+      "sentence": "In the old movie, the villain used a bat to club his enemy.",
+      "reason": "wrong_sense",
+      "best_match": "club.n.03",
+      "own_score": 0.153,
+      "best_score": 0.279
+    },
+    {
+      "sentence": "The caveman learned to club animals for food long ago.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.02",
+      "own_score": 0.022,
+      "best_score": 0.285
+    }
+  ],
+  "club.v.04": [
+    {
+      "sentence": "The baker clubbed the dough into a lump.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": -0.052,
+      "best_score": 0.308
+    },
+    {
+      "sentence": "She clubbed the cotton balls together for a craft.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": -0.032,
+      "best_score": 0.46
+    },
+    {
+      "sentence": "The kids clubbed the snow into a tight ball.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": 0.012,
+      "best_score": 0.369
+    },
+    {
+      "sentence": "He clubbed the clay into a round shape.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": -0.072,
+      "best_score": 0.378
+    },
+    {
+      "sentence": "The mud clubbed into sticky clumps on her boots.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": -0.013,
+      "best_score": 0.286
+    },
+    {
+      "sentence": "They clubbed the wool into felt by pressing hard.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": -0.013,
+      "best_score": 0.415
+    },
+    {
+      "sentence": "The sand clubbed into a hard mass when wet.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": -0.032,
+      "best_score": 0.309
+    },
+    {
+      "sentence": "She clubbed the shreds of paper into a dense wad.",
+      "reason": "wrong_sense",
+      "best_match": "club.v.01",
+      "own_score": 0.018,
+      "best_score": 0.385
+    }
+  ],
+  "front.n.03": [
+    {
+      "sentence": "Under his sleepy front, he was actually wide awake.",
+      "reason": "wrong_sense",
+      "best_match": "presence.n.02",
+      "own_score": 0.042,
+      "best_score": 0.183
+    }
+  ],
+  "front.n.04": [
+    {
+      "sentence": "The front of the school has a big red door.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.095,
+      "best_score": 0.468
+    },
+    {
+      "sentence": "She painted the front of the box with blue stars.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.227,
+      "best_score": 0.328
+    },
+    {
+      "sentence": "The front of the car got scratched in the accident.",
+      "reason": "wrong_sense",
+      "best_match": "front.a.01",
+      "own_score": 0.141,
+      "best_score": 0.371
+    },
+    {
+      "sentence": "We sat on the front of the boat to watch the dolphins.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.032,
+      "best_score": 0.414
+    },
+    {
+      "sentence": "He wrote his name on the front of the paper.",
+      "reason": "wrong_sense",
+      "best_match": "front.a.01",
+      "own_score": 0.023,
+      "best_score": 0.328
+    },
+    {
+      "sentence": "The front of the house is covered in yellow flowers.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.049,
+      "best_score": 0.545
+    },
+    {
+      "sentence": "The cat licked the front of its paw after stepping in milk.",
+      "reason": "wrong_sense",
+      "best_match": "front.a.01",
+      "own_score": 0.08,
+      "best_score": 0.3
+    }
+  ],
+  "front.n.06": [
+    {
+      "sentence": "On the science front, we built a volcano for the fair.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.097,
+      "best_score": 0.205
+    },
+    {
+      "sentence": "They focused on the safety front, adding new bike lanes.",
+      "reason": "wrong_sense",
+      "best_match": "front.a.01",
+      "own_score": -0.029,
+      "best_score": 0.247
+    },
+    {
+      "sentence": "On the art front, the students painted a mural for the park.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": -0.025,
+      "best_score": 0.2
+    }
+  ],
+  "front.n.09": [
+    {
+      "sentence": "The cat sat at the front of the classroom.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.411,
+      "best_score": 0.552
+    },
+    {
+      "sentence": "Put your name on the front of your paper.",
+      "reason": "wrong_sense",
+      "best_match": "front.a.01",
+      "own_score": 0.198,
+      "best_score": 0.298
+    },
+    {
+      "sentence": "I can see the front of the school from here.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.323,
+      "best_score": 0.464
+    },
+    {
+      "sentence": "The front of the car has a big dent.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.185,
+      "best_score": 0.395
+    },
+    {
+      "sentence": "The front of the house has a red door.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.229,
+      "best_score": 0.606
+    },
+    {
+      "sentence": "Please sit at the front of the bus.",
+      "reason": "wrong_sense",
+      "best_match": "front.n.01",
+      "own_score": 0.371,
+      "best_score": 0.472
+    }
+  ],
+  "screen.n.03": [
+    {
+      "sentence": "Bright colors flashed on the screen during the video game.",
+      "reason": "wrong_sense",
+      "best_match": "screen.n.01",
+      "own_score": 0.369,
+      "best_score": 0.578
+    }
+  ],
+  "screen.n.05": [
+    {
+      "sentence": "The screen on the tent door zipped shut at night.",
+      "reason": "wrong_sense",
+      "best_match": "screen_door.n.01",
+      "own_score": 0.276,
+      "best_score": 0.411
+    },
+    {
+      "sentence": "Mice chewed a hole in the porch screen.",
+      "reason": "wrong_sense",
+      "best_match": "screen_door.n.01",
+      "own_score": 0.196,
+      "best_score": 0.563
+    },
+    {
+      "sentence": "Dad fixed the torn screen on the back door.",
+      "reason": "wrong_sense",
+      "best_match": "screen_door.n.01",
+      "own_score": 0.267,
+      "best_score": 0.425
+    },
+    {
+      "sentence": "I pushed the screen open to look at the garden.",
+      "reason": "wrong_sense",
+      "best_match": "screen_door.n.01",
+      "own_score": 0.048,
+      "best_score": 0.48
+    }
+  ],
+  "sieve.n.01": [
+    {
+      "sentence": "Dad used a screen to separate the large coffee crystals from the powder.",
+      "reason": "wrong_sense",
+      "best_match": "screen.n.05",
+      "own_score": 0.154,
+      "best_score": 0.323
+    },
+    {
+      "sentence": "We shook the screen to sort the tiny pebbles from the sand.",
+      "reason": "wrong_sense",
+      "best_match": "screen.n.03",
+      "own_score": -0.12,
+      "best_score": 0.387
+    },
+    {
+      "sentence": "A screen in the kitchen catches lumps before they go into the cake mix.",
+      "reason": "wrong_sense",
+      "best_match": "screen.n.03",
+      "own_score": 0.043,
+      "best_score": 0.328
+    },
+    {
+      "sentence": "Mom cleaned the screen after sifting the powdered sugar for cookies.",
+      "reason": "wrong_sense",
+      "best_match": "screen_door.n.01",
+      "own_score": -0.037,
+      "best_score": 0.434
+    }
+  ],
+  "screen.n.09": [
+    {
+      "sentence": "Mom placed a folding screen around the baby's changing table for privacy.",
+      "reason": "wrong_sense",
+      "best_match": "screen.n.05",
+      "own_score": 0.144,
+      "best_score": 0.355
+    },
+    {
+      "sentence": "Dad bought a bamboo screen to create a cozy nook in the playroom.",
+      "reason": "wrong_sense",
+      "best_match": "screen.n.05",
+      "own_score": 0.165,
+      "best_score": 0.314
+    },
+    {
+      "sentence": "We used a colorful screen to hide the closet during the party.",
+      "reason": "wrong_sense",
+      "best_match": "screen.n.05",
+      "own_score": 0.063,
+      "best_score": 0.306
+    }
+  ],
+  "screen.v.02": [
+    {
+      "sentence": "The detective screened the evidence for clues.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.01",
+      "own_score": 0.106,
+      "best_score": 0.52
+    },
+    {
+      "sentence": "The teacher screened the students' homework for mistakes.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.01",
+      "own_score": 0.104,
+      "best_score": 0.396
+    },
+    {
+      "sentence": "The airport guard screens every suitcase for safety.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": 0.047,
+      "best_score": 0.279
+    },
+    {
+      "sentence": "The scientist screened the soil samples for germs.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.01",
+      "own_score": 0.036,
+      "best_score": 0.721
+    },
+    {
+      "sentence": "The chef screened the beans to remove bad ones.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.01",
+      "own_score": 0.039,
+      "best_score": 0.343
+    },
+    {
+      "sentence": "The police screened the crowd for suspects.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.01",
+      "own_score": 0.081,
+      "best_score": 0.428
+    }
+  ],
+  "screen.v.03": [
+    {
+      "sentence": "We need to screen each volunteer before they can help at the shelter.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.02",
+      "own_score": 0.268,
+      "best_score": 0.431
+    },
+    {
+      "sentence": "The camp screens campers to ensure everyone is safe.",
+      "reason": "wrong_sense",
+      "best_match": "screen.n.05",
+      "own_score": 0.056,
+      "best_score": 0.262
+    }
+  ],
+  "screen.v.04": [
+    {
+      "sentence": "We will screen the movie in the school auditorium tonight.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.02",
+      "own_score": 0.168,
+      "best_score": 0.275
+    },
+    {
+      "sentence": "Our class plans to screen the video about animals.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.02",
+      "own_score": 0.128,
+      "best_score": 0.333
+    },
+    {
+      "sentence": "They screen the show on the big wall in the park.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.02",
+      "own_score": 0.095,
+      "best_score": 0.279
+    },
+    {
+      "sentence": "Grandma and I will screen the film in the living room.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.02",
+      "own_score": 0.117,
+      "best_score": 0.279
+    },
+    {
+      "sentence": "The theater screens the same movie three times a day.",
+      "reason": "wrong_sense",
+      "best_match": "blind.n.03",
+      "own_score": -0.032,
+      "best_score": 0.183
+    },
+    {
+      "sentence": "We screen our vacation videos for friends and family.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.02",
+      "own_score": 0.074,
+      "best_score": 0.282
+    }
+  ],
+  "screen.v.05": [
+    {
+      "sentence": "The thick curtains screen the light from my room.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": 0.009,
+      "best_score": 0.441
+    },
+    {
+      "sentence": "A tall fence screens the garden from the busy street.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": -0.115,
+      "best_score": 0.4
+    },
+    {
+      "sentence": "Mom uses a hat to screen her face from the sun.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": 0.044,
+      "best_score": 0.542
+    },
+    {
+      "sentence": "The umbrella screens us from the raindrops.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": -0.071,
+      "best_score": 0.405
+    },
+    {
+      "sentence": "A row of trees screens the playground from the wind.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": -0.1,
+      "best_score": 0.327
+    },
+    {
+      "sentence": "Dad holds up a book to screen the glare off the table.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": 0.07,
+      "best_score": 0.373
+    },
+    {
+      "sentence": "The blinds screen the bright morning sun so I can sleep.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": 0.047,
+      "best_score": 0.252
+    },
+    {
+      "sentence": "A big tree screens our house from the neighbor's view.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": -0.105,
+      "best_score": 0.343
+    }
+  ],
+  "riddle.v.03": [
+    {
+      "sentence": "The farmer used a large sieve to screen the wheat from the chaff.",
+      "reason": "wrong_sense",
+      "best_match": "shield.v.01",
+      "own_score": 0.148,
+      "best_score": 0.411
+    },
+    {
+      "sentence": "We need to screen the harvested quinoa to separate the tiny seeds from the plant bits.",
+      "reason": "wrong_sense",
+      "best_match": "screen.v.01",
+      "own_score": 0.209,
+      "best_score": 0.337
+    }
+  ],
+  "fix.n.04": [
+    {
+      "sentence": "She got a fix from the inspector to avoid the parking ticket.",
+      "reason": "wrong_sense",
+      "best_match": "fix.n.02",
+      "own_score": 0.249,
+      "best_score": 0.355
+    }
+  ],
+  "fix.v.06": [
+    {
+      "sentence": "Can you fix the order of the numbers in this list?",
+      "reason": "wrong_sense",
+      "best_match": "fixate.v.03",
+      "own_score": 0.215,
+      "best_score": 0.328
+    }
+  ],
+  "fixate.v.03": [
+    {
+      "sentence": "We need to fix the bookshelf so it won't wobble.",
+      "reason": "wrong_sense",
+      "best_match": "repair.v.01",
+      "own_score": 0.145,
+      "best_score": 0.471
+    },
+    {
+      "sentence": "She tried to fix the loose leg on the old table.",
+      "reason": "wrong_sense",
+      "best_match": "repair.v.01",
+      "own_score": 0.159,
+      "best_score": 0.363
+    },
+    {
+      "sentence": "We can fix the tent firmly to the ground with stakes.",
+      "reason": "wrong_sense",
+      "best_match": "fasten.v.01",
+      "own_score": 0.227,
+      "best_score": 0.36
+    }
+  ],
+  "sterilize.v.02": [
+    {
+      "sentence": "Fixing animals helps reduce the number of stray pets.",
+      "reason": "wrong_sense",
+      "best_match": "fix.v.10",
+      "own_score": 0.142,
+      "best_score": 0.385
+    }
+  ],
+  "act.v.04": [
+    {
+      "sentence": "Who will act in your place when you go on vacation?",
+      "reason": "wrong_sense",
+      "best_match": "act.v.02",
+      "own_score": 0.074,
+      "best_score": 0.358
+    }
+  ],
+  "act.v.06": [
+    {
+      "sentence": "The actors found that scene acts easily in the park.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "act.v.08": [
+    {
+      "sentence": "We like to act silly when we play outside.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.02",
+      "own_score": 0.153,
+      "best_score": 0.432
+    },
+    {
+      "sentence": "The children act out fun games after school.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.05",
+      "own_score": 0.034,
+      "best_score": 0.203
+    },
+    {
+      "sentence": "Dad said to stop acting and finish our chores.",
+      "reason": "wrong_sense",
+      "best_match": "dissemble.v.03",
+      "own_score": -0.053,
+      "best_score": 0.179
+    },
+    {
+      "sentence": "It is fun to act like a cat for a while.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.02",
+      "own_score": 0.113,
+      "best_score": 0.377
+    },
+    {
+      "sentence": "They act happy on the playground every day.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.02",
+      "own_score": 0.046,
+      "best_score": 0.284
+    },
+    {
+      "sentence": "The puppy acts playful with its new ball.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.04",
+      "own_score": -0.038,
+      "best_score": 0.239
+    },
+    {
+      "sentence": "He acts busy with crayons and paper.",
+      "reason": "wrong_sense",
+      "best_match": "act.v.04",
+      "own_score": -0.063,
+      "best_score": 0.407
+    }
+  ],
+  "heart.n.06": [
+    {
+      "sentence": "I have a heart for helping others in need.",
+      "reason": "wrong_sense",
+      "best_match": "heart.n.03",
+      "own_score": 0.211,
+      "best_score": 0.352
+    },
+    {
+      "sentence": "His heart for art made him draw every day.",
+      "reason": "wrong_sense",
+      "best_match": "heart.n.01",
+      "own_score": 0.135,
+      "best_score": 0.278
+    },
+    {
+      "sentence": "I followed my heart for learning and read many books.",
+      "reason": "wrong_sense",
+      "best_match": "heart.n.01",
+      "own_score": 0.182,
+      "best_score": 0.316
+    },
+    {
+      "sentence": "A heart for kindness means sharing your toys.",
+      "reason": "wrong_sense",
+      "best_match": "heart.n.07",
+      "own_score": 0.042,
+      "best_score": 0.247
+    },
+    {
+      "sentence": "My heart for gardening helps me water the plants.",
+      "reason": "wrong_sense",
+      "best_match": "heart.n.01",
+      "own_score": 0.141,
+      "best_score": 0.257
+    },
+    {
+      "sentence": "His heart for solving puzzles made him try the hardest one.",
+      "reason": "wrong_sense",
+      "best_match": "heart.n.03",
+      "own_score": 0.115,
+      "best_score": 0.321
+    }
+  ],
+  "heart.n.10": [
+    {
+      "sentence": "She put a heart card on top of the pile.",
+      "reason": "wrong_sense",
+      "best_match": "heart.n.07",
+      "own_score": 0.211,
+      "best_score": 0.385
+    },
+    {
+      "sentence": "His lucky heart card had a big red heart on it.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "You need to play a heart if you have one in your hand.",
+      "reason": "wrong_sense",
+      "best_match": "heart.n.07",
+      "own_score": 0.265,
+      "best_score": 0.4
+    }
+  ],
+  "clique.n.01": [
+    {
+      "sentence": "The activist group formed a camp to raise awareness about environmental issues.",
+      "reason": "wrong_sense",
+      "best_match": "camp.n.08",
+      "own_score": -0.038,
+      "best_score": 0.324
+    },
+    {
+      "sentence": "The artist's studio was a camp where she worked with like-minded creatives.",
+      "reason": "wrong_sense",
+      "best_match": "camp.n.08",
+      "own_score": 0.063,
+      "best_score": 0.219
+    },
+    {
+      "sentence": "The community center was a camp where volunteers helped those in need.",
+      "reason": "wrong_sense",
+      "best_match": "camp.n.08",
+      "own_score": -0.092,
+      "best_score": 0.367
+    },
+    {
+      "sentence": "The team's coach created a camp to train young players for the championship.",
+      "reason": "wrong_sense",
+      "best_match": "camp.n.08",
+      "own_score": 0.095,
+      "best_score": 0.28
+    },
+    {
+      "sentence": "The charity organization ran a camp to support underprivileged children.",
+      "reason": "wrong_sense",
+      "best_match": "camp.n.08",
+      "own_score": -0.055,
+      "best_score": 0.486
+    }
+  ],
+  "cup_of_tea.n.01": [
+    {
+      "sentence": "My friends think I'm good at math, it's my bag, not bag.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "I'm really good at cooking, it's my bag, not my dish.",
+      "reason": "wrong_sense",
+      "best_match": "bag.n.04",
+      "own_score": 0.219,
+      "best_score": 0.332
+    }
+  ],
+  "bulge.v.02": [
+    {
+      "sentence": "The girl's lunch started to bag out of her backpack.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": -0.016,
+      "best_score": 0.255
+    }
+  ],
+  "pocket.v.02": [
+    {
+      "sentence": "The police caught the thief trying to bag the expensive jewelry.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": 0.022,
+      "best_score": 0.364
+    },
+    {
+      "sentence": "The thief bagged the cash from the store's cash register.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": -0.094,
+      "best_score": 0.469
+    },
+    {
+      "sentence": "The detective was investigating the bagging of the valuable artifacts.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": -0.135,
+      "best_score": 0.277
+    },
+    {
+      "sentence": "The protesters were bagging the city's trash cans.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": -0.043,
+      "best_score": 0.359
+    },
+    {
+      "sentence": "The security guard caught the shoplifter trying to bag the merchandise.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": 0.094,
+      "best_score": 0.43
+    },
+    {
+      "sentence": "The police officer arrested the suspect for bagging the goods.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": 0.013,
+      "best_score": 0.371
+    },
+    {
+      "sentence": "The thief bagged the money from the ATM.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": -0.06,
+      "best_score": 0.487
+    },
+    {
+      "sentence": "The authorities were searching for the person who bagged the rare paintings.",
+      "reason": "wrong_sense",
+      "best_match": "bag.v.05",
+      "own_score": -0.063,
+      "best_score": 0.391
+    }
+  ],
+  "slingshot.n.01": [
+    {
+      "sentence": "The sling was a simple but fun toy that brought joy to the children.",
+      "reason": "wrong_sense",
+      "best_match": "sling.n.01",
+      "own_score": 0.075,
+      "best_score": 0.267
+    }
+  ],
+  "sling.v.01": [
+    {
+      "sentence": "The boy hurled the stone with a sling, hitting the target high in the air.",
+      "reason": "wrong_sense",
+      "best_match": "slingshot.n.01",
+      "own_score": 0.25,
+      "best_score": 0.422
+    },
+    {
+      "sentence": "The ancient warrior used a sling to launch his arrow at the enemy.",
+      "reason": "wrong_sense",
+      "best_match": "slingshot.n.01",
+      "own_score": 0.053,
+      "best_score": 0.434
+    },
+    {
+      "sentence": "The athlete practiced her technique, swinging a sling to build up speed.",
+      "reason": "wrong_sense",
+      "best_match": "slingshot.n.01",
+      "own_score": 0.115,
+      "best_score": 0.233
+    },
+    {
+      "sentence": "The strongman demonstrated his strength by hurling a heavy rock with a sling.",
+      "reason": "wrong_sense",
+      "best_match": "slingshot.n.01",
+      "own_score": 0.192,
+      "best_score": 0.307
+    },
+    {
+      "sentence": "The boy's father taught him how to use a sling to catch fish in the river.",
+      "reason": "wrong_sense",
+      "best_match": "slingshot.n.01",
+      "own_score": -0.013,
+      "best_score": 0.336
+    },
+    {
+      "sentence": "The soldiers used slings to propel their arrows at the enemy lines.",
+      "reason": "wrong_sense",
+      "best_match": "slingshot.n.01",
+      "own_score": 0.303,
+      "best_score": 0.416
+    },
+    {
+      "sentence": "The boy's friend showed him how to make a simple sling to throw stones.",
+      "reason": "wrong_sense",
+      "best_match": "slingshot.n.01",
+      "own_score": 0.004,
+      "best_score": 0.251
+    },
+    {
+      "sentence": "The athlete's coach gave her tips on how to use a sling to improve her accuracy.",
+      "reason": "wrong_sense",
+      "best_match": "slingshot.n.01",
+      "own_score": 0.013,
+      "best_score": 0.231
+    }
+  ],
+  "forest.n.02": [
+    {
+      "sentence": "The hikers walked through the forest and found a hidden waterfall.",
+      "reason": "wrong_sense",
+      "best_match": "forest.n.01",
+      "own_score": 0.071,
+      "best_score": 0.38
+    },
+    {
+      "sentence": "A family of deer lived in the forest and played in the sunlight.",
+      "reason": "wrong_sense",
+      "best_match": "forest.n.01",
+      "own_score": 0.159,
+      "best_score": 0.363
+    },
+    {
+      "sentence": "The forest was quiet and still, except for the birds singing.",
+      "reason": "wrong_sense",
+      "best_match": "forest.n.01",
+      "own_score": 0.146,
+      "best_score": 0.261
+    },
+    {
+      "sentence": "The loggers cut down the trees in the forest, but not all of them.",
+      "reason": "wrong_sense",
+      "best_match": "forest.n.01",
+      "own_score": 0.146,
+      "best_score": 0.362
+    }
+  ],
+  "smell.n.05": [
+    {
+      "sentence": "The baker smelled the freshly baked bread wafting from the oven.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": -0.101,
+      "best_score": 0.454
+    },
+    {
+      "sentence": "After the fire, the smell of smoke lingered in the air.",
+      "reason": "wrong_sense",
+      "best_match": "smell.n.01",
+      "own_score": 0.007,
+      "best_score": 0.561
+    },
+    {
+      "sentence": "The flowers in the garden started to smell sweet as they bloomed.",
+      "reason": "wrong_sense",
+      "best_match": "smell.n.01",
+      "own_score": -0.18,
+      "best_score": 0.271
+    },
+    {
+      "sentence": "The chef carefully sniffed the soup to ensure it smelled right.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": -0.111,
+      "best_score": 0.563
+    },
+    {
+      "sentence": "The smell of freshly cut grass filled the park on summer days.",
+      "reason": "wrong_sense",
+      "best_match": "smell.n.01",
+      "own_score": -0.051,
+      "best_score": 0.587
+    },
+    {
+      "sentence": "The fire alarm sounded, and the smell of burning plastic filled the hall.",
+      "reason": "wrong_sense",
+      "best_match": "smell.n.01",
+      "own_score": 0.012,
+      "best_score": 0.589
+    },
+    {
+      "sentence": "The perfume bottle smelled like a field of roses on a warm day.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": -0.169,
+      "best_score": 0.646
+    },
+    {
+      "sentence": "The smell of roasting coffee beans filled the caf\u00e9 in the morning.",
+      "reason": "wrong_sense",
+      "best_match": "smell.n.01",
+      "own_score": -0.05,
+      "best_score": 0.644
+    }
+  ],
+  "smack.v.02": [
+    {
+      "sentence": "The old book smelled of dust and forgotten memories.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": 0.129,
+      "best_score": 0.497
+    },
+    {
+      "sentence": "The perfume in her purse reeked of cheap perfume.",
+      "reason": "missing_word",
+      "best_match": null
+    },
+    {
+      "sentence": "The politician's speech smacked of dishonesty.",
+      "reason": "missing_word",
+      "best_match": null
+    },
+    {
+      "sentence": "The rotten fish smelled bad and had to be thrown away.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": 0.0,
+      "best_score": 0.586
+    },
+    {
+      "sentence": "The new paint smelled of chemicals and took a while to dry.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": 0.076,
+      "best_score": 0.534
+    },
+    {
+      "sentence": "The perfume bottle smelled of roses and lavender.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": 0.1,
+      "best_score": 0.549
+    },
+    {
+      "sentence": "The old clothes smelled of sweat and stale air.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": 0.083,
+      "best_score": 0.539
+    },
+    {
+      "sentence": "The perfume in the gift box smelled of exotic spices.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": 0.049,
+      "best_score": 0.598
+    }
+  ],
+  "smell.v.05": [
+    {
+      "sentence": "The detective smelled something fishy about the suspect's story.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.02",
+      "own_score": -0.035,
+      "best_score": 0.453
+    },
+    {
+      "sentence": "She felt a chill and smelled trouble when she walked into the abandoned house.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.01",
+      "own_score": 0.126,
+      "best_score": 0.493
+    },
+    {
+      "sentence": "The fire chief smelled smoke coming from the nearby warehouse.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.01",
+      "own_score": 0.012,
+      "best_score": 0.397
+    },
+    {
+      "sentence": "The teacher smelled something burning in the classroom.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.01",
+      "own_score": 0.033,
+      "best_score": 0.395
+    },
+    {
+      "sentence": "The security guard smelled something suspicious coming from the storage room.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.01",
+      "own_score": 0.091,
+      "best_score": 0.373
+    },
+    {
+      "sentence": "The coach smelled something off about the team's performance.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.01",
+      "own_score": 0.08,
+      "best_score": 0.311
+    },
+    {
+      "sentence": "The nurse smelled something not quite right about the patient's symptoms.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.01",
+      "own_score": -0.001,
+      "best_score": 0.463
+    },
+    {
+      "sentence": "The fire alarm started to smell smoke from the electrical fire.",
+      "reason": "wrong_sense",
+      "best_match": "smell.v.01",
+      "own_score": 0.173,
+      "best_score": 0.341
+    }
+  ],
+  "wilderness.n.03": [
+    {
+      "sentence": "The conservationists protected the wild animals.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.02",
+      "own_score": 0.37,
+      "best_score": 0.522
+    },
+    {
+      "sentence": "The tourists hiked into the wild wilderness.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "The rangers kept the wild horses safe.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.02",
+      "own_score": 0.257,
+      "best_score": 0.468
+    },
+    {
+      "sentence": "The scientists studied the wild plants.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.02",
+      "own_score": 0.234,
+      "best_score": 0.651
+    }
+  ],
+  "hazardous.s.01": [
+    {
+      "sentence": "The skydiving instructor warned us about the wild sport's high risk of injury.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.02",
+      "own_score": 0.07,
+      "best_score": 0.409
+    },
+    {
+      "sentence": "The wild ride on the rollercoaster was so intense it made my stomach drop.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.01",
+      "own_score": 0.035,
+      "best_score": 0.295
+    },
+    {
+      "sentence": "The wild west of the internet is full of scams and fake news.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.01",
+      "own_score": 0.046,
+      "best_score": 0.215
+    },
+    {
+      "sentence": "The wild current of the river made it difficult to swim.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.02",
+      "own_score": 0.126,
+      "best_score": 0.276
+    },
+    {
+      "sentence": "The wild card in the poker game was the unexpected twist.",
+      "reason": "wrong_sense",
+      "best_match": "wild.s.02",
+      "own_score": 0.036,
+      "best_score": 0.321
+    }
+  ],
+  "fantastic.s.03": [
+    {
+      "sentence": "The teacher thought his wild idea of a school dance was a great success.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.01",
+      "own_score": 0.268,
+      "best_score": 0.384
+    },
+    {
+      "sentence": "The student's wild imagination ran away with her stories.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.01",
+      "own_score": 0.196,
+      "best_score": 0.411
+    },
+    {
+      "sentence": "The politician's wild promises to the voters were hard to believe.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.01",
+      "own_score": 0.183,
+      "best_score": 0.296
+    },
+    {
+      "sentence": "The artist's wild and colorful paintings were a hit at the gallery.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.01",
+      "own_score": 0.099,
+      "best_score": 0.39
+    },
+    {
+      "sentence": "The child's wild behavior in the classroom was a challenge for the teacher.",
+      "reason": "wrong_sense",
+      "best_match": "wild.a.01",
+      "own_score": -0.121,
+      "best_score": 0.271
+    }
+  ],
+  "aroused.s.06": [
+    {
+      "sentence": "She was worked up about the surprise party for her best friend.",
+      "reason": "missing_word",
+      "best_match": null
+    },
+    {
+      "sentence": "He became emotional over nothing at all when his dog ran away.",
+      "reason": "missing_word",
+      "best_match": null
+    },
+    {
+      "sentence": "The kids were excited to ride the roller coaster at the amusement park.",
+      "reason": "wrong_sense",
+      "best_match": "excited.a.02",
+      "own_score": 0.16,
+      "best_score": 0.546
+    },
+    {
+      "sentence": "She was worked up about the argument with her little brother.",
+      "reason": "missing_word",
+      "best_match": null
+    },
+    {
+      "sentence": "The news reporter was excited to interview the famous celebrity.",
+      "reason": "wrong_sense",
+      "best_match": "excited.a.02",
+      "own_score": 0.18,
+      "best_score": 0.478
+    },
+    {
+      "sentence": "The teacher was excited to read the students' stories aloud.",
+      "reason": "wrong_sense",
+      "best_match": "excited.a.02",
+      "own_score": 0.186,
+      "best_score": 0.498
+    }
+  ],
+  "survival.n.02": [
+    {
+      "sentence": "The coral reef's unique shape helped it survive and thrive in the ocean.",
+      "reason": "missing_word",
+      "best_match": null
+    },
+    {
+      "sentence": "The strongest plants were the first to survive and reproduce in the harsh desert.",
+      "reason": "missing_word",
+      "best_match": null
+    },
+    {
+      "sentence": "The ecosystem's balance was maintained by the survival of the fittest organisms.",
+      "reason": "wrong_sense",
+      "best_match": "survival.n.01",
+      "own_score": 0.002,
+      "best_score": 0.388
+    },
+    {
+      "sentence": "The natural disaster tested the community's ability to survive and rebuild.",
+      "reason": "missing_word",
+      "best_match": null
+    }
+  ],
+  "firm.s.06": [
+    {
+      "sentence": "The ground was firm after the heavy rain.",
+      "reason": "wrong_sense",
+      "best_match": "firm.s.02",
+      "own_score": -0.01,
+      "best_score": 0.389
+    },
+    {
+      "sentence": "The tree's roots were firm in the rocky soil.",
+      "reason": "wrong_sense",
+      "best_match": "firm.s.02",
+      "own_score": -0.174,
+      "best_score": 0.527
+    },
+    {
+      "sentence": "The athlete's firm grip on the racket helped her serve.",
+      "reason": "wrong_sense",
+      "best_match": "firm.s.03",
+      "own_score": -0.39,
+      "best_score": 0.514
+    },
+    {
+      "sentence": "The firm's stability was a key factor in its success.",
+      "reason": "wrong_sense",
+      "best_match": "firm.n.01",
+      "own_score": 0.029,
+      "best_score": 0.653
+    },
+    {
+      "sentence": "The engineer worked to make the bridge's foundation firm.",
+      "reason": "wrong_sense",
+      "best_match": "firm.n.01",
+      "own_score": -0.041,
+      "best_score": 0.223
+    },
+    {
+      "sentence": "The doctor checked the patient's firm pulse.",
+      "reason": "wrong_sense",
+      "best_match": "firm.s.02",
+      "own_score": -0.224,
+      "best_score": 0.356
+    },
+    {
+      "sentence": "The firm's business plan was firm and unwavering.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    }
+  ],
+  "fast.s.05": [
+    {
+      "sentence": "The flag was securely fixed to the firm ground with strong ropes.",
+      "reason": "wrong_sense",
+      "best_match": "firm.s.02",
+      "own_score": -0.08,
+      "best_score": 0.323
+    },
+    {
+      "sentence": "The table was firmly attached to the floor.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": -0.008,
+      "best_score": 0.456
+    },
+    {
+      "sentence": "The new policy will be firmly in place next month.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": -0.063,
+      "best_score": 0.562
+    },
+    {
+      "sentence": "The rock was firmly rooted in the earth.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": -0.167,
+      "best_score": 0.552
+    },
+    {
+      "sentence": "The tent was firmly staked into the ground.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": -0.11,
+      "best_score": 0.534
+    },
+    {
+      "sentence": "The picture hung firmly on the wall.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": 0.006,
+      "best_score": 0.505
+    },
+    {
+      "sentence": "The door was firmly closed with a heavy hand.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": -0.063,
+      "best_score": 0.503
+    },
+    {
+      "sentence": "The anchor was firmly moored to the dock.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": 0.05,
+      "best_score": 0.468
+    }
+  ],
+  "firm.s.10": [
+    {
+      "sentence": "The true-hearted soldier sang a firm song for William Henry Harrison's campaign.",
+      "reason": "wrong_sense",
+      "best_match": "firm.s.04",
+      "own_score": 0.12,
+      "best_score": 0.24
+    },
+    {
+      "sentence": "Fast friends stood together through thick and thin, a firm bond between them.",
+      "reason": "wrong_sense",
+      "best_match": "firm.s.03",
+      "own_score": -0.071,
+      "best_score": 0.318
+    },
+    {
+      "sentence": "The loyal supporters wore 'We Stand Firm' t-shirts to the rally.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": 0.024,
+      "best_score": 0.296
+    },
+    {
+      "sentence": "The campers worked together, a firm team, to build a shelter.",
+      "reason": "wrong_sense",
+      "best_match": "firm.n.01",
+      "own_score": -0.041,
+      "best_score": 0.373
+    },
+    {
+      "sentence": "The firm handshake sealed the deal between the two business partners.",
+      "reason": "wrong_sense",
+      "best_match": "firm.n.01",
+      "own_score": 0.001,
+      "best_score": 0.388
+    },
+    {
+      "sentence": "The true-hearted teacher stood firm in her decision to help the student.",
+      "reason": "wrong_sense",
+      "best_match": "firm.r.01",
+      "own_score": -0.023,
+      "best_score": 0.526
+    },
+    {
+      "sentence": "The firm foundation of the building kept it standing strong against the wind.",
+      "reason": "wrong_sense",
+      "best_match": "firm.s.03",
+      "own_score": -0.233,
+      "best_score": 0.288
+    }
+  ],
+  "wield.v.02": [
+    {
+      "sentence": "The firefighter learned to handle the heavy hose with care.",
+      "reason": "wrong_sense",
+      "best_match": "manage.v.02",
+      "own_score": 0.004,
+      "best_score": 0.281
+    },
+    {
+      "sentence": "The coach taught the team to handle the pressure of the game.",
+      "reason": "wrong_sense",
+      "best_match": "manage.v.02",
+      "own_score": -0.199,
+      "best_score": 0.343
+    },
+    {
+      "sentence": "The doctor explained to the patient how to handle the medication.",
+      "reason": "wrong_sense",
+      "best_match": "manage.v.02",
+      "own_score": -0.203,
+      "best_score": 0.34
+    },
+    {
+      "sentence": "The athlete struggled to handle the fast-paced game.",
+      "reason": "wrong_sense",
+      "best_match": "manage.v.02",
+      "own_score": -0.003,
+      "best_score": 0.307
+    },
+    {
+      "sentence": "The engineer designed a system to handle the heavy load.",
+      "reason": "wrong_sense",
+      "best_match": "manage.v.02",
+      "own_score": -0.049,
+      "best_score": 0.368
+    },
+    {
+      "sentence": "The teacher showed the students how to handle the difficult math problem.",
+      "reason": "wrong_sense",
+      "best_match": "manage.v.02",
+      "own_score": -0.113,
+      "best_score": 0.302
+    },
+    {
+      "sentence": "The security guard was trained to handle the emergency situation.",
+      "reason": "wrong_sense",
+      "best_match": "manage.v.02",
+      "own_score": -0.241,
+      "best_score": 0.521
+    }
+  ],
+  "mold.n.02": [
+    {
+      "sentence": "The teacher showed the students how to pour liquid into a cast to make a bird shape.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.06",
+      "own_score": 0.335,
+      "best_score": 0.449
+    }
+  ],
+  "cast.n.03": [
+    {
+      "sentence": "The sculptor's latest piece showcased her mastery of different casts.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.05",
+      "own_score": 0.299,
+      "best_score": 0.424
+    },
+    {
+      "sentence": "The engineer studied the cast of the metal part to improve its strength.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.06",
+      "own_score": 0.192,
+      "best_score": 0.418
+    },
+    {
+      "sentence": "The artist carefully poured the wax into a cast to create a delicate mold.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.06",
+      "own_score": 0.243,
+      "best_score": 0.489
+    },
+    {
+      "sentence": "The craftsman carefully removed the cast from the mold to reveal the intricate design.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.06",
+      "own_score": 0.276,
+      "best_score": 0.466
+    },
+    {
+      "sentence": "The museum curator explained the process of creating a cast from a master model.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.05",
+      "own_score": 0.161,
+      "best_score": 0.524
+    }
+  ],
+  "cast.n.06": [
+    {
+      "sentence": "The artist studied the ancient cast to learn new techniques.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.03",
+      "own_score": 0.26,
+      "best_score": 0.375
+    },
+    {
+      "sentence": "The teacher showed the students the cast of the volcano to demonstrate geological processes.",
+      "reason": "wrong_sense",
+      "best_match": "form.n.07",
+      "own_score": 0.14,
+      "best_score": 0.246
+    },
+    {
+      "sentence": "The doctor removed the cast to check the healing of the patient's skin.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.05",
+      "own_score": 0.274,
+      "best_score": 0.391
+    },
+    {
+      "sentence": "The museum displayed a new cast of the famous painting to protect it from damage.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.05",
+      "own_score": 0.217,
+      "best_score": 0.512
+    },
+    {
+      "sentence": "The nurse helped the patient remove the cast to continue rehabilitation.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.05",
+      "own_score": 0.204,
+      "best_score": 0.381
+    }
+  ],
+  "casting.n.03": [
+    {
+      "sentence": "The fishing boat cast off from the dock and headed out to sea.",
+      "reason": "wrong_sense",
+      "best_match": "vomit.v.01",
+      "own_score": 0.111,
+      "best_score": 0.214
+    }
+  ],
+  "cast.v.07": [
+    {
+      "sentence": "The artist carefully poured hot wax into the cast to create a beautiful sculpture.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.05",
+      "own_score": 0.266,
+      "best_score": 0.473
+    },
+    {
+      "sentence": "The blacksmith poured molten metal into the cast to make a strong sword.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.06",
+      "own_score": 0.258,
+      "best_score": 0.409
+    },
+    {
+      "sentence": "The teacher explained how to make a cast for a broken arm at school.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.05",
+      "own_score": -0.053,
+      "best_score": 0.378
+    },
+    {
+      "sentence": "The craftsman carefully poured the hot glass into the cast to make a vase.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.06",
+      "own_score": 0.206,
+      "best_score": 0.372
+    },
+    {
+      "sentence": "The athlete had to wait for her cast to harden before playing soccer.",
+      "reason": "wrong_sense",
+      "best_match": "hurl.n.01",
+      "own_score": -0.122,
+      "best_score": 0.265
+    },
+    {
+      "sentence": "The engineer designed a special cast for the heavy machinery to protect it.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.06",
+      "own_score": 0.197,
+      "best_score": 0.478
+    },
+    {
+      "sentence": "The nurse helped the patient put on a new cast after the surgery.",
+      "reason": "wrong_sense",
+      "best_match": "cast.n.01",
+      "own_score": -0.07,
+      "best_score": 0.443
+    }
+  ],
+  "gem.n.02": [
+    {
+      "sentence": "The geologist studied the stone to learn more about its formation.",
+      "reason": "wrong_sense",
+      "best_match": "stone.n.02",
+      "own_score": 0.08,
+      "best_score": 0.223
+    },
+    {
+      "sentence": "The artist used a stone to create a beautiful sculpture.",
+      "reason": "wrong_sense",
+      "best_match": "stone.n.02",
+      "own_score": 0.033,
+      "best_score": 0.183
+    },
+    {
+      "sentence": "The gemstone was set into a ring as a symbol of love.",
+      "reason": "missing_word",
+      "best_match": null
+    },
+    {
+      "sentence": "The craftsman carved a stone to make a beautiful paperweight.",
+      "reason": "wrong_sense",
+      "best_match": "stone.n.02",
+      "own_score": 0.108,
+      "best_score": 0.319
+    }
+  ],
+  "pit.v.03": [
+    {
+      "sentence": "The fruit vendor will stone the grapes for our juice machine.",
+      "reason": "wrong_sense",
+      "best_match": "stone.v.01",
+      "own_score": 0.248,
+      "best_score": 0.401
+    },
+    {
+      "sentence": "My mom always makes sure to stone the pears for our family gatherings.",
+      "reason": "wrong_sense",
+      "best_match": "stone.v.01",
+      "own_score": 0.199,
+      "best_score": 0.4
+    }
+  ],
+  "hood.n.01": [
+    {
+      "sentence": "The tough neighborhood was plagued by gang violence.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": 0.009,
+      "best_score": 0.171
+    },
+    {
+      "sentence": "The tough guy on the bike was intimidating to everyone.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": 0.084,
+      "best_score": 0.383
+    },
+    {
+      "sentence": "The tough sentence was given to the young offender.",
+      "reason": "wrong_sense",
+      "best_match": "ruffianly.s.01",
+      "own_score": 0.016,
+      "best_score": 0.159
+    },
+    {
+      "sentence": "The tough crowd at the concert was difficult to navigate.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": -0.13,
+      "best_score": 0.337
+    },
+    {
+      "sentence": "The tough streets were filled with danger and crime.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": -0.057,
+      "best_score": 0.224
+    },
+    {
+      "sentence": "The tough kid from the wrong side of town was in trouble with the law.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": 0.194,
+      "best_score": 0.334
+    }
+  ],
+  "bully.n.01": [
+    {
+      "sentence": "The new student was a tough guy who liked to pick on his classmates.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": 0.058,
+      "best_score": 0.46
+    },
+    {
+      "sentence": "The coach warned the tough rowdy player to behave during the game.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": 0.16,
+      "best_score": 0.419
+    },
+    {
+      "sentence": "The tough streets of the city were not a place for kids to play.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": -0.05,
+      "best_score": 0.293
+    },
+    {
+      "sentence": "The tough guy in the movie was known for his mean and violent ways.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": 0.022,
+      "best_score": 0.347
+    },
+    {
+      "sentence": "The tough teacher expected her students to work hard every day.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": -0.019,
+      "best_score": 0.222
+    },
+    {
+      "sentence": "The tough neighborhood was plagued by crime and violence all year round.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": -0.048,
+      "best_score": 0.149
+    },
+    {
+      "sentence": "The tough athlete was known for his rough and aggressive playing style.",
+      "reason": "wrong_sense",
+      "best_match": "tough.a.01",
+      "own_score": -0.045,
+      "best_score": 0.374
+    }
+  ],
+  "tough.a.03": [
+    {
+      "sentence": "The rough terrain made the hike tough and challenging.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.144,
+      "best_score": 0.428
+    }
+  ],
+  "bad.s.02": [
+    {
+      "sentence": "The athlete was tough to beat on the soccer field.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.044,
+      "best_score": 0.293
+    },
+    {
+      "sentence": "The weather was tough on the hikers in the mountains.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.259,
+      "best_score": 0.396
+    }
+  ],
+  "hard.s.05": [
+    {
+      "sentence": "The news of her breakup was a tough reality to face every day.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.192,
+      "best_score": 0.537
+    },
+    {
+      "sentence": "The company's financial struggles were a tough test for the new CEO.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.189,
+      "best_score": 0.53
+    },
+    {
+      "sentence": "The accident was a tough lesson to learn for the young driver.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.247,
+      "best_score": 0.608
+    },
+    {
+      "sentence": "The team's tough practice schedule helped them win the championship.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.082,
+      "best_score": 0.357
+    },
+    {
+      "sentence": "The patient's tough road to recovery was filled with many setbacks.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.173,
+      "best_score": 0.449
+    },
+    {
+      "sentence": "The teacher's tough grading policy helped the students learn harder.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.005,
+      "best_score": 0.331
+    },
+    {
+      "sentence": "The family's tough winter was made even harder by the power outage.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.149,
+      "best_score": 0.337
+    },
+    {
+      "sentence": "The athlete's tough training regimen paid off with a gold medal win.",
+      "reason": "wrong_sense",
+      "best_match": "rugged.s.02",
+      "own_score": 0.047,
+      "best_score": 0.35
+    }
+  ],
+  "lastingness.n.01": [
+    {
+      "sentence": "The bridge was built to show the strength of the new materials used.",
+      "reason": "wrong_sense",
+      "best_match": "strength.n.01",
+      "own_score": 0.13,
+      "best_score": 0.265
+    },
+    {
+      "sentence": "The athlete's strength helped her run faster and farther.",
+      "reason": "wrong_sense",
+      "best_match": "strength.n.01",
+      "own_score": -0.05,
+      "best_score": 0.575
+    },
+    {
+      "sentence": "The building's strength was tested by the strong winds.",
+      "reason": "wrong_sense",
+      "best_match": "strength.n.01",
+      "own_score": 0.118,
+      "best_score": 0.23
+    },
+    {
+      "sentence": "The new policy aimed to increase the strength of the community.",
+      "reason": "wrong_sense",
+      "best_match": "strength.n.08",
+      "own_score": -0.118,
+      "best_score": 0.257
+    },
+    {
+      "sentence": "The engineer designed a system to increase the strength of the bridge.",
+      "reason": "wrong_sense",
+      "best_match": "strength.n.01",
+      "own_score": 0.178,
+      "best_score": 0.291
+    },
+    {
+      "sentence": "The company's strength in the market helped them stay competitive.",
+      "reason": "wrong_sense",
+      "best_match": "strength.n.08",
+      "own_score": -0.115,
+      "best_score": 0.388
+    },
+    {
+      "sentence": "The team worked together to find the strength in their weaknesses.",
+      "reason": "wrong_sense",
+      "best_match": "strength.n.01",
+      "own_score": -0.131,
+      "best_score": 0.317
+    }
+  ],
+  "trouble.v.05": [
+    {
+      "sentence": "The medicine will give you trouble if you take too much.",
+      "reason": "wrong_sense",
+      "best_match": "trouble.n.03",
+      "own_score": -0.074,
+      "best_score": 0.445
+    },
+    {
+      "sentence": "The doctor prescribed medicine to ease the trouble in her throat.",
+      "reason": "wrong_sense",
+      "best_match": "trouble.n.03",
+      "own_score": 0.013,
+      "best_score": 0.24
+    },
+    {
+      "sentence": "Playing outside in the rain will trouble your skin.",
+      "reason": "wrong_sense",
+      "best_match": "trouble.v.02",
+      "own_score": 0.059,
+      "best_score": 0.171
+    }
+  ],
+  "mire.v.04": [
+    {
+      "sentence": "The farmer stepped carefully into the muddy field.",
+      "reason": "wrong_sense",
+      "best_match": "mud.n.01",
+      "own_score": 0.165,
+      "best_score": 0.436
+    },
+    {
+      "sentence": "She trudged through the muddy puddles in her boots.",
+      "reason": "wrong_sense",
+      "best_match": "mud.n.01",
+      "own_score": 0.199,
+      "best_score": 0.429
+    },
+    {
+      "sentence": "The dog got stuck in the muddy river.",
+      "reason": "wrong_sense",
+      "best_match": "mud.n.01",
+      "own_score": 0.173,
+      "best_score": 0.37
+    },
+    {
+      "sentence": "The kids played in the muddy backyard.",
+      "reason": "wrong_sense",
+      "best_match": "mud.n.01",
+      "own_score": 0.182,
+      "best_score": 0.302
+    },
+    {
+      "sentence": "The hikers had to cross the muddy stream.",
+      "reason": "wrong_sense",
+      "best_match": "mud.n.01",
+      "own_score": 0.118,
+      "best_score": 0.359
+    },
+    {
+      "sentence": "The construction crew filled the muddy ditch.",
+      "reason": "wrong_sense",
+      "best_match": "mud.n.01",
+      "own_score": 0.182,
+      "best_score": 0.38
+    },
+    {
+      "sentence": "The horse's hooves sank into the muddy ground.",
+      "reason": "wrong_sense",
+      "best_match": "mud.n.01",
+      "own_score": 0.152,
+      "best_score": 0.453
+    },
+    {
+      "sentence": "The farmer's tractor got stuck in the muddy bog.",
+      "reason": "wrong_sense",
+      "best_match": "mud.n.01",
+      "own_score": 0.195,
+      "best_score": 0.402
+    }
+  ],
+  "mark.n.04": [
+    {
+      "sentence": "The artist used a special tool to make a precise print on the canvas.",
+      "reason": "wrong_sense",
+      "best_match": "print.n.02",
+      "own_score": 0.048,
+      "best_score": 0.358
+    },
+    {
+      "sentence": "The printer made a print of the document on the shiny new paper.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "The kids made a fun print of their handprints on the painting.",
+      "reason": "wrong_sense",
+      "best_match": "print.n.02",
+      "own_score": 0.164,
+      "best_score": 0.266
+    },
+    {
+      "sentence": "The gardener used a stamp to make a print of the flower's design on the pot.",
+      "reason": "wrong_sense",
+      "best_match": "print.n.02",
+      "own_score": 0.197,
+      "best_score": 0.323
+    }
+  ],
+  "print.v.04": [
+    {
+      "sentence": "The teacher will print the test answers on the computer.",
+      "reason": "wrong_sense",
+      "best_match": "print.v.02",
+      "own_score": 0.107,
+      "best_score": 0.337
+    },
+    {
+      "sentence": "The printer will print the document in black and white.",
+      "reason": "multiple_occurrences",
+      "best_match": null
+    },
+    {
+      "sentence": "The computer will print the report on the paper.",
+      "reason": "wrong_sense",
+      "best_match": "print.v.02",
+      "own_score": 0.132,
+      "best_score": 0.286
+    }
+  ],
+  "trail.v.03": [
+    {
+      "sentence": "The dog's owner had to trail after it as it ran away.",
+      "reason": "wrong_sense",
+      "best_match": "chase.v.01",
+      "own_score": 0.047,
+      "best_score": 0.227
+    },
+    {
+      "sentence": "The horse's hooves made a slow trail in the muddy field.",
+      "reason": "wrong_sense",
+      "best_match": "trail.n.02",
+      "own_score": -0.084,
+      "best_score": 0.343
+    },
+    {
+      "sentence": "The kids trail behind their parents at the amusement park.",
+      "reason": "wrong_sense",
+      "best_match": "trail.n.02",
+      "own_score": 0.103,
+      "best_score": 0.226
+    },
+    {
+      "sentence": "The skier trails down the mountain, taking in the breathtaking views.",
+      "reason": "wrong_sense",
+      "best_match": "trail.n.02",
+      "own_score": 0.017,
+      "best_score": 0.263
+    }
+  ],
+  "trail.v.05": [
+    {
+      "sentence": "The baby's loose pants trail on the floor.",
+      "reason": "wrong_sense",
+      "best_match": "trail.v.04",
+      "own_score": -0.009,
+      "best_score": 0.233
+    },
+    {
+      "sentence": "The leaves trail down the hillside in the autumn breeze.",
+      "reason": "wrong_sense",
+      "best_match": "trail.n.01",
+      "own_score": -0.048,
+      "best_score": 0.24
+    }
+  ]
+}

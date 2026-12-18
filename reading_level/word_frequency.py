@@ -150,6 +150,24 @@ def easy_logfreq_cutoff(grade: float) -> float:
     return 3.2 - (g / 12.0) * 0.4
 
 
+def grade_for_word(word: str, table: FrequencyTable | None = None) -> int | None:
+    """Lowest grade at which this word is not 'too hard'.
+
+    Uses the same hard_logfreq_cutoff as find_hard_words: a word is too hard
+    for grade g when its log-frequency is below that cutoff. Walk grades 0..12
+    and return the first where the word clears the bar. Returns None when the
+    word is missing from the frequency table.
+    """
+    table = table or get_default_table()
+    if not table.contains(word):
+        return None
+    lf = table.logfreq(word)
+    for grade in range(0, 13):
+        if lf >= hard_logfreq_cutoff(grade):
+            return grade
+    return 12
+
+
 def content_words(tokens: list[str], table: FrequencyTable | None = None) -> list[str]:
     table = table or get_default_table()
     out: list[str] = []

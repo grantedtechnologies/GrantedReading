@@ -53,11 +53,15 @@ def min_sentence_words(grade: float) -> int:
     return max(_MIN_SENTENCE_LENGTH, int(round(3 + g * 0.25)))
 
 
+def sentence_word_counts(text: str) -> list[int]:
+    """Words per sentence. The project's single definition of "sentence" and "word"."""
+    return [len(tokenize_words(s)) for s in split_sentences(text)]
+
+
 def mean_sentence_length(text: str) -> float:
-    sents = split_sentences(text)
-    if not sents:
+    lengths = sentence_word_counts(text)
+    if not lengths:
         return 0.0
-    lengths = [len(tokenize_words(s)) for s in sents]
     return sum(lengths) / len(lengths)
 
 
