@@ -1543,7 +1543,7 @@
           </div>
           <div class="mode-toggle image-mode" id="image-mode" role="group" aria-labelledby="image-mode-label">
             <button type="button" class="mode-btn" data-image-mode="none" data-testid="image-mode-none">No image</button>
-            <button type="button" class="mode-btn selected" data-image-mode="ai" data-testid="image-mode-ai">AI image</button>
+            <button type="button" class="mode-btn" data-image-mode="ai" data-testid="image-mode-ai" disabled title="AI illustrations are not available right now">AI image (unavailable)</button>
             <button type="button" class="mode-btn" data-image-mode="upload" data-testid="image-mode-upload">My image</button>
           </div>
           <div class="image-upload-row" id="prompt-image-upload-row">
@@ -1774,7 +1774,7 @@
     <h3 id="image-regen-title">Illustration</h3>
     <img id="regen-modal-image" class="image-regen-preview" alt="Current illustration" />
     <div class="mode-toggle image-regen-modes" id="image-regen-modes" role="group" aria-label="Edit illustration">
-      <button type="button" class="mode-btn selected" data-regen-mode="ai" data-testid="regen-mode-ai">AI image</button>
+      <button type="button" class="mode-btn" data-regen-mode="ai" data-testid="regen-mode-ai" disabled title="AI illustrations are not available right now">AI image (unavailable)</button>
       <button type="button" class="mode-btn" data-regen-mode="upload" data-testid="regen-mode-upload">My image</button>
     </div>
     <div class="image-regen-panel" id="image-regen-ai-panel">
@@ -1826,10 +1826,12 @@
   let reviewContent = null;
   let currentGenerationId = null;
   let pendingImageFailData = null;
-  let imageMode = "ai"; // none | ai | upload
+  // AI illustrations are paused. Keep false until the picture service is back.
+  const AI_IMAGES_AVAILABLE = false;
+  let imageMode = AI_IMAGES_AVAILABLE ? "ai" : "none"; // none | ai | upload
   let promptImageBase64 = null;
   let promptImageName = "";
-  let regenMode = "ai"; // ai | upload
+  let regenMode = AI_IMAGES_AVAILABLE ? "ai" : "upload"; // ai | upload
   let regenUploadBase64 = null;
   let regenUploadName = "";
   let downloadInFlight = false;
@@ -2385,7 +2387,8 @@
   }
 
   function setImageMode(mode, { openPicker = false } = {}) {
-    const next = mode === "none" || mode === "upload" ? mode : "ai";
+    // While AI illustrations are paused, "ai" falls back to no image.
+    const next = !AI_IMAGES_AVAILABLE && mode === "ai" ? "none" : (mode === "none" || mode === "upload" ? mode : "ai");
     imageMode = next;
     document.querySelectorAll("#image-mode .mode-btn").forEach((btn) => {
       btn.classList.toggle("selected", btn.dataset.imageMode === next);
@@ -2395,7 +2398,9 @@
     if (row) row.classList.toggle("is-visible", next === "upload");
     if (hint) {
       if (next === "none") {
-        hint.textContent = "Generate a text-only worksheet with no illustration.";
+        hint.textContent = AI_IMAGES_AVAILABLE
+          ? "Generate a text-only worksheet with no illustration."
+          : "AI illustrations are not available right now. This worksheet will have no picture.";
       } else if (next === "upload") {
         hint.textContent = "Use your own picture. PNG, JPG, WEBP, or GIF up to 8 MB.";
       } else {
@@ -2434,7 +2439,8 @@
   }
 
   function setRegenMode(mode, { openPicker = false } = {}) {
-    const next = mode === "upload" ? "upload" : "ai";
+    // While AI illustrations are paused, the regenerate modal only offers uploads.
+    const next = mode === "upload" || !AI_IMAGES_AVAILABLE ? "upload" : "ai";
     regenMode = next;
     document.querySelectorAll("#image-regen-modes .mode-btn").forEach((btn) => {
       btn.classList.toggle("selected", btn.dataset.regenMode === next);

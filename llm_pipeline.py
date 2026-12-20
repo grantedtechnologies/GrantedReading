@@ -37,6 +37,9 @@ logger = logging.getLogger(__name__)
 # Transient RunPod failures: one retry (2 attempts total). Does not change the
 # happy path; only affects failed first tries.
 IMAGE_MAX_ATTEMPTS = 2
+# AI illustrations are paused for now. Set True to turn the picture service back on.
+# Uploaded pictures still work, since they never call the picture service.
+AI_IMAGES_ENABLED = False
 
 
 STORY_MAX_CHARS = 900
@@ -1087,6 +1090,9 @@ def generate_worksheet_content(
 
 def _generate_image_with_attempts(image_prompt):
     """Call generate_image; retry once on failure. Returns (b64, stage_entry)."""
+    if not AI_IMAGES_ENABLED:
+        # No picture: the worksheet ships text-only instead of failing.
+        return None, None
     last_error: Exception | None = None
     last_metrics: dict[str, Any] = {"durationMs": 0, "memPeakKb": None}
     last_attempt = 0
