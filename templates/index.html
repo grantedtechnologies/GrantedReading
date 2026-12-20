@@ -2832,10 +2832,10 @@
     const stages = audit.stageMetrics || {};
     const stageLabels = {
       initial: "Draft",
-      rewrite: "Rewrite",
+      rewrite: "Adjustment (split, swap, grammar)",
       scoring: "Scoring",
       questions: "Questions",
-      image: "Illustration",
+      image: "Illustration (during adjustment)",
       pdf: "PDF build",
     };
     const stageOrder = ["initial", "rewrite", "scoring", "questions", "image", "pdf"];
@@ -2847,7 +2847,7 @@
           <div class="perf-stage is-empty">
             <div class="perf-stage-name">${stageLabels[name]}</div>
             <div class="perf-stage-latency">Skipped</div>
-            <div class="perf-stage-meta">No rewrite needed</div>
+            <div class="perf-stage-meta">${_escHtml(audit.adjustOutcome || "No rewrite needed")}</div>
           </div>`;
       }
       const meta = [];
@@ -2860,6 +2860,7 @@
         meta.push(`${s.attempts ?? "?"} attempt${s.attempts === 1 ? "" : "s"}`);
         if (s.succeeded === false) meta.push("failed");
       }
+      if (name === "rewrite" && audit.adjustOutcome) meta.push(audit.adjustOutcome);
       return `
         <div class="perf-stage">
           <div class="perf-stage-name">${stageLabels[name]}</div>
@@ -2903,7 +2904,7 @@
         <span class="perf-chip">Expected <strong>${_escHtml(audit.expectedLevel ?? "—")}</strong></span>
         <span class="perf-chip">Initial <strong>${_escHtml(audit.initialLevel ?? "—")}</strong></span>
         <span class="perf-chip">Final <strong>${_escHtml(audit.trueLevel ?? "—")}</strong></span>
-        <span class="perf-chip ${audit.rewriteApplied ? "ok" : ""}">Rewrite <strong>${audit.rewriteApplied ? "applied" : "not needed"}</strong></span>
+        <span class="perf-chip ${audit.rewriteApplied ? "ok" : ""}">Rewrite <strong>${audit.rewriteApplied ? _escHtml(audit.adjustDetail || "applied") : (audit.adjustOutcome && audit.adjustOutcome !== "already in band" ? "no safe change" : "not needed")}</strong></span>
         <span class="perf-chip">Total latency <strong>${_escHtml(totalLatency)}</strong></span>
         <span class="perf-chip">Total CPU <strong>${_escHtml(totalCpu)}</strong></span>
       </div>
@@ -3141,8 +3142,15 @@
     applyStudent(null);
   }
 
+  let warmupSent = false;
   document.getElementById("class-select").addEventListener("change", (event) => {
     fillStudentOptions(event.target.value);
+    // Wake the image generator the first time the teacher picks a class.
+    // Fire-and-forget: ignore the response and never show errors.
+    if (!warmupSent && event.target.value) {
+      warmupSent = true;
+      fetch("/api/warmup", { method: "POST" }).catch(() => {});
+    }
   });
 
   document.getElementById("student-select").addEventListener("change", (event) => {

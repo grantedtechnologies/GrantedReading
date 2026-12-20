@@ -22,11 +22,7 @@ from .word_frequency import mean_log_freq, tokenize_words
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 DATA_DIR = PACKAGE_DIR / "data"
-DEFAULT_SOURCE = (
-    PACKAGE_DIR.parent
-    / "rewritefeature"
-    / "Practice_Passages_by_Lexile_Level.md"
-)
+DEFAULT_SOURCE = DATA_DIR / "Practice_Passages_by_Lexile_Level.md"
 PASSAGES_CSV = DATA_DIR / "passages.csv"
 
 FOOTER_RE = re.compile(r"Texas Middle School Fluency", re.I)

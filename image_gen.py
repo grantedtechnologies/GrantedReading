@@ -9,6 +9,7 @@ import base64
 import hashlib
 import logging
 import re
+import time
 
 import requests
 from dotenv import load_dotenv
@@ -18,6 +19,12 @@ import runpod_flux
 load_dotenv()
 
 logger = logging.getLogger(__name__)
+
+# A warm-up sent within this window counts as "recent" in the latency log.
+WARMUP_RECENT_S = 300
+# time.monotonic() of the last warm-up this process sent (0 = never).
+# Per gunicorn worker process, so another process's warm-up isn't seen here.
+_last_warmup_sent_at = 0.0
 
 # Keep this short and first in the prompt — FLUX CLIP truncates at 77 tokens,
 # and longer "no text" rules were getting cut off (see RunPod worker warnings).
@@ -104,6 +111,31 @@ def image_data_url(image_base64: str, mime: str | None = None) -> str:
     return f"data:image/png;base64,{image_base64}"
 
 
+def warmup_sent_recently() -> bool:
+    if not _last_warmup_sent_at:
+        return False
+    return time.monotonic() - _last_warmup_sent_at < WARMUP_RECENT_S
+
+
+def warm_image_generator() -> None:
+    """Wake a RunPod worker so the next real image skips the cold start.
+
+    Fire-and-forget: never raises into the caller; errors are only logged.
+    Callers should run this in a background thread (it makes one HTTP call).
+    """
+    global _last_warmup_sent_at
+    try:
+        from ai_fixtures import mock_ai_enabled
+
+        if mock_ai_enabled():
+            return
+        job_id = runpod_flux.submit_warmup_job()
+        _last_warmup_sent_at = time.monotonic()
+        logger.info("RunPod warm-up sent job_id=%s", job_id)
+    except Exception:
+        logger.exception("RunPod warm-up failed")
+
+
 def generate_image(image_prompt):
     """Call RunPod Flux and return a base64 image string (PNG)."""
     # Lazy import keeps this file free of circular imports with llm.py.
@@ -125,6 +157,10 @@ def generate_image(image_prompt):
 
     ensure_ai_configured()
 
+    # Read before the request so a warm-up sent meanwhile doesn't count.
+    warmed = warmup_sent_recently()
+    started = time.perf_counter()
+
     # Poll /status until done. Allow up to 10 minutes for cold GPU workers.
     try:
         result = runpod_flux.generate(
@@ -135,6 +171,16 @@ def generate_image(image_prompt):
     except Exception as exc:
         logger.exception("RunPod image request raised")
         raise RuntimeError(user_error_message(exc, "flux")) from exc
+
+    # Cold vs warm comparison: delay_ms is RunPod's queue + worker start time.
+    logger.info(
+        "RunPod image timing total_ms=%s delay_ms=%s exec_ms=%s ok=%s warmup_recent=%s",
+        int((time.perf_counter() - started) * 1000),
+        result.get("delay_ms"),
+        result.get("exec_ms"),
+        bool(result.get("ok")),
+        warmed,
+    )
 
     if not result.get("ok"):
         logger.error(

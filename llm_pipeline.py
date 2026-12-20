@@ -11,9 +11,13 @@ import json
 import logging
 import os
 import re
+import time
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
+import adjust_client
 import file
 from image_gen import create_image_prompt, generate_image, image_data_url
 from llm import FOUNDRY_DOWN, generate_json, generate_text, user_error_message
@@ -906,7 +910,11 @@ def build_worksheet_user_prompt(
     """User half of the worksheet request. System instructions stay separate."""
     user_prompt = (
         f"I have a student who is in {grade} grade and reads at a "
-        f"{reading_level} grade level. {interests} "
+        f"Grade {reading_level} reading level. {interests} "
+        f"Write at a true Grade {reading_level} reading level — match the "
+        f"sentence length, clause complexity, and vocabulary of the Grade "
+        f"{reading_level} reference passages (do NOT write below Grade "
+        f"{reading_level}). "
         f"Keep the story under {STORY_MAX_CHARS} characters so the worksheet "
         f"fits on one page."
     )
@@ -1077,12 +1085,84 @@ def generate_worksheet_content(
             _worksheet_json_schema(5),
             name="worksheet",
             system=WORKSHEET_SYSTEM_PROMPT,
+            rag_query=f"Grade {reading_level} reading passage example. {interests}",
         )
     except RuntimeError:
         # Rare: model ignored the schema. Try a loose parse before failing.
         raise
     validate_structure(model_data)
     return model_data, json.dumps(model_data)
+
+
+class _Trace:
+    """JSON log lines for one /generate run.
+
+    Every line carries run_id (grep it to follow one worksheet across the main
+    thread and the image/word threads) and t_ms (time since the run started),
+    so the logs show what overlapped with what.
+    """
+
+    def __init__(self):
+        self.run_id = uuid.uuid4().hex[:8]
+        self.started = time.perf_counter()
+
+    def log(self, event, **fields):
+        t_ms = int((time.perf_counter() - self.started) * 1000)
+        _log_stage(f"generate.{event}", run_id=self.run_id, t_ms=t_ms, **fields)
+
+
+def _ms_since(started) -> int:
+    return int((time.perf_counter() - started) * 1000)
+
+
+def _traced_image(trace, image_prompt):
+    """Background thread: draw the picture, logging start/finish."""
+    trace.log("image.start", prompt=image_prompt)
+    started = time.perf_counter()
+    try:
+        image_base64, entry = _generate_image_with_attempts(image_prompt)
+    except Exception as exc:
+        trace.log("image.failed", ms=_ms_since(started), error=str(exc))
+        raise
+    trace.log(
+        "image.done",
+        ms=_ms_since(started),
+        attempts=(entry or {}).get("attempts"),
+        image_kb=len(image_base64 or "") * 3 // 4 // 1024,
+    )
+    return image_base64, entry
+
+
+def _leveling_after_adjust(original_story, final_story, reading_level, adjust_stats):
+    """Before/after numbers for the review panel (same shape as leveling_report_for_ui)."""
+    band = rl_score.target_band(reading_level)
+    first = rl_score.analyze_passage(original_story, reading_level)
+    changed = final_story.strip() != original_story.strip()
+    final = rl_score.analyze_passage(final_story, reading_level) if changed else first
+    first_json = rl_score.report_as_json(first)
+    final_json = rl_score.report_as_json(final)
+    return {
+        "target_band": band.display,
+        "first_draft": {
+            "estimated_grade": first_json.get("estimated_grade"),
+            "confidence": first_json.get("confidence"),
+            "in_band": bool(first["in_band"]),
+            "below_target": bool(first["below_target"]),
+            "story": original_story,
+            "too_hard": first_json.get("too_hard"),
+            "too_easy": first_json.get("too_easy"),
+        },
+        "final": {
+            "estimated_grade": final_json.get("estimated_grade"),
+            "confidence": final_json.get("confidence"),
+            "in_band": bool(final["in_band"]),
+            "too_hard": final_json.get("too_hard"),
+            "too_easy": final_json.get("too_easy"),
+        },
+        "improved": changed,
+        "llm_rewrite_applied": False,
+        "adjustment": adjust_stats,
+    }
 
 
 def _generate_image_with_attempts(image_prompt):
@@ -1187,7 +1267,22 @@ def generate_full_worksheet(
     audit: dict[str, Any] | None = (
         {"stageMetrics": {}} if PERF_AUDIT_ENABLED else None
     )
+    wall_start = time.perf_counter()
+    trace = _Trace()
+    trace.log(
+        "start",
+        grade=grade,
+        reading_level=reading_level,
+        interests=interests,
+        focus_vocabulary=terms,
+        focus_phonics=phonics,
+        include_image=include_image,
+        uploaded_image=bool((existing_image_base64 or "").strip()),
+        question_count=question_count,
+        dok_levels=dok_levels if dok_levels is not None else dok_level,
+    )
 
+    step_started = time.perf_counter()
     with measure("initial") as initial_metrics:
         model_data, raw_text = generate_worksheet_content(
             grade,
@@ -1203,7 +1298,29 @@ def generate_full_worksheet(
 
     model_data["grade"] = grade
     original_story = model_data["story"]
+    trace.log(
+        "draft.done",
+        ms=_ms_since(step_started),
+        title=model_data.get("title", ""),
+        words=len(original_story.split()),
+        text=original_story,
+    )
+
+    # RunPod Flux draws the picture from the draft (scene stays the same)
+    # while the rewrite microservice levels the text.
+    uploaded = (existing_image_base64 or "").strip() or None
+    background = ThreadPoolExecutor(max_workers=1)
+    image_future = None
+    if include_image and not uploaded:
+        image_prompt = create_image_prompt(
+            model_data.get("title", ""), original_story, grade=grade
+        )
+        image_future = background.submit(_traced_image, trace, image_prompt)
+
     rewrite_applied = False
+    adjust_stats: dict[str, Any] = {}
+    trace.log("adjust.start")
+    step_started = time.perf_counter()
     vocab_missed_after: list[str] | None = None
     phonics_missed_after: list[str] | None = None
     initial_level = None
@@ -1227,17 +1344,17 @@ def generate_full_worksheet(
                 )
             except Exception:
                 logger.exception("Could not score first draft for initialLevel")
-            outcome = level_story(
-                original_story,
-                reading_level,
-                protected_terms=protected,
-                allow_rewrite=True,
-                generate=generate_text,
-                passage_type="narrative",
+            # One call to the rewrite microservice: split + swap + grammar repair.
+            adjusted_story, adjust_stats = adjust_client.adjust(
+                original_story, reading_level, protected, run_id=trace.run_id
             )
-        rewrite_applied = bool(outcome.llm_rewrite_applied)
-        model_data["story"] = outcome.text
-        leveling = leveling_report_for_ui(original_story, outcome)
+            leveling = _leveling_after_adjust(
+                original_story, adjusted_story, reading_level, adjust_stats
+            )
+        rewrite_applied = adjusted_story.strip() != original_story.strip()
+        # The service can run and still find no safe edit ("still below band").
+        service_ran = not (adjust_stats.get("error") or adjust_stats.get("skipped"))
+        model_data["story"] = adjusted_story
         if initial_level is None:
             try:
                 initial_level = max(
@@ -1246,15 +1363,32 @@ def generate_full_worksheet(
                 )
             except Exception:
                 pass
-        if rewrite_applied:
+        if audit is not None:
+            audit["adjustOutcome"] = (
+                adjust_stats.get("status")
+                or adjust_stats.get("error")
+                or adjust_stats.get("skipped")
+            )
+            parts = []
+            for key, singular in (("splits", "split"), ("joins", "join"), ("swaps", "swap")):
+                n = adjust_stats.get(key) or 0
+                if n:
+                    parts.append(f"{n} {singular}" + ("" if n == 1 else "s"))
+            g0 = (leveling.get("first_draft") or {}).get("estimated_grade")
+            g1 = (leveling.get("final") or {}).get("estimated_grade")
+            if g0 is not None and g1 is not None and rewrite_applied:
+                delta = round(float(g1) - float(g0), 2)
+                parts.append(f"{delta:+.2f} grade")
+            audit["adjustDetail"] = ", ".join(parts) if parts else None
+        if rewrite_applied or service_ran:
             if audit is not None:
                 entry = stage_entry(rewrite_metrics)
                 if entry is not None:
                     audit["stageMetrics"]["rewrite"] = entry
-            vocab_missed_after = missing_protected_terms(outcome.text, terms)
+            vocab_missed_after = missing_protected_terms(adjusted_story, terms)
             phonics_missed_after = (
                 list(phonics_expected)
-                if phonics and not words_matching_phonics(outcome.text, phonics)
+                if phonics and not words_matching_phonics(adjusted_story, phonics)
                 else []
             )
         else:
@@ -1267,8 +1401,23 @@ def generate_full_worksheet(
                     audit["stageMetrics"]["scoring"] = entry
             vocab_missed_after = list(vocab_missed_first)
             phonics_missed_after = list(phonics_missed_first)
-    except (ReadingLevelError, ValueError):
+        trace.log(
+            "adjust.done",
+            ms=_ms_since(step_started),
+            changed=rewrite_applied,
+            target_band=leveling.get("target_band"),
+            grade_first_draft=(leveling.get("first_draft") or {}).get("estimated_grade"),
+            grade_final=(leveling.get("final") or {}).get("estimated_grade"),
+            in_band=(leveling.get("final") or {}).get("in_band"),
+            protected_terms=protected,
+            vocab_missed=vocab_missed_after,
+            phonics_missed=phonics_missed_after,
+            service_stats=adjust_stats,
+            text=adjusted_story,
+        )
+    except (ReadingLevelError, ValueError) as exc:
         logger.exception("Reading-level pipeline failed; shipping the first draft")
+        trace.log("adjust.failed", ms=_ms_since(step_started), error=str(exc))
         vocab_missed_first = missing_protected_terms(original_story, terms)
         phonics_missed_first = (
             list(phonics_expected)
@@ -1323,6 +1472,7 @@ def generate_full_worksheet(
     for level in slots:
         if level not in levels:
             levels.append(level)
+    step_started = time.perf_counter()
     with measure("questions") as questions_metrics:
         model_data["questions"] = generate_worksheet_questions(
             model_data["story"],
@@ -1342,24 +1492,35 @@ def generate_full_worksheet(
     model_data["dok_slots"] = slots
     model_data["dok_counts"] = {str(level): slots.count(level) for level in levels}
     model_data["question_count"] = count
+    trace.log(
+        "questions.done",
+        ms=_ms_since(step_started),
+        count=len(model_data["questions"] or []),
+        dok_slots=slots,
+    )
 
     image_failed = False
     image_error = None
-    uploaded = (existing_image_base64 or "").strip() or None
-    if include_image:
+    step_started = time.perf_counter()
+    if image_future is not None:
+        # The picture started right after the draft; usually done or close by now.
         try:
+            drawn_image, image_stage = image_future.result()
+            trace.log("image.waited", waited_ms=_ms_since(step_started))
+            step_started = time.perf_counter()
+            if audit is not None and image_stage is not None:
+                audit["stageMetrics"]["image"] = image_stage
             pdf_bytes, image_base64 = build_pdf_bytes(
                 model_data,
                 grade=grade,
                 include_image=True,
-                existing_image_base64=uploaded,
+                existing_image_base64=drawn_image,
                 audit=audit,
             )
         except Exception as exc:
-            # Uploaded images skip Flux; failures here are unexpected PDF/build issues.
-            if uploaded:
-                raise
             logger.exception("Illustration failed; building PDF without an image")
+            trace.log("image.waited", waited_ms=_ms_since(step_started), failed=True)
+            step_started = time.perf_counter()
             image_failed = True
             image_error = user_error_message(exc, "flux")
             failed_stage = getattr(exc, "perf_audit_image_stage", None)
@@ -1368,10 +1529,26 @@ def generate_full_worksheet(
             pdf_bytes, image_base64 = build_pdf_bytes(
                 model_data, grade=grade, include_image=False, audit=audit
             )
+    elif include_image:
+        # Teacher upload: no Flux call; failures here are unexpected PDF issues.
+        pdf_bytes, image_base64 = build_pdf_bytes(
+            model_data,
+            grade=grade,
+            include_image=True,
+            existing_image_base64=uploaded,
+            audit=audit,
+        )
     else:
         pdf_bytes, image_base64 = build_pdf_bytes(
             model_data, grade=grade, include_image=False, audit=audit
         )
+    background.shutdown(wait=False)
+    trace.log(
+        "pdf.done",
+        ms=_ms_since(step_started),
+        pdf_kb=len(pdf_bytes or b"") // 1024,
+        has_image=bool(image_base64),
+    )
 
     if audit is not None:
         audit["initialLevel"] = initial_level
@@ -1387,11 +1564,37 @@ def generate_full_worksheet(
             phonics_missed_after=phonics_missed_after,
         )
         stages = audit.get("stageMetrics") or {}
-        audit["totalDurationMs"] = sum_stage_duration_ms(stages)
+        # Stages overlap now (image + word vectors run during the rewrite), so
+        # total latency is real wall time, not the sum of stage durations.
+        audit["totalDurationMs"] = int((time.perf_counter() - wall_start) * 1000)
+        audit["stageDurationSumMs"] = sum_stage_duration_ms(stages)
         audit["totalCpuMs"] = sum_stage_cpu_ms(stages)
         # CORRECTION_MODE is not implemented as a pipeline switch yet; surface
         # the env value (if any) for structured logs / future modes.
         audit["correctionMode"] = (os.getenv("CORRECTION_MODE") or "").strip() or None
+
+    final = leveling.get("final") or {}
+    trace.log(
+        "done",
+        wall_ms=_ms_since(wall_start),
+        target_band=leveling.get("target_band"),
+        grade_first_draft=(leveling.get("first_draft") or {}).get("estimated_grade"),
+        grade_final=final.get("estimated_grade"),
+        in_band_final=final.get("in_band"),
+        rewrite_applied=rewrite_applied,
+        direction=adjust_stats.get("direction"),
+        splits=adjust_stats.get("splits", 0),
+        joins=adjust_stats.get("joins", 0),
+        word_swaps=adjust_stats.get("swaps", 0),
+        grammar=adjust_stats.get("grammar"),
+        adjust_error=adjust_stats.get("error"),
+        image_failed=image_failed,
+        stage_ms={
+            name: (entry or {}).get("durationMs")
+            for name, entry in ((audit or {}).get("stageMetrics") or {}).items()
+        },
+        final_text=model_data["story"],
+    )
 
     return (
         model_data,

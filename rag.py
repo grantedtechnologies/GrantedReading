@@ -46,7 +46,7 @@ EMBEDDINGS_PATH = CACHE_DIR / "embeddings.npy"
 
 EMBED_MODEL_NAME = "distilbert-base-uncased"
 RRF_K = 60
-GRADE_BOOST = 0.015  # gentle RRF boost when chunk grade matches query grade
+GRADE_BOOST = 0.04  # RRF boost so grade-matched passages beat generic cover pages
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 _GRADE_QUERY_RE = re.compile(
@@ -664,7 +664,9 @@ def retrieve(
             g_min = ch.get("grade_min")
             g_max = ch.get("grade_max")
             if g_min is not None and g_max is not None and g_min <= target_grade <= g_max:
-                rrf[idx] += GRADE_BOOST
+                # Exact/narrow grade passages get the full boost; K-12 tables do not.
+                if g_max - g_min <= 1:
+                    rrf[idx] += GRADE_BOOST
 
     top_indices = sorted(range(len(chunks)), key=lambda i: -rrf[i])[:top_k]
     results = []

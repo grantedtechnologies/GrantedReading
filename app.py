@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import threading
 import time
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -26,6 +27,8 @@ import cache
 import db
 import events
 import file
+import adjust_client
+import image_gen
 import places
 from reading_level import ReadingLevelError
 
@@ -52,6 +55,17 @@ if _granted_env:
 
 assert_mock_ai_safe_to_start()
 llm.require_foundry_config()
+
+# Gunicorn doesn't configure Python logging, so without this the pipeline's
+# INFO lines (generate.*, image timing) are dropped.
+# No-op when something (pytest, `python app.py`) already set up logging.
+if not logging.getLogger().handlers:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(name)s %(levelname)s %(message)s",
+    )
+# The Azure SDK logs every Cosmos HTTP request/response at INFO; keep it quiet.
+logging.getLogger("azure").setLevel(logging.WARNING)
 
 CONFIRM_SALT = "email-confirm"
 CONFIRM_MAX_AGE = 24 * 60 * 60
@@ -470,6 +484,8 @@ def _perf_audit_payload(sheet_or_audit):
         "stageMetrics": stages,
         "initialLevel": src.get("initialLevel"),
         "rewriteApplied": src.get("rewriteApplied"),
+        "adjustOutcome": src.get("adjustOutcome"),
+        "adjustDetail": src.get("adjustDetail"),
         "vocabMissRate": (
             float(src["vocabMissRate"]) if src.get("vocabMissRate") is not None else None
         ),
@@ -1423,6 +1439,46 @@ def api_session_activity():
     if not _current_teacher_id():
         return jsonify({"error": "session_expired"}), 401
     return jsonify({"ok": True})
+
+
+# Warm-up throttle. In-memory, so each gunicorn process keeps its own copy.
+WARMUP_PER_USER_S = 300
+WARMUP_GLOBAL_S = 60
+_warmup_lock = threading.Lock()
+_warmup_last_by_teacher = {}
+_warmup_last_global = 0.0
+
+
+def _claim_warmup_slot(teacher_id) -> bool:
+    """True if this call may send a warm-up (and records it); False if throttled."""
+    global _warmup_last_global
+    now = time.monotonic()
+    with _warmup_lock:
+        last_user = _warmup_last_by_teacher.get(teacher_id)
+        if last_user is not None and now - last_user < WARMUP_PER_USER_S:
+            return False
+        if _warmup_last_global and now - _warmup_last_global < WARMUP_GLOBAL_S:
+            return False
+        _warmup_last_by_teacher[teacher_id] = now
+        _warmup_last_global = now
+        return True
+
+
+@app.route("/api/warmup", methods=["POST"])
+def api_warmup():
+    """Start a RunPod image worker early so the first real picture is faster.
+
+    Always 202 for signed-in users, even when throttled, so the page never
+    has anything to handle.
+    """
+    teacher_id, error = _require_teacher_id()
+    if error:
+        return error
+    if _claim_warmup_slot(teacher_id):
+        threading.Thread(target=image_gen.warm_image_generator, daemon=True).start()
+        # Also wake the rewrite microservice (loads its models, wakes Qwen).
+        adjust_client.warm_async()
+    return jsonify({"status": "accepted"}), 202
 
 
 @app.route("/api/session/idle", methods=["POST"])

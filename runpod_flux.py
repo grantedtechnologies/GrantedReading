@@ -327,6 +327,36 @@ def generate(
     return _result_from_job_payload(data, job_id=job_id, started=started)
 
 
+def submit_warmup_job():
+    """Submit a tiny throwaway image job so RunPod starts a worker and loads FLUX.
+
+    The stock vLLM-Omni worker has no "warmup" flag, so this is a real but
+    minimal job (small size, 1 step). We only submit it and never poll; the
+    result is ignored. Returns the job id, or raises on HTTP errors.
+    """
+    if not API_KEY:
+        raise RuntimeError("RUNPOD_API_KEY is missing from the environment.")
+    body = {
+        "input": {
+            "prompt": "a plain white square",
+            "size": "256x256",
+            "num_inference_steps": 1,
+            "guidance_scale": 0.0,
+        }
+    }
+    headers = {
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": "application/json",
+    }
+    response = _request_with_rate_limit("POST", f"{BASE_URL}/run", headers=headers, json=body)
+    if response.status_code >= 400:
+        raise RuntimeError(f"RunPod warm-up HTTP {response.status_code}: {_truncate(response.text)}")
+    try:
+        return (response.json() or {}).get("id")
+    except ValueError:
+        return None
+
+
 if __name__ == "__main__":
     import json
     import sys
