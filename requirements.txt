@@ -16,8 +16,3 @@ itsdangerous==2.2.0
 flask-mail==0.10.0
 stripe==15.6.1
 user-agents==2.2.0
-
-# Shared with the GECToR service: reading_level (grade scoring) and granted_shared
-# (embedding + Cosmos word helpers). Not on a git host yet; install locally with
-#   pip install -e ../granted-shared
-# then replace this comment with: granted-shared @ git+https://<host>/<owner>/granted-shared.git

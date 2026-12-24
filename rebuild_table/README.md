@@ -10,7 +10,13 @@ and DistilBERT sense vectors. Then it writes them to Cosmos.
 Embedding, centering and word grades run on the gector service, not here
 (`gector_api.py` calls its `/embed`, `/center` and `/word_grades`). gector
 uses the same code for its swaps at request time, so stored vectors always
-match the runtime. This folder never loads DistilBERT.
+match the runtime. This folder never loads DistilBERT. The embedding model
+name and vector size written to Cosmos also come from gector (`/health`).
+
+Install: `pip install -r rebuild_table/requirements.txt`. Nothing here is
+shared with the gector repo; the Cosmos document shape is the contract
+between them (`cosmos_store.py` writes it, gector's `wordtable/cosmos_words.py`
+reads it).
 
 Env: `gector-endpoint` (gector base URL; `ADJUST_SERVICE_URL` also works),
 `ADJUST_API_KEY` if gector requires it, the `cosmos_*` settings, and the

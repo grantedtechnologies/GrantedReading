@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from granted_shared.vectors import has_synonyms, load_vector_store, sense_entries
+from table_files import has_synonyms, load_vector_store, sense_entries
 
 
 def word_senses(word, entries, matrix):

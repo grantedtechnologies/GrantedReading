@@ -8,9 +8,9 @@ from types import SimpleNamespace
 import pytest
 
 import llm_pipeline
-from reading_level import dok as rl_dok
-from reading_level import score as rl_score
-from reading_level import score_text
+import reading_client as rl_score
+import worksheet_dok as rl_dok
+from reading_client import score_text
 from worksheet_blocks import segment_worksheet_bytes
 
 

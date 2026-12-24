@@ -30,10 +30,15 @@ from perf_audit import (
     sum_stage_cpu_ms,
     sum_stage_duration_ms,
 )
-from reading_level import ReadingLevelError, score_text
-from reading_level import dok as rl_dok
-from reading_level import score as rl_score
-from reading_level.word_frequency import LEVEL_VOCAB_PROMPT_LIMIT, vocab_for_level
+import reading_client as rl_score
+import worksheet_dok as rl_dok
+from reading_client import (
+    LEVEL_VOCAB_PROMPT_LIMIT,
+    ReadingLevelError,
+    score_text,
+    score_texts,
+    vocab_for_level,
+)
 from worksheet_blocks import BLOCK_TYPES, WorksheetBlock, segment_worksheet_bytes
 
 logger = logging.getLogger(__name__)
@@ -1668,8 +1673,7 @@ def _level_questions(questions, band):
     tolerant_band = rl_score.widen(band, rl_score.QUESTION_BAND_TOLERANCE)
     report = {}
 
-    for key, stem in questions.items():
-        score = score_text(stem)
+    for (key, stem), score in zip(questions.items(), score_texts(list(questions.values()))):
         report[key] = {
             **_score_summary(score),
             "in_tolerant_band": rl_score.in_band(score, tolerant_band),

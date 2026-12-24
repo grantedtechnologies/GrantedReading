@@ -1,0 +1,7 @@
+# Table builder only (not needed by the web app). DistilBERT, centering and
+# word grades run on gector, so no torch or transformers here.
+numpy==2.5.2
+nltk==3.10.3
+requests==2.34.2
+python-dotenv==1.2.3
+azure-cosmos==4.17.2

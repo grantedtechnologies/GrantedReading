@@ -30,7 +30,7 @@ import file
 import adjust_client
 import image_gen
 import places
-from reading_level import ReadingLevelError
+from reading_client import ReadingLevelError
 
 # E2E sets GRANTED_ENV_FILE=.env.test so the child process does not pick up
 # conflicting values from a local .env (e.g. RUNPOD_WEBHOOK_SECRET / Redis).
@@ -2960,7 +2960,7 @@ def _restash_edited_generation(body, pdf_bytes, source, audit=None):
         record["dokMix"] = None
     if body.get("story") and body.get("story") != old_story:
         try:
-            from reading_level import score_text
+            from reading_client import score_text
             record["trueLevel"] = _measured_level(score_text(body["story"]).estimated_grade)
         except Exception:
             pass

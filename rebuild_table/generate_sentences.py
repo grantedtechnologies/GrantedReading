@@ -20,13 +20,12 @@ if HERE not in sys.path:
 import ollama_json
 from build_synonyms import (
     MIN_SWAP_SENTENCES,
-    MODEL_NAME,
     build_sense_vector,
     definition_sentences,
 )
 import gector_api
-from granted_shared import runpod_llm
-from granted_shared.vectors import (
+import runpod_llm
+from table_files import (
     has_synonyms,
     load_vector_store,
     sense_entries,

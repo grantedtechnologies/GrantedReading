@@ -1,7 +1,7 @@
 """Missing focus-vocab detection drives a second rewrite pass."""
 
 import llm_pipeline
-from reading_level import score as rl_score
+import reading_client as rl_score
 
 
 def test_missing_protected_terms_finds_absent_words():

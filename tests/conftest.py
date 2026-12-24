@@ -1,8 +1,14 @@
-"""Shared fixtures: fake Redis so auth/session tests never need a live server."""
+"""Shared fixtures: fake Redis and a fake gector scorer, so tests never need live services."""
 from __future__ import annotations
+
+import os
+from pathlib import Path
 
 import fakeredis
 import pytest
+
+import reading_client
+from tests import fake_gector
 
 from tests.conftest_auth import install_fake_redis
 
@@ -14,12 +20,28 @@ def _fake_redis_for_app_tests(monkeypatch):
     yield client
 
 
+@pytest.fixture(autouse=True)
+def _fake_gector_scoring(monkeypatch):
+    """reading_client talks to the stand-in unless READING_TESTS_USE_GECTOR=1.
+
+    READING_TESTS_GECTOR_URL points that run at a specific gector (e.g. a local
+    one); otherwise the app's .env gector-endpoint is used.
+    """
+    reading_client.clear_caches()
+    if os.getenv("READING_TESTS_USE_GECTOR") != "1":
+        monkeypatch.setattr(reading_client, "_post", fake_gector.post)
+    elif os.getenv("READING_TESTS_GECTOR_URL"):
+        monkeypatch.setenv("gector-endpoint", os.environ["READING_TESTS_GECTOR_URL"])
+    yield
+    reading_client.clear_caches()
+
+
 @pytest.fixture(scope="session")
 def fixture_text():
-    """Load a reading_level fixture passage (shipped in the granted-shared package)."""
-    from reading_level import score as rl_score
+    """Load a sample passage from tests/fixtures/passages/."""
+    folder = Path(__file__).parent / "fixtures" / "passages"
 
     def _load(name):
-        return (rl_score.FIXTURES_DIR / f"{name}.txt").read_text(encoding="utf-8").strip()
+        return (folder / f"{name}.txt").read_text(encoding="utf-8").strip()
 
     return _load

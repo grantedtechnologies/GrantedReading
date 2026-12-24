@@ -22,6 +22,7 @@ GRADE_BATCH = 2000    # words per /word_grades call (service cap is 5000)
 TIMEOUT_S = 300
 
 _grade_cache: dict[str, int | None] = {}
+_service_info: dict = {}
 
 
 def base_url() -> str:
@@ -47,10 +48,35 @@ def _post(path: str, payload: dict) -> dict:
 
 def check() -> None:
     """Fail fast, before any building, if gector is unreachable."""
-    try:
-        requests.get(f"{base_url()}/health", timeout=30).raise_for_status()
-    except requests.RequestException as exc:
-        raise RuntimeError(f"gector is not reachable at {base_url()}: {exc}") from exc
+    _service_info.clear()
+    service_info()
+
+
+def service_info() -> dict:
+    """gector's /health (cached): includes the embedding model and vector size."""
+    if not _service_info:
+        try:
+            response = requests.get(f"{base_url()}/health", timeout=30)
+            response.raise_for_status()
+        except requests.RequestException as exc:
+            raise RuntimeError(f"gector is not reachable at {base_url()}: {exc}") from exc
+        _service_info.update(response.json())
+    return _service_info
+
+
+def embedding_model() -> str:
+    """Model gector embeds with; recorded in vectors_meta.json and each Cosmos doc."""
+    model = service_info().get("embedding_model")
+    if not model:
+        raise RuntimeError("gector /health has no embedding_model; deploy the current gector")
+    return model
+
+
+def vector_dim() -> int:
+    dim = service_info().get("vector_dim")
+    if not dim:
+        raise RuntimeError("gector /health has no vector_dim; deploy the current gector")
+    return int(dim)
 
 
 def embed_targets(items):

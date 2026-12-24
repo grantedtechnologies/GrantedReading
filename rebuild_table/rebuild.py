@@ -29,8 +29,9 @@ if HERE not in sys.path:
 import numpy as np  # noqa: E402
 
 import ensure_synonyms  # noqa: E402
-from granted_shared import cosmos_words  # noqa: E402
-from granted_shared.vectors import VECTOR_DIM, load_vector_store, sense_entries  # noqa: E402
+import cosmos_store  # noqa: E402
+import gector_api  # noqa: E402
+from table_files import load_vector_store, sense_entries  # noqa: E402
 
 
 def _load_local():
@@ -43,12 +44,12 @@ def _describe(doc):
     """One line per Cosmos doc: senses, how many carry a full vector, and the word mean."""
     senses = doc.get("Senses") or []
     vectors = [s["Vector"] for s in senses if s.get("Vector") is not None]
-    full = all(len(v) == VECTOR_DIM for v in vectors)
+    full = all(len(v) == gector_api.vector_dim() for v in vectors)
     mean = doc.get("WordMean")
     return (
         f"{doc['word']}: grade {doc.get('WordGrade')}, {len(senses)} sense(s), "
-        f"{len(vectors)} with {VECTOR_DIM}-d vectors (all full length: {full}), "
-        f"word mean: {'yes' if mean and len(mean) == VECTOR_DIM else 'no'}, "
+        f"{len(vectors)} with {gector_api.vector_dim()}-d vectors (all full length: {full}), "
+        f"word mean: {'yes' if mean and len(mean) == gector_api.vector_dim() else 'no'}, "
         f"model: {doc.get('EmbeddingModel')}"
     )
 
@@ -65,10 +66,10 @@ def build_words(words, use_llm=True):
     table, matrix, word_means = _load_local()
     built = [w for w in words if w in table]
     started = time.perf_counter()
-    cosmos_words.upsert_words(table, matrix, word_means, words=built)
+    cosmos_store.upsert_words(table, matrix, word_means, words=built)
     print(f"upserted {len(built)} word(s) to Cosmos in {time.perf_counter() - started:.1f}s")
 
-    docs, missing = cosmos_words.fetch_words(built)
+    docs, missing = cosmos_store.fetch_words(built)
     for doc in docs:
         print("  " + _describe(doc))
     not_built = [w for w in words if w not in built]
@@ -80,19 +81,19 @@ def build_words(words, use_llm=True):
 def upload():
     table, matrix, word_means = _load_local()
     started = time.perf_counter()
-    count = cosmos_words.upsert_words(table, matrix, word_means)
+    count = cosmos_store.upsert_words(table, matrix, word_means)
     print(f"Uploaded {count} word(s) in {time.perf_counter() - started:.1f}s")
 
 
 def verify():
     """Read every local word back from Cosmos and compare vectors, sense counts, grades."""
     table, matrix, word_means = _load_local()
-    documents, missing = cosmos_words.fetch_words(list(table))
+    documents, missing = cosmos_store.fetch_words(list(table))
     print(f"Fetched {len(documents)} word(s); missing: {missing or 'none'}")
     problems = 0
     for doc in documents:
         word = doc["word"]
-        expected = cosmos_words.word_to_document(word, table[word], matrix, word_means)
+        expected = cosmos_store.word_to_document(word, table[word], matrix, word_means)
         for local_sense, remote_sense in zip(expected["Senses"], doc["Senses"]):
             a, b = local_sense.get("Vector"), remote_sense.get("Vector")
             if (a is None) != (b is None) or (

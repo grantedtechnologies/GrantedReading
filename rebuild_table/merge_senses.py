@@ -6,8 +6,9 @@ import shutil
 
 import numpy as np
 
-from build_synonyms import MODEL_NAME, center_rows_by_word, set_can_swap
-from granted_shared.vectors import (
+import gector_api
+from build_synonyms import center_rows_by_word, set_can_swap
+from table_files import (
     load_vector_store,
     normalize_vector,
     save_word_means,
@@ -150,7 +151,7 @@ def save_outputs(table, matrix):
         handle.write("\n")
 
     meta = {
-        "model": MODEL_NAME,
+        "model": gector_api.embedding_model(),
         "vector_dim": int(matrix.shape[1]) if matrix.ndim == 2 and matrix.size else 0,
         "num_rows": int(matrix.shape[0]) if matrix.ndim == 2 else 0,
         "centering": "per_word",

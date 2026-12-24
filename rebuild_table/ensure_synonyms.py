@@ -27,7 +27,6 @@ from build_synonyms import (
     BLOCKED_WORDS_FILE,
     MIN_SENTENCES,
     MIN_SWAP_SENTENCES,
-    MODEL_NAME,
     apply_sense_blocks,
     build_entry,
     build_sense_vector,
@@ -39,7 +38,7 @@ from build_synonyms import (
     set_can_swap,
 )
 from generate_sentences import generate_for_pairs
-from granted_shared.vectors import (
+from table_files import (
     has_synonyms,
     load_vector_store,
     save_word_means,
@@ -94,7 +93,7 @@ def _save_store(table, matrix, word_means):
         json.dump(table, handle, indent=2)
         handle.write("\n")
     meta = {
-        "model": MODEL_NAME,
+        "model": gector_api.embedding_model(),
         "vector_dim": int(matrix.shape[1]) if matrix.ndim == 2 and matrix.size else 0,
         "num_rows": int(matrix.shape[0]) if matrix.ndim == 2 else 0,
         "centering": "per_word",
@@ -286,7 +285,7 @@ def add_words(new_words, *, use_ollama=True):
     gector_api.check()
     # Wake the RunPod Qwen worker now while SemCor loads.
     if use_ollama:
-        from granted_shared import runpod_llm
+        import runpod_llm
 
         runpod_llm.warm_up_async()
     _append_words_txt(to_add)

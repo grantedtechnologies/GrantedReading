@@ -23,16 +23,13 @@ if HERE not in sys.path:
 # Embedding, centering and word grades run on the gector service (gector_api),
 # the same code its swaps use, so stored vectors always match the runtime.
 import gector_api
-from granted_shared.vectors import (
-    EMBEDDING_MODEL,
+from table_files import (
     has_synonyms,
     save_word_means,
     sense_entries,
     synonym_word_list,
 )
 
-# Embedding model gector uses for sense vectors (recorded in vectors_meta.json).
-MODEL_NAME = EMBEDDING_MODEL
 # If a sense has fewer real sentences than this, add a definition fallback.
 MIN_SENTENCES = 3
 # Synonym-bearing senses need at least this many sentences before CanSwap.
@@ -692,7 +689,7 @@ def build_table():
 
         # Step 8: small metadata file so a later model change is easy to spot.
         meta = {
-            "model": MODEL_NAME,
+            "model": gector_api.embedding_model(),
             "vector_dim": int(M_centered.shape[1]),
             "num_rows": int(M_centered.shape[0]),
             "centering": "per_word",
@@ -731,7 +728,7 @@ def build_table():
         f"generated={source_counts['generated']} "
         f"definition={source_counts['definition']}, "
         f"low-sentence senses {len(low_sentence_senses)}, "
-        f"model {MODEL_NAME}, "
+        f"model {gector_api.embedding_model()}, "
         f"matrix shape {matrix_shape}, "
         f"sense_vectors.npy {vectors_kb:.1f} KB, "
         f"synonyms.json {synonyms_kb:.1f} KB"

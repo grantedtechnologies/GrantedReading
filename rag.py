@@ -31,7 +31,7 @@ try:
 except ImportError:
     np = None  # slim prod image: fall back to pure-Python BM25
 
-from reading_level.score import lexile_to_grade
+from reading_client import lexile_to_grade
 
 load_dotenv(override=True)
 
