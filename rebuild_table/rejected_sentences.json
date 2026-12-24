@@ -13111,5 +13111,35 @@
       "own_score": 0.175,
       "best_score": 0.334
     }
+  ],
+  "intense.s.02": [
+    {
+      "sentence": "The flowers in the garden were a vivid purple.",
+      "reason": "wrong_sense",
+      "best_match": "bright.s.01",
+      "own_score": 0.023,
+      "best_score": 0.286
+    },
+    {
+      "sentence": "The bright yellow sunflowers stood out in the vivid orange field.",
+      "reason": "wrong_sense",
+      "best_match": "bright.s.01",
+      "own_score": -0.05,
+      "best_score": 0.347
+    },
+    {
+      "sentence": "The teacher showed a vivid green screen behind her.",
+      "reason": "wrong_sense",
+      "best_match": "bright.s.01",
+      "own_score": -0.105,
+      "best_score": 0.219
+    },
+    {
+      "sentence": "The fireworks exploded in vivid red and orange in the night sky.",
+      "reason": "wrong_sense",
+      "best_match": "bright.s.01",
+      "own_score": -0.068,
+      "best_score": 0.231
+    }
   ]
 }

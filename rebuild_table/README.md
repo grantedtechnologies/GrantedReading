@@ -7,9 +7,15 @@ builds them: WordNet senses, SemCor/definition example sentences, RunPod Qwen
 (or local Ollama when `current_env=development`) sentences for thin senses,
 and DistilBERT sense vectors. Then it writes them to Cosmos.
 
-Needs the shared package (`pip install -e /path/to/granted-shared`), which
-holds the embedding code (`granted_shared.vectors`) the runtime also uses.
-The two sides must embed the same way, or sense matching breaks.
+Embedding, centering and word grades run on the gector service, not here
+(`gector_api.py` calls its `/embed`, `/center` and `/word_grades`). gector
+uses the same code for its swaps at request time, so stored vectors always
+match the runtime. This folder never loads DistilBERT.
+
+Env: `gector-endpoint` (gector base URL; `ADJUST_SERVICE_URL` also works),
+`ADJUST_API_KEY` if gector requires it, the `cosmos_*` settings, and the
+RunPod settings (see `rebuild.py`). gector must be running for any build.
+The builds send many requests to it, so run them at a quiet hour.
 
 Run from this folder:
 
@@ -22,7 +28,7 @@ Full rebuild steps (from `words.txt`): `python build_synonyms.py semcor`, then
 then `python rebuild.py upload`.
 
 Local working files: `synonyms.json`, `sense_vectors.npy`, `word_means.npz`
-(the binaries are gitignored; Cosmos is the source of truth).
+(`VectorRow` in the JSON indexes the `.npy`; Cosmos is the source of truth).
 Inputs: `words.txt`, `blocked_synsets.txt`, `blocked_words.txt`,
 `extra_sentences.json`, `rejected_sentences.json`, `low_sentence_senses.txt`,
 `semcor_index.json`, `miss_log.txt` (words the runtime could not find).

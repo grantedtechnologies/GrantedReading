@@ -3,6 +3,7 @@
 add_words builds each word (WordNet + SemCor/definition sentences, then
 RunPod Qwen or local Ollama for thin senses) into the local working files.
 rebuild.py then upserts the built words to Cosmos. The runtime never calls this.
+Embedding, centering and word grades run on the gector service (gector_api).
 """
 
 from __future__ import annotations
@@ -13,12 +14,14 @@ import sys
 
 import nltk
 import numpy as np
+from nltk.corpus import wordnet
 
 # Sibling builder modules (build_synonyms, generate_sentences) live in this folder.
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+import gector_api
 from build_synonyms import (
     BLOCKED_SYNSETS_FILE,
     BLOCKED_WORDS_FILE,
@@ -36,16 +39,13 @@ from build_synonyms import (
     set_can_swap,
 )
 from generate_sentences import generate_for_pairs
-from granted_shared.lexicon import discover_missing_lemmas, wordnet
 from granted_shared.vectors import (
-    center_vector,
     has_synonyms,
     load_vector_store,
     save_word_means,
     sense_entries,
     synonym_word_list,
 )
-from reading_level.word_frequency import grade_for_word, get_default_table
 
 WORDS_FILE = os.path.join(HERE, "words.txt")
 SYNONYMS_FILE = os.path.join(HERE, "synonyms.json")
@@ -104,7 +104,7 @@ def _save_store(table, matrix, word_means):
         handle.write("\n")
 
 
-def _build_raw_vectors_for_word(word, entries, synsets, semcor_index, extra, tokenizer, model):
+def _build_raw_vectors_for_word(word, entries, synsets, semcor_index, extra):
     # Returns (updated entries, list of raw unit vectors, low_pairs).
     low = []
     raw_vectors = []
@@ -141,7 +141,7 @@ def _build_raw_vectors_for_word(word, entries, synsets, semcor_index, extra, tok
             continue
 
         target_words = [word] + synonym_word_list(entry.get("Synonyms"))
-        vector = build_sense_vector(sentences, target_words, tokenizer, model)
+        vector = build_sense_vector(sentences, target_words)
         if vector is None:
             continue
         entry["VectorSource"] = source
@@ -159,15 +159,13 @@ def _append_centered_word(matrix, word_means, word, entries, raw_vectors):
             entry["VectorRow"] = None
         return matrix, word_means
 
-    stacked = np.stack(raw_vectors, axis=0)
-    mean = stacked.mean(axis=0)
+    # gector takes the mean of this word's raw rows and centers them.
+    mean, centered = gector_api.center(np.stack(raw_vectors, axis=0))
+    centered = np.asarray(centered, dtype=np.float32)
     word_means = dict(word_means)
     word_means[word] = mean
 
     start = len(matrix)
-    centered = np.asarray(
-        [center_vector(row, mean) for row in stacked], dtype=np.float32
-    )
     if len(matrix) == 0:
         matrix = centered
     else:
@@ -182,9 +180,7 @@ def _append_centered_word(matrix, word_means, word, entries, raw_vectors):
     return matrix, word_means
 
 
-def _refresh_word_in_matrix(
-    table, matrix, word_means, word, semcor_index, extra, tokenizer, model
-):
+def _refresh_word_in_matrix(table, matrix, word_means, word, semcor_index, extra):
     # Rebuild one word's vectors in place (after Ollama added sentences).
     word_data = table[word]
     entries = sense_entries(word_data)
@@ -209,7 +205,7 @@ def _refresh_word_in_matrix(
     tmp_entries = [e for e, _ in paired]
     tmp_synsets = [s for _, s in paired]
     _, raw_vectors, _ = _build_raw_vectors_for_word(
-        word, tmp_entries, tmp_synsets, semcor_index, extra, tokenizer, model
+        word, tmp_entries, tmp_synsets, semcor_index, extra
     )
 
     if not raw_vectors:
@@ -219,13 +215,10 @@ def _refresh_word_in_matrix(
             set_can_swap(entry, entries)
         return matrix, word_means
 
-    stacked = np.stack(raw_vectors, axis=0)
-    mean = stacked.mean(axis=0)
+    mean, centered = gector_api.center(np.stack(raw_vectors, axis=0))
+    centered = np.asarray(centered, dtype=np.float32)
     word_means = dict(word_means)
     word_means[word] = mean
-    centered = np.asarray(
-        [center_vector(row, mean) for row in stacked], dtype=np.float32
-    )
 
     # Prefer overwriting old rows when counts match; otherwise append and clear old.
     if len(old_rows) == len(centered):
@@ -289,7 +282,9 @@ def add_words(new_words, *, use_ollama=True):
         "ensure_synonyms: building "
         f"{len(to_add)} new word(s): {', '.join(to_add)}"
     )
-    # Wake the RunPod Qwen worker now while SemCor and DistilBERT load.
+    # Embedding runs on gector; stop before building anything if it is unreachable.
+    gector_api.check()
+    # Wake the RunPod Qwen worker now while SemCor loads.
     if use_ollama:
         from granted_shared import runpod_llm
 
@@ -297,13 +292,6 @@ def add_words(new_words, *, use_ollama=True):
     _append_words_txt(to_add)
 
     semcor_index, extra = _load_semcor_extra()
-    from transformers import AutoModel, AutoTokenizer
-
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-    model = AutoModel.from_pretrained(MODEL_NAME)
-    model.eval()
-
-    freq_table = get_default_table()
     blocked_synsets = load_line_set(BLOCKED_SYNSETS_FILE)
     blocked_words = load_line_set(BLOCKED_WORDS_FILE)
     dropped_seen = set()
@@ -318,13 +306,11 @@ def add_words(new_words, *, use_ollama=True):
             print(f"  skip {word}: no WordNet synsets")
             continue
         entries = [
-            build_entry(
-                synset, word, freq_table, dropped_seen, blocked_words, removed_log
-            )
+            build_entry(synset, word, dropped_seen, blocked_words, removed_log)
             for synset in synsets
         ]
         entries, raw_vectors, low = _build_raw_vectors_for_word(
-            word, entries, synsets, semcor_index, extra, tokenizer, model
+            word, entries, synsets, semcor_index, extra
         )
         low_pairs.extend(low)
 
@@ -337,7 +323,7 @@ def add_words(new_words, *, use_ollama=True):
             matrix, word_means, word, entries, raw_vectors
         )
         table[word] = {
-            "WordGrade": grade_for_word(word, freq_table),
+            "WordGrade": gector_api.grade_for_word(word),
             "Senses": entries,
         }
         added.append(word)
@@ -380,34 +366,9 @@ def add_words(new_words, *, use_ollama=True):
             semcor_index, extra = _load_semcor_extra()
             for word in sorted({w for w, _ in thin}):
                 matrix, word_means = _refresh_word_in_matrix(
-                    table,
-                    matrix,
-                    word_means,
-                    word,
-                    semcor_index,
-                    extra,
-                    tokenizer,
-                    model,
+                    table, matrix, word_means, word, semcor_index, extra
                 )
             _save_store(table, matrix, word_means)
 
     print(f"ensure_synonyms: done, added {len(added)} word(s)")
     return added
-
-
-def ensure_table_for_passage(
-    passage, target_grade, synonym_table, nlp, freq_table, *, use_ollama=True
-):
-    # Discover missing hard lemmas and fold them into the live store.
-    nltk.download("wordnet", quiet=True)
-    missing = discover_missing_lemmas(
-        passage, target_grade, synonym_table, nlp, freq_table
-    )
-    if not missing:
-        print("ensure_synonyms: no missing hard lemmas")
-        return []
-    print(
-        "ensure_synonyms: "
-        f"{len(missing)} hard lemma(s) not in table: {', '.join(missing)}"
-    )
-    return add_words(missing, use_ollama=use_ollama)

@@ -24,9 +24,9 @@ from build_synonyms import (
     build_sense_vector,
     definition_sentences,
 )
+import gector_api
 from granted_shared import runpod_llm
 from granted_shared.vectors import (
-    center_vector,
     has_synonyms,
     load_vector_store,
     sense_entries,
@@ -187,44 +187,7 @@ def call_llm_json(prompt):
     return ollama_json.generate_json(prompt, system=system)
 
 
-# old version, kept for reference
-def build_anchors(word, tokenizer, model):
-    # One definition/example anchor vector per synset of this word.
-    raw_anchors = {}
-    for synset in wordnet.synsets(word):
-        # definition_sentences returns one string; wrap it, then add WordNet examples.
-        anchor_sentences = [definition_sentences(word, synset)] + list(synset.examples())
-        # Target tokens: the surface word plus lemma names without underscores.
-        target_words = [word]
-        for lemma in synset.lemmas():
-            name = lemma.name().replace("_", "").lower()
-            if name and name not in target_words:
-                target_words.append(name)
-        vector = build_sense_vector(anchor_sentences, target_words, tokenizer, model)
-        if vector is None:
-            continue
-        raw_anchors[synset.name()] = vector
-
-    # Need at least one usable anchor.
-    if not raw_anchors:
-        return {}, None
-
-    # Mean-center anchors for this word, then re-normalize each to length 1.
-    names = list(raw_anchors.keys())
-    matrix = np.array([raw_anchors[name] for name in names], dtype=float)
-    mean = matrix.mean(axis=0)
-    centered = {}
-    for name, row in zip(names, matrix):
-        vector = row - mean
-        length = np.linalg.norm(vector)
-        if length == 0:
-            continue
-        centered[name] = (vector / length).tolist()
-
-    return centered, mean.tolist()
-
-
-def definition_anchor(word, synset_name, word_mean, tokenizer, model):
+def definition_anchor(word, synset_name, word_mean):
     # Build a definition/example vector and center it with this word's mean.
     try:
         synset = wordnet.synset(synset_name)
@@ -236,16 +199,16 @@ def definition_anchor(word, synset_name, word_mean, tokenizer, model):
         name = lemma.name().replace("_", "").lower()
         if name and name not in target_words:
             target_words.append(name)
-    vector = build_sense_vector(anchor_sentences, target_words, tokenizer, model)
+    vector = build_sense_vector(anchor_sentences, target_words)
     if vector is None or word_mean is None:
         return None
-    centered = center_vector(vector, word_mean)
+    centered = gector_api.center_vector(vector, word_mean)
     if np.linalg.norm(centered) == 0:
         return None
     return centered.tolist()
 
 
-def build_anchors_from_vectors(word, entries, matrix, word_mean, tokenizer, model):
+def build_anchors_from_vectors(word, entries, matrix, word_mean):
     # Prefer real sense rows from sense_vectors.npy; fall back to definitions.
     anchors = {}
     for entry in entries:
@@ -261,7 +224,7 @@ def build_anchors_from_vectors(word, entries, matrix, word_mean, tokenizer, mode
             continue
 
         # Weak / missing vector → definition fallback on this word's mean scale.
-        fallback = definition_anchor(word, synset_name, word_mean, tokenizer, model)
+        fallback = definition_anchor(word, synset_name, word_mean)
         if fallback is not None:
             anchors[synset_name] = fallback
 
@@ -278,7 +241,7 @@ def merged_away_synsets(table):
     return names
 
 
-def verify_sentence(sentence, word, own_synset, anchors, word_mean, tokenizer, model):
+def verify_sentence(sentence, word, own_synset, anchors, word_mean):
     # Score the sentence against every sense anchor; keep if own sense is close enough.
     # Close sibling senses (like road slope vs. river slope) score similarly, so we
     # only reject when another sense is clearly ahead, not just slightly ahead.
@@ -288,12 +251,12 @@ def verify_sentence(sentence, word, own_synset, anchors, word_mean, tokenizer, m
         "best_match": None,
         "best_score": None,
     }
-    vector = build_sense_vector([sentence], [word], tokenizer, model)
+    vector = build_sense_vector([sentence], [word])
     if vector is None or anchors is None or word_mean is None or not anchors:
         return empty
 
     # Same per-word mean as the matrix / anchors, then unit length.
-    centered = center_vector(vector, word_mean)
+    centered = gector_api.center_vector(vector, word_mean)
     if np.linalg.norm(centered) == 0:
         return empty
 
@@ -328,7 +291,7 @@ def count_word_matches(sentence, word):
     return re.findall(rf"\b{re.escape(word)}\w*\b", sentence, re.IGNORECASE)
 
 
-def filter_sentences(raw_sentences, word, synset_name, anchors, word_mean, tokenizer, model):
+def filter_sentences(raw_sentences, word, synset_name, anchors, word_mean):
     # Exactly-once word check, then margin-based own-sense verification.
     skip_verify = not anchors or word_mean is None or len(anchors) <= 1
 
@@ -376,7 +339,7 @@ def filter_sentences(raw_sentences, word, synset_name, anchors, word_mean, token
             continue
 
         result = verify_sentence(
-            sentence, word, synset_name, anchors, word_mean, tokenizer, model
+            sentence, word, synset_name, anchors, word_mean
         )
         if result["passed"]:
             kept.append(sentence)
@@ -411,16 +374,6 @@ def merge_sentences(existing, new_sentences):
     return merged, added
 
 
-def load_embedding_model():
-    # Load DistilBERT once for verification / recheck.
-    from transformers import AutoModel, AutoTokenizer
-
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-    model = AutoModel.from_pretrained(MODEL_NAME)
-    model.eval()
-    return tokenizer, model
-
-
 def recheck_rejected():
     # Re-score old rejects with the margin rule — no LLM calls.
     nltk.download("wordnet", quiet=True)
@@ -437,7 +390,6 @@ def recheck_rejected():
 
     table, matrix, word_means = load_vector_store()
     gone = merged_away_synsets(table)
-    tokenizer, model = load_embedding_model()
     anchor_cache = {}
     still_rejected = {}
 
@@ -458,7 +410,7 @@ def recheck_rejected():
         if word not in anchor_cache:
             entries = sense_entries(table.get(word, {}))
             anchor_cache[word] = build_anchors_from_vectors(
-                word, entries, matrix, word_mean, tokenizer, model
+                word, entries, matrix, word_mean
             )
         anchors = anchor_cache[word]
 
@@ -493,7 +445,7 @@ def recheck_rejected():
                 continue
 
             result = verify_sentence(
-                sentence, word, synset_name, anchors, word_mean, tokenizer, model
+                sentence, word, synset_name, anchors, word_mean
             )
             if result["passed"]:
                 recovered.append(sentence)
@@ -555,7 +507,6 @@ def generate_for_pairs(pairs, table=None, matrix=None, word_means=None):
         return 0
 
     nltk.download("wordnet", quiet=True)
-    tokenizer, model = load_embedding_model()
     if table is None or matrix is None or word_means is None:
         table, matrix, word_means = load_vector_store()
     gone = merged_away_synsets(table)
@@ -596,7 +547,7 @@ def generate_for_pairs(pairs, table=None, matrix=None, word_means=None):
         if word not in anchor_cache:
             entries = sense_entries(table.get(word, {}))
             anchor_cache[word] = build_anchors_from_vectors(
-                word, entries, matrix, word_mean, tokenizer, model
+                word, entries, matrix, word_mean
             )
         anchors = anchor_cache[word]
         prompt = build_prompt(word, synset)
@@ -637,7 +588,7 @@ def generate_for_pairs(pairs, table=None, matrix=None, word_means=None):
                 continue
 
             kept, rejected_rows, missing_n, multiple_n, wrong_n = filter_sentences(
-                raw, word, synset_name, anchors, word_mean, tokenizer, model
+                raw, word, synset_name, anchors, word_mean
             )
             rejected_n = missing_n + multiple_n + wrong_n
             total_kept += len(kept)

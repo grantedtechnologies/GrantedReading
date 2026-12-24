@@ -311,3 +311,7 @@ decade
 tranquil
 replenish
 lament
+vigilant
+ponder
+vivid
+rigid

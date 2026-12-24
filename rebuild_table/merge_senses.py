@@ -6,10 +6,8 @@ import shutil
 
 import numpy as np
 
-from build_synonyms import MODEL_NAME, set_can_swap
+from build_synonyms import MODEL_NAME, center_rows_by_word, set_can_swap
 from granted_shared.vectors import (
-    center_vector,
-    compute_word_means,
     load_vector_store,
     normalize_vector,
     save_word_means,
@@ -186,12 +184,8 @@ def main():
 
     new_matrix, row_words = rebuild_matrix(table, vectors)
     if row_words:
-        means = compute_word_means(new_matrix, row_words)
-        centered = [
-            center_vector(new_matrix[i], means[word])
-            for i, word in enumerate(row_words)
-        ]
-        new_matrix = np.asarray(centered, dtype=np.float32)
+        # Re-center on gector with each word's new mean.
+        means, new_matrix = center_rows_by_word(new_matrix, row_words)
         save_word_means(means, "word_means.npz")
     save_outputs(table, new_matrix)
 

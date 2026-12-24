@@ -1195,3 +1195,6 @@ lament	lament.n.01
 lament	dirge.n.01
 lament	elegy.n.01
 lament	lament.v.01
+vivid	intense.s.02
+rigid	rigid.s.02
+rigid	rigid.a.04

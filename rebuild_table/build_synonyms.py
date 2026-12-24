@@ -17,21 +17,21 @@ from nltk.tree import Tree
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 
-# reading_level and granted_shared come from the installed granted-shared package.
-from reading_level.word_frequency import grade_for_word, get_default_table
+# Embedding, centering and word grades run on the gector service (gector_api),
+# the same code its swaps use, so stored vectors always match the runtime.
+import gector_api
 from granted_shared.vectors import (
     EMBEDDING_MODEL,
-    center_vector,
-    compute_word_means,
-    embed_target,
     has_synonyms,
     save_word_means,
     sense_entries,
     synonym_word_list,
 )
 
-# Embedding model used for sense vectors: the shared one, so the runtime matches.
+# Embedding model gector uses for sense vectors (recorded in vectors_meta.json).
 MODEL_NAME = EMBEDDING_MODEL
 # If a sense has fewer real sentences than this, add a definition fallback.
 MIN_SENTENCES = 3
@@ -270,11 +270,12 @@ def neighbor_lemma_names(synset, input_word, own_names):
     return names
 
 
-def bucket_synonyms_by_grade(names, table, dropped_seen):
+def bucket_synonyms_by_grade(names, dropped_seen):
     # Grade each synonym; drop OOV words; return grade-string -> list dict.
+    grades = gector_api.word_grades(names)
     buckets = {}
     for name in names:
-        grade = grade_for_word(name, table)
+        grade = grades[name]
         if grade is None:
             if name not in dropped_seen:
                 print(f"dropped (no freq): {name}")
@@ -318,11 +319,10 @@ def build_semcor_index(max_per_sense=20):
     return index
 
 
-def build_sense_vector(sentences, target_words, tokenizer, model):
+def build_sense_vector(sentences, target_words):
     """Average the target word's contextual vector across a sense's sentences.
     Returns a list of floats, or None if the word wasn't found in any sentence."""
-    vectors = []
-
+    items = []
     for sentence in sentences:
         # Find the target word in the sentence. Tries each candidate in order
         # and allows endings like -s / -ed / -ing ("bank" matches "banks").
@@ -335,13 +335,10 @@ def build_sense_vector(sentences, target_words, tokenizer, model):
             print(f"target not found, skipping: {sentence!r}")
             continue
         start, end = match.span()
+        items.append((sentence, start, end))
 
-        # Same embed path as swap.py so stored and runtime vectors match.
-        vec = embed_target(sentence, start, end, tokenizer, model)
-        if vec is None:
-            continue
-        vectors.append(vec)
-
+    # gector embeds them with the same path swap.py uses at runtime.
+    vectors = [v for v in gector_api.embed_targets(items) if v is not None] if items else []
     if not vectors:
         return None
 
@@ -351,6 +348,20 @@ def build_sense_vector(sentences, target_words, tokenizer, model):
     if length == 0:
         return None
     return (avg / length).tolist()
+
+
+def center_rows_by_word(matrix, row_words):
+    """Per-word mean centering on gector: returns (word_means, centered float32 matrix).
+
+    Row i belongs to row_words[i]; each word's mean comes from its own rows only.
+    """
+    order = list(dict.fromkeys(row_words))
+    groups = [[matrix[i] for i, w in enumerate(row_words) if w == word] for word in order]
+    results = gector_api.center_groups(groups)
+    word_means = {word: mean for word, (mean, _rows) in zip(order, results)}
+    remaining = {word: iter(rows) for word, (_mean, rows) in zip(order, results)}
+    centered = np.asarray([next(remaining[w]) for w in row_words], dtype=np.float32)
+    return word_means, centered
 
 
 def definition_sentences(word, synset):
@@ -364,15 +375,13 @@ def definition_sentences(word, synset):
     return f"{word.capitalize()} means {definition}."
 
 
-def build_entry(
-    synset, input_word, freq_table, dropped_seen, blocked_words, removed_log
-):
+def build_entry(synset, input_word, dropped_seen, blocked_words, removed_log):
     # One object per synset. VectorRow indexes into sense_vectors.npy later.
     own_names = lemma_names_for_synset(synset, input_word)
-    graded = bucket_synonyms_by_grade(own_names, freq_table, dropped_seen)
+    graded = bucket_synonyms_by_grade(own_names, dropped_seen)
     graded = scrub_blocked_synonyms(graded, blocked_words, removed_log)
     neighbor_names = neighbor_lemma_names(synset, input_word, own_names)
-    neighbors = bucket_synonyms_by_grade(neighbor_names, freq_table, dropped_seen)
+    neighbors = bucket_synonyms_by_grade(neighbor_names, dropped_seen)
     neighbors = scrub_blocked_synonyms(neighbors, blocked_words, removed_log)
     return {
         "VectorRow": None,
@@ -550,12 +559,8 @@ def build_table():
     # Drop case-insensitive duplicates within each synset.
     extra = dedupe_extra_sentences(extra)
 
-    # Step 5: load the embedding model once, before the word loop.
-    from transformers import AutoModel, AutoTokenizer
-
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-    model = AutoModel.from_pretrained(MODEL_NAME)
-    model.eval()
+    # Step 5: embedding runs on gector; stop now if it is unreachable.
+    gector_api.check()
 
     result = {}
     skipped = 0
@@ -568,8 +573,7 @@ def build_table():
     vector_rows = []
     # Which surface word owns each row (same order as vector_rows).
     row_words = []
-    # Frequency table for grade buckets; track OOV drops once each.
-    freq_table = get_default_table()
+    # Track OOV drops (words gector has no grade for) once each.
     dropped_seen = set()
     blocked_synsets = load_line_set(BLOCKED_SYNSETS_FILE)
     blocked_words = load_line_set(BLOCKED_WORDS_FILE)
@@ -590,7 +594,6 @@ def build_table():
             build_entry(
                 synset,
                 word,
-                freq_table,
                 dropped_seen,
                 blocked_words,
                 removed_log,
@@ -639,9 +642,7 @@ def build_table():
                         source = "definition"
 
                 target_words = [word] + synonym_word_list(entry["Synonyms"])
-                vector = build_sense_vector(
-                    sentences, target_words, tokenizer, model
-                )
+                vector = build_sense_vector(sentences, target_words)
                 # Store the row index in JSON; the floats go into vector_rows.
                 if vector is not None:
                     entry["VectorRow"] = len(vector_rows)
@@ -661,7 +662,7 @@ def build_table():
             set_can_swap(entry, entries)
 
         result[word] = {
-            "WordGrade": grade_for_word(word, freq_table),
+            "WordGrade": gector_api.grade_for_word(word),
             "Senses": entries,
         }
 
@@ -671,8 +672,6 @@ def build_table():
         print("no sense vectors built; skipping sense_vectors.npy / word_means.npz")
     else:
         M = np.array(vector_rows, dtype=np.float32)
-        # One mean per word from that word's raw (unit) sense vectors only.
-        word_means = compute_word_means(M, row_words)
 
         # Note when a word has exactly two vectored senses (they become opposites).
         counts = {}
@@ -684,11 +683,8 @@ def build_table():
                     f"word {word} has 2 senses, centered vectors are opposites"
                 )
 
-        # Center each row with its own word mean, then renormalize.
-        centered_rows = []
-        for i, word in enumerate(row_words):
-            centered_rows.append(center_vector(M[i], word_means[word]))
-        M_centered = np.asarray(centered_rows, dtype=np.float32)
+        # gector takes each word's mean of its raw sense rows and centers them.
+        word_means, M_centered = center_rows_by_word(M, row_words)
 
         np.save("sense_vectors.npy", M_centered.astype(np.float32))
         save_word_means(word_means, "word_means.npz")

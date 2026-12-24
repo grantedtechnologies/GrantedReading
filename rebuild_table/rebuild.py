@@ -7,6 +7,7 @@ Run from this folder (build_synonyms.py and merge_senses.py use relative paths):
   python rebuild.py verify                   # compare every local word with Cosmos
 
 Credentials come only from the environment (the repo's .env):
+  gector-endpoint (+ ADJUST_API_KEY) for embedding, centering and word grades
   cosmos_uri, cosmos_key, cosmos_database_name, cosmos_container_name
   runpods_llm_endpoint, runpods_llm_api_key (or runpod-api-key) for RunPod Qwen
 current_env=development uses local Ollama instead, one request at a time.

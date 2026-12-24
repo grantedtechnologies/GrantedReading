@@ -41735,5 +41735,236 @@
         "CanSwap": true
       }
     ]
+  },
+  "vigilant": {
+    "WordGrade": 12,
+    "Senses": [
+      {
+        "VectorRow": null,
+        "VectorSource": null,
+        "Synset": "argus-eyed.s.02",
+        "POS": "s",
+        "Definition": "carefully observant or attentive; on the lookout for possible danger",
+        "Synonyms": {},
+        "NeighborSynonyms": {
+          "7": [
+            "alert"
+          ],
+          "12": [
+            "watchful"
+          ]
+        },
+        "NumSentences": 9,
+        "CanSwap": false
+      }
+    ]
+  },
+  "ponder": {
+    "WordGrade": 12,
+    "Senses": [
+      {
+        "VectorRow": null,
+        "VectorSource": null,
+        "Synset": "chew_over.v.01",
+        "POS": "v",
+        "Definition": "reflect deeply on a subject",
+        "Synonyms": {
+          "7": [
+            "reflect"
+          ],
+          "12": [
+            "meditate",
+            "contemplate",
+            "muse",
+            "mull",
+            "speculate"
+          ]
+        },
+        "NeighborSynonyms": {
+          "0": [
+            "think"
+          ]
+        },
+        "NumSentences": 20,
+        "CanSwap": true
+      }
+    ]
+  },
+  "vivid": {
+    "WordGrade": 12,
+    "Senses": [
+      {
+        "VectorRow": 2201,
+        "VectorSource": "sentences",
+        "Synset": "graphic.s.03",
+        "POS": "s",
+        "Definition": "evoking lifelike images within the mind",
+        "Synonyms": {
+          "8": [
+            "graphic"
+          ],
+          "12": [
+            "lifelike",
+            "pictorial"
+          ]
+        },
+        "NeighborSynonyms": {
+          "9": [
+            "realistic"
+          ]
+        },
+        "NumSentences": 15,
+        "CanSwap": true
+      },
+      {
+        "VectorRow": 2202,
+        "VectorSource": "sentences",
+        "Synset": "vivid.s.02",
+        "POS": "s",
+        "Definition": "having the clarity and freshness of immediate experience",
+        "Synonyms": {},
+        "NeighborSynonyms": {
+          "0": [
+            "clear"
+          ]
+        },
+        "NumSentences": 3,
+        "CanSwap": false
+      },
+      {
+        "VectorRow": 2203,
+        "VectorSource": "sentences",
+        "Synset": "bright.s.01",
+        "POS": "s",
+        "Definition": "having striking color",
+        "Synonyms": {
+          "5": [
+            "bright"
+          ],
+          "6": [
+            "brilliant"
+          ]
+        },
+        "NeighborSynonyms": {
+          "11": [
+            "colorful"
+          ],
+          "12": [
+            "colourful"
+          ]
+        },
+        "NumSentences": 8,
+        "CanSwap": true
+      },
+      {
+        "VectorRow": 2204,
+        "VectorSource": "generated",
+        "Synset": "intense.s.02",
+        "POS": "s",
+        "Definition": "(of color) having the highest saturation",
+        "Synonyms": {
+          "7": [
+            "intense"
+          ]
+        },
+        "NeighborSynonyms": {
+          "5": [
+            "pure"
+          ],
+          "12": [
+            "saturated"
+          ]
+        },
+        "NumSentences": 6,
+        "CanSwap": true
+      }
+    ]
+  },
+  "rigid": {
+    "WordGrade": 12,
+    "Senses": [
+      {
+        "VectorRow": 2205,
+        "VectorSource": "sentences",
+        "Synset": "rigid.s.01",
+        "POS": "s",
+        "Definition": "incapable of or resistant to bending",
+        "Synonyms": {
+          "10": [
+            "stiff"
+          ]
+        },
+        "NeighborSynonyms": {
+          "12": [
+            "inflexible"
+          ]
+        },
+        "NumSentences": 7,
+        "CanSwap": true
+      },
+      {
+        "VectorRow": 2206,
+        "VectorSource": "generated",
+        "Synset": "rigid.s.02",
+        "POS": "s",
+        "Definition": "incapable of compromise or flexibility",
+        "Synonyms": {
+          "8": [
+            "strict"
+          ]
+        },
+        "NeighborSynonyms": {
+          "12": [
+            "intolerant"
+          ]
+        },
+        "NumSentences": 10,
+        "CanSwap": true
+      },
+      {
+        "VectorRow": 2207,
+        "VectorSource": "sentences",
+        "Synset": "inflexible.s.01",
+        "POS": "s",
+        "Definition": "incapable of adapting or changing to meet circumstances",
+        "Synonyms": {
+          "12": [
+            "inflexible"
+          ]
+        },
+        "NeighborSynonyms": {},
+        "NumSentences": 5,
+        "CanSwap": true
+      },
+      {
+        "VectorRow": 2208,
+        "VectorSource": "definition",
+        "Synset": "rigid.a.04",
+        "POS": "a",
+        "Definition": "designating an airship or dirigible having a form maintained by a stiff unyielding frame or structure",
+        "Synonyms": {},
+        "NeighborSynonyms": {},
+        "NumSentences": 1,
+        "CanSwap": false
+      },
+      {
+        "VectorRow": 2209,
+        "VectorSource": "sentences",
+        "Synset": "fixed.s.02",
+        "POS": "s",
+        "Definition": "fixed and unmoving; ; - Connor Cruise O'Brien",
+        "Synonyms": {
+          "0": [
+            "set"
+          ],
+          "4": [
+            "fixed"
+          ]
+        },
+        "NeighborSynonyms": {},
+        "NumSentences": 7,
+        "CanSwap": true
+      }
+    ]
   }
 }
