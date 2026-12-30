@@ -1,0 +1,23 @@
+{
+  "id": "vastness",
+  "lemma": "vastness",
+  "content": "vastness",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:08.527807+00:00",
+  "last_seen": "2026-12-27T05:17:46.018936+00:00",
+  "examples": [
+    "Eventually, a distant light appeared on the horizon—a small gas station, a lifeline in the vastness of the desert."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-FAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-FAAAAAAAAAA==/",
+  "_etag": "\"4500c7e1-0000-0800-0000-6b309f7a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348666
+}

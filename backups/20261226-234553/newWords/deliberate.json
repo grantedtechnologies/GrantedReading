@@ -1,0 +1,23 @@
+{
+  "id": "deliberate",
+  "lemma": "deliberate",
+  "content": "deliberate",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:06.382665+00:00",
+  "last_seen": "2026-12-27T05:17:44.866908+00:00",
+  "examples": [
+    "Executives characterized the eventual outcome as a deliberate attempt to negotiate favorable terms."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+5AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+5AAAAAAAAAA==/",
+  "_etag": "\"4500bbe1-0000-0800-0000-6b309f790000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348665
+}

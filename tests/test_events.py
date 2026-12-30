@@ -9,7 +9,6 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 import app as app_module
 import db
 import events
-from cache import sessions
 
 
 def _skip_without_db():
@@ -640,13 +639,8 @@ def test_idle_session_ends_without_a_logout_event(mysql):
         "password": "password123",
     })
     assert signed_in.status_code == 200
-    cookies = getattr(client, "_cookies", {}) or {}
-    cookie = next(
-        (c for c in cookies.values() if getattr(c, "key", None) == sessions.COOKIE_NAME),
-        None,
-    )
-    assert cookie is not None
-    sessions.destroy_session(cookie.value)
+    with client.session_transaction() as sess:
+        sess.clear()
     before = _max_event_id()
     page = client.get("/worksheet")
     assert page.status_code == 302

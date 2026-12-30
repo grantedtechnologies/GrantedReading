@@ -1,0 +1,23 @@
+{
+  "id": "reduce",
+  "lemma": "reduce",
+  "content": "reduce",
+  "pos": [
+    "VERB"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:35.821534+00:00",
+  "last_seen": "2026-12-24T00:48:53.664783+00:00",
+  "examples": [
+    "The fortunate group showed how rapid work can reduce trouble, then chose a place to rest before they would end the day."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8UAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8UAAAAAAAAAA==/",
+  "_etag": "\"4000abdb-0000-0800-0000-6b2c6bf50000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798073333
+}

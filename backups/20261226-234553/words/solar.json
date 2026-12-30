@@ -1,0 +1,25 @@
+{
+  "id": "solar",
+  "word": "solar",
+  "WordGrade": 6,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "solar.a.01",
+      "POS": "a",
+      "Definition": "relating to or derived from the sun or utilizing the energies of the sun",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 6,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlKAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlKAAAAAAAAAA==/",
+  "_etag": "\"010047df-0000-0800-0000-6b2706c00000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797719744
+}

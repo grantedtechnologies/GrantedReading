@@ -1,0 +1,23 @@
+{
+  "id": "distant",
+  "lemma": "distant",
+  "content": "distant",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:06.268939+00:00",
+  "last_seen": "2026-12-27T05:17:43.798868+00:00",
+  "examples": [
+    "Eventually, a distant light appeared on the horizon—a small gas station, a lifeline in the vastness of the desert."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+3AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+3AAAAAAAAAA==/",
+  "_etag": "\"4500b0e1-0000-0800-0000-6b309f780000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348664
+}

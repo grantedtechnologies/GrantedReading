@@ -1,0 +1,40 @@
+{
+  "source": "recovered_old_phrase_experiment_set",
+  "passages": [
+    {
+      "id": "batch4-1",
+      "topic": "Joining a new sports team mid-season",
+      "text": "Joining a new sports team mid-season can be a thrilling yet daunting experience. It requires a blend of confidence, adaptability, and a willingness to step outside one's comfort zone. The first few days may feel overwhelming as you try to catch up with the pace of the game and familiarize yourself with the team’s dynamics. You might find yourself watching from the sidelines, absorbing the rhythm of the play and the unspoken communication between teammates. However, every moment spent observing is a step toward integration. As the team begins to trust your presence, you’ll gradually find your place within the group. There’s a unique energy that comes from contributing at a critical moment, whether it's a crucial pass, a defensive stop, or a final play that changes the outcome. The challenge is not just in mastering the physical aspects of the sport, but in building relationships and earning respect. It's a test of resilience and determination, and those who embrace the opportunity often find themselves growing in ways they hadn’t anticipated. Ultimately, joining a team mid-season is not just about fitting in—it's about making an impact."
+    },
+    {
+      "id": "batch4-2",
+      "topic": "A science fair project that goes wrong",
+      "text": "At the height of the science fair, a seemingly simple experiment spiraled into chaos. The project, designed to test how different materials affect the speed of a rolling object, had been meticulously planned. But on the day of the demonstration, the chosen material—plastic tubing—unexpectedly collapsed under the weight of the object, sending it tumbling across the table. The audience, once engaged, grew restless as the team scrambled to salvage the situation. A backup plan had been prepared, but it involved a second object that had not been tested, leading to further confusion. The team’s confidence wavered as they tried to explain the mishap, their once-clear hypothesis now clouded by uncertainty. Despite the setback, they adapted quickly, using the moment to showcase their problem-solving skills. The experiment, though flawed, became a lesson in resilience. The judges, impressed by their ability to recover, acknowledged the value of the experience. What began as a potential failure turned into a demonstration of ingenuity, proving that even when things go wrong, there’s always an opportunity to learn and grow."
+    },
+    {
+      "id": "batch4-3",
+      "topic": "Taking care of a neighbor's pet for a week",
+      "text": "Taking care of a neighbor's pet for a week is a responsibility that demands both patience and care. When you step into the role of a temporary caregiver, you're not just looking after an animal—you're becoming part of their daily routine. Each morning, you’ll wake up early to prepare meals, ensure the space is clean, and check for any signs of discomfort or illness. The pet may be used to their usual schedule, so it's important to maintain consistency to avoid stress. While some days might feel routine, others could bring unexpected challenges, like a sudden change in behavior or an emergency that requires quick action. You’ll need to stay observant and responsive, adjusting your approach as needed. Beyond the practical tasks, there’s also the emotional aspect—building trust, offering comfort, and ensuring the pet feels secure in your care. This experience teaches responsibility, empathy, and the value of commitment. It’s not just about feeding and walking the animal; it’s about showing them that they are valued and cared for, even when their usual family is away."
+    },
+    {
+      "id": "batch4-4",
+      "topic": "A family road trip with a car breakdown",
+      "text": "The family had been driving for hours, the sun dipping low in the sky, casting long shadows across the highway. The car, a reliable old sedan, had carried them through winding roads and quiet towns, but now, in the middle of nowhere, it sputtered to a stop. A sudden noise echoed from beneath the hood, followed by a sharp hiss of steam. The engine, once steady and strong, now lay silent, as if it had simply given up. The rest of the family gathered around, their voices a mix of concern and frustration. They had no cell service, no maps, and no idea how far they were from the nearest town. Time seemed to stretch as they waited, the silence broken only by the wind and the occasional rustle of leaves. Eventually, a distant light appeared on the horizon—a small gas station, a lifeline in the vastness of the desert. The moment felt like a turning point, a reminder that even in the most unexpected places, help can find you."
+    },
+    {
+      "id": "batch4-5",
+      "topic": "Learning to cook a family recipe",
+      "text": "Learning to cook a family recipe is more than just following steps—it's about connecting with heritage, tradition, and personal history. Each ingredient carries a story, and each movement in the kitchen echoes memories passed down through generations. The process of preparing a dish that has been cooked for decades can feel both familiar and new, like stepping into a time capsule of flavors and emotions. There is a quiet satisfaction in mastering a recipe that once felt elusive, and a deep sense of pride in being able to share it with others. The kitchen becomes a space where time slows down, allowing for reflection and appreciation. It’s not just about the final dish, but the journey of learning, adapting, and honoring the past. As you chop, stir, and simmer, you’re not just cooking—you’re preserving a legacy. The act of learning to cook a family recipe is a celebration of culture, identity, and the enduring power of food to bring people together."
+    },
+    {
+      "id": "business_register",
+      "topic": "Hard control: commercial negotiation register",
+      "text": "The protracted negotiation finally concluded after extensive confidential correspondence between both institutional counterparties. Executives characterized the eventual outcome as a deliberate attempt to negotiate favorable terms. Analysts nonetheless remained skeptical about the underlying motive behind this unprecedented contractual concession. The revised agreement establishes an elaborate framework for adjudicating subsequent commercial disputes expeditiously. Compliance officers must scrutinize the requisite quarterly documentation with considerable professional diligence. Persistently inadequate disclosure could precipitate onerous regulatory penalties and enduring reputational detriment. Prevailing commercial imperatives increasingly dictate the fundamental architecture of contemporary corporate arrangements."
+    },
+    {
+      "id": "easy_primary",
+      "topic": "Easy control: primary narrative",
+      "text": "Mia has a red dog. The dog is named Sam. Sam likes to run in the park. Mia throws a ball for him. Sam runs fast and brings it back. They play until the sun goes down. Then Mia gives Sam some water. Sam drinks it all. He wags his tail at her. Mia laughs and pats his head. They walk home together. Sam sleeps by the door. Mia reads a book about dogs. She wants to teach Sam a new trick. Tomorrow they will try again."
+    }
+  ]
+}

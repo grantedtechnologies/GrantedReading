@@ -1,0 +1,24 @@
+{
+  "id": "weekend",
+  "lemma": "weekend",
+  "content": "weekend",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:28.174288+00:00",
+  "last_seen": "2026-12-27T03:33:52.593653+00:00",
+  "examples": [
+    "For weeks, the Miller family had been looking forward to their weekend camping trip.",
+    "By the end of the weekend, the apartment was hollow and clean."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8jAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8jAAAAAAAAAA==/",
+  "_etag": "\"4500d6cc-0000-0800-0000-6b3087200000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342432
+}

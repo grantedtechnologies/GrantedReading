@@ -1,0 +1,24 @@
+{
+  "id": "master",
+  "lemma": "master",
+  "content": "master",
+  "pos": [
+    "VERB"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:17.607336+00:00",
+  "last_seen": "2026-12-27T05:17:55.792567+00:00",
+  "examples": [
+    "The challenge is not just in mastering the physical aspects of the sport, but in building relationships and earning respect.",
+    "There is a quiet satisfaction in mastering a recipe that once felt elusive, and a deep sense of pride in being able to share it with others."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8DAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8DAQAAAAAAAA==/",
+  "_etag": "\"450044e2-0000-0800-0000-6b309f840000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348676
+}

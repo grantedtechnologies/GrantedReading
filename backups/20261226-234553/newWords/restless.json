@@ -1,0 +1,23 @@
+{
+  "id": "restless",
+  "lemma": "restless",
+  "content": "restless",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:00.191021+00:00",
+  "last_seen": "2026-12-27T05:17:52.148372+00:00",
+  "examples": [
+    "The audience, once engaged, grew restless as the team scrambled to salvage the situation."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+KAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+KAAAAAAAAAA==/",
+  "_etag": "\"45000fe2-0000-0800-0000-6b309f800000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348672
+}

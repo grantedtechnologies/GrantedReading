@@ -1,0 +1,23 @@
+{
+  "id": "daily",
+  "lemma": "daily",
+  "content": "daily",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:06.327939+00:00",
+  "last_seen": "2026-12-27T05:35:46.762166+00:00",
+  "examples": [
+    "When you step into the role of a temporary caregiver, you're not just looking after an animal—you're becoming part of their daily routine."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+4AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+4AAAAAAAAAA==/",
+  "_etag": "\"450014ed-0000-0800-0000-6b30a3b30000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349747
+}

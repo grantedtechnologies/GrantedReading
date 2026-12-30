@@ -1,0 +1,23 @@
+{
+  "id": "mid",
+  "lemma": "mid",
+  "content": "mid",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:06.137997+00:00",
+  "last_seen": "2026-12-27T05:17:54.078206+00:00",
+  "examples": [
+    "Joining a new sports team mid-season can be a thrilling yet daunting experience."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+1AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+1AAAAAAAAAA==/",
+  "_etag": "\"450029e2-0000-0800-0000-6b309f820000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348674
+}

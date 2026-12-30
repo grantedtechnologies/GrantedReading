@@ -1,0 +1,23 @@
+{
+  "id": "tradition",
+  "lemma": "tradition",
+  "content": "tradition",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:12.901845+00:00",
+  "last_seen": "2026-12-27T05:17:50.086492+00:00",
+  "examples": [
+    "Learning to cook a family recipe is more than just following steps—it's about connecting with heritage, tradition, and personal history."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-iAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-iAAAAAAAAAA==/",
+  "_etag": "\"4500f2e1-0000-0800-0000-6b309f7e0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348670
+}

@@ -1,0 +1,23 @@
+{
+  "id": "sport",
+  "lemma": "sport",
+  "content": "sport",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:05.428186+00:00",
+  "last_seen": "2026-12-27T05:17:53.438082+00:00",
+  "examples": [
+    "Joining a new sports team mid-season can be a thrilling yet daunting experience."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+wAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+wAAAAAAAAAA==/",
+  "_etag": "\"450022e2-0000-0800-0000-6b309f810000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348673
+}

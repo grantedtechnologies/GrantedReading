@@ -1,0 +1,23 @@
+{
+  "id": "break",
+  "lemma": "break",
+  "content": "break",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:30.388685+00:00",
+  "last_seen": "2026-12-27T03:33:30.388685+00:00",
+  "examples": [
+    "During break, they raced to the monkey bars."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8rAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8rAAAAAAAAAA==/",
+  "_etag": "\"450096cc-0000-0800-0000-6b30870a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342410
+}

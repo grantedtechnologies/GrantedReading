@@ -1,0 +1,24 @@
+{
+  "id": "choose",
+  "lemma": "choose",
+  "content": "choose",
+  "pos": [
+    "VERB"
+  ],
+  "count": 5,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:36.576590+00:00",
+  "last_seen": "2026-12-27T05:17:54.629313+00:00",
+  "examples": [
+    "The fortunate group showed how rapid work can reduce trouble, then chose a place to rest before they would end the day.",
+    "But on the day of the demonstration, the chosen material—plastic tubing—unexpectedly collapsed under the weight of the object, sending it tumbling across the table."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8VAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8VAAAAAAAAAA==/",
+  "_etag": "\"450032e2-0000-0800-0000-6b309f820000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348674
+}

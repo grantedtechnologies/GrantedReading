@@ -1,0 +1,25 @@
+{
+  "id": "apparatus",
+  "lemma": "apparatus",
+  "content": "apparatus",
+  "pos": [
+    "X",
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-23T06:16:32.606657+00:00",
+  "last_seen": "2026-12-23T06:17:07.475959+00:00",
+  "examples": [
+    "test sentence",
+    "They utilized a sophisticated apparatus to scrutinize the residue."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8GAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8GAAAAAAAAAA==/",
+  "_etag": "\"3f0013e1-0000-0800-0000-6b2b67630000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798006627
+}

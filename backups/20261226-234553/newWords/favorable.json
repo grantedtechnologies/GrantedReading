@@ -1,0 +1,23 @@
+{
+  "id": "favorable",
+  "lemma": "favorable",
+  "content": "favorable",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:07.914770+00:00",
+  "last_seen": "2026-12-27T05:17:46.513748+00:00",
+  "examples": [
+    "Executives characterized the eventual outcome as a deliberate attempt to negotiate favorable terms."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-BAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-BAAAAAAAAAA==/",
+  "_etag": "\"4500c9e1-0000-0800-0000-6b309f7a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348666
+}

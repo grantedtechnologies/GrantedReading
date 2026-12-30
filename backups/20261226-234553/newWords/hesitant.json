@@ -1,0 +1,23 @@
+{
+  "id": "hesitant",
+  "lemma": "hesitant",
+  "content": "hesitant",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:35.435621+00:00",
+  "last_seen": "2026-12-27T03:33:35.435621+00:00",
+  "examples": [
+    "The first time I saw Mrs. Delgado’s apartment, I understood why she had been hesitant to ask for help."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s89AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s89AAAAAAAAAA==/",
+  "_etag": "\"4500a9cc-0000-0800-0000-6b30870f0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342415
+}

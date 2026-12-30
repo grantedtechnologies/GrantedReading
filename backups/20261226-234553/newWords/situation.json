@@ -1,0 +1,24 @@
+{
+  "id": "situation",
+  "lemma": "situation",
+  "content": "situation",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:26.924639+00:00",
+  "last_seen": "2026-12-27T05:35:53.090205+00:00",
+  "examples": [
+    "The audience, once engaged, grew restless as the team scrambled to salvage the situation.",
+    "The audience, once engaged, grew restless as the team scrambled to save the situation."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s85AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s85AQAAAAAAAA==/",
+  "_etag": "\"450021ed-0000-0800-0000-6b30a3b90000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349753
+}

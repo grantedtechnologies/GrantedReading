@@ -1,0 +1,23 @@
+{
+  "id": "hypothesis",
+  "lemma": "hypothesis",
+  "content": "hypothesis",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:06.268272+00:00",
+  "last_seen": "2026-12-27T05:17:41.567372+00:00",
+  "examples": [
+    "The team’s confidence wavered as they tried to explain the mishap, their once-clear hypothesis now clouded by uncertainty."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+2AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+2AAAAAAAAAA==/",
+  "_etag": "\"45009ae1-0000-0800-0000-6b309f750000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348661
+}

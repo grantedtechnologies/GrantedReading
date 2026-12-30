@@ -1,0 +1,25 @@
+{
+  "id": "scientist",
+  "word": "scientist",
+  "WordGrade": 8,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "scientist.n.01",
+      "POS": "n",
+      "Definition": "a person with advanced knowledge of one or more sciences",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 7,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlSAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlSAAAAAAAAAA==/",
+  "_etag": "\"01004fdf-0000-0800-0000-6b2707360000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797719862
+}

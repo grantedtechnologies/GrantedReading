@@ -1,0 +1,23 @@
+{
+  "id": "thorough",
+  "lemma": "thorough",
+  "content": "thorough",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-23T06:14:41.429944+00:00",
+  "last_seen": "2026-12-23T06:17:05.302162+00:00",
+  "examples": [
+    "The students commenced a thorough investigation of the peculiar phenomenon."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8CAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8CAAAAAAAAAA==/",
+  "_etag": "\"3f000fe1-0000-0800-0000-6b2b67610000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798006625
+}

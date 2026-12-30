@@ -14,6 +14,6 @@ COPY . .
 
 EXPOSE 5000
 
-# Multiple workers are safe: login sessions and ephemeral state live in Redis.
+# Multiple workers are safe: login state is in the signed cookie; Redis holds quota and the word queue.
 # timeout 0: /generate and RunPod image calls can exceed 30s (cold GPU ~60–90s).
 CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT} --workers ${WEB_CONCURRENCY:-3} --timeout 0 app:app"]

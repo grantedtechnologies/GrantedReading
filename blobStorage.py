@@ -1,8 +1,8 @@
-import os
-
 from azure.core.exceptions import HttpResponseError, ResourceNotFoundError, ServiceRequestError
 from azure.storage.blob import BlobServiceClient, ContentSettings
 from dotenv import load_dotenv
+
+from llm import foundry_credential
 
 load_dotenv(override=True)
 
@@ -11,10 +11,7 @@ STORAGE_DOWN = (
     "Azure storage is not responding. "
     "Saved worksheets may be unavailable. Try again in a few minutes."
 )
-
-
-def _env_text(name):
-    return (os.getenv(name) or "").strip().strip("'\"")
+STORAGE_ACCOUNT_URL = "https://grantedgtorage999.blob.core.windows.net"
 
 
 def container_name():
@@ -23,10 +20,7 @@ def container_name():
 
 
 def _service_client():
-    connection_string = _env_text("AZURE_STORAGE_CONNECTION_STRING")
-    if not connection_string:
-        raise RuntimeError("Worksheet storage is not configured.")
-    return BlobServiceClient.from_connection_string(connection_string)
+    return BlobServiceClient(STORAGE_ACCOUNT_URL, credential=foundry_credential())
 
 
 def client_for(name):

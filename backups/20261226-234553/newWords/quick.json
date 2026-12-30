@@ -1,0 +1,23 @@
+{
+  "id": "quick",
+  "lemma": "quick",
+  "content": "quick",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:17.709057+00:00",
+  "last_seen": "2026-12-27T05:35:52.858340+00:00",
+  "examples": [
+    "While some days might feel routine, others could bring unexpected challenges, like a sudden change in behavior or an emergency that requires quick action."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8EAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8EAQAAAAAAAA==/",
+  "_etag": "\"450020ed-0000-0800-0000-6b30a3b90000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349753
+}

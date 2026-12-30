@@ -1,0 +1,23 @@
+{
+  "id": "illness",
+  "lemma": "illness",
+  "content": "illness",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:10.877391+00:00",
+  "last_seen": "2026-12-27T05:17:47.727946+00:00",
+  "examples": [
+    "Each morning, you’ll wake up early to prepare meals, ensure the space is clean, and check for any signs of discomfort or illness."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-VAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-VAAAAAAAAAA==/",
+  "_etag": "\"4500d4e1-0000-0800-0000-6b309f7b0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348667
+}

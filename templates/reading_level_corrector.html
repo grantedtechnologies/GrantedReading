@@ -703,9 +703,14 @@
       if (!response.ok) throw new Error(data.error || "Could not correct that passage.");
       document.getElementById("passage-result").classList.remove("hidden");
       const ok = data.gate_passed;
-      document.getElementById("passage-status").innerHTML = ok
-        ? `<span class="status-ok">In band (${data.reading_level.target_band})</span>`
-        : `<span class="status-fail">Still outside band (${data.reading_level.target_band})</span>`;
+      const passageStatus = document.getElementById("passage-status");
+      passageStatus.replaceChildren();
+      const statusSpan = document.createElement("span");
+      statusSpan.className = ok ? "status-ok" : "status-fail";
+      statusSpan.textContent = ok
+        ? `In band (${data.reading_level.target_band})`
+        : `Still outside band (${data.reading_level.target_band})`;
+      passageStatus.appendChild(statusSpan);
       document.getElementById("passage-output").textContent =
         `Before: grade ${data.initial_reading_level.estimated_grade}\nAfter: grade ${data.reading_level.estimated_grade}\n\n${data.corrected_text}`;
       if (data.error) {
@@ -767,8 +772,9 @@
     const typeControl = isImage
       ? `<span>${TYPE_LABELS.image}</span>`
       : `<select data-index="${index}">${options}</select>`;
-    const preview = isImage && block.asset_base64
-      ? `<img class="block-preview" alt="Worksheet image" src="data:${block.asset_mime || "image/png"};base64,${block.asset_base64}" />`
+    const previewSrc = isImage ? safeAssetSrc(block.asset_mime, block.asset_base64) : "";
+    const preview = previewSrc
+      ? `<img class="block-preview" alt="Worksheet image" src="${previewSrc}" />`
       : `<div class="block-text"></div>`;
     return `<div class="${rowClass}" data-index="${index}">
       <div class="block-row-head">
@@ -848,59 +854,116 @@
     });
   }
 
-  function escapeHtml(value) {
-    return String(value || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function safeImageSrc(src) {
+    const value = String(src || "");
+    return /^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=\s]+$/i.test(value) ? value : "";
+  }
+
+  function safeAssetSrc(mime, base64) {
+    const safeMime = /^image\/[a-z0-9.+-]+$/i.test(mime || "") ? mime : "image/png";
+    const safeB64 = String(base64 || "").replace(/[^A-Za-z0-9+/=]/g, "");
+    return safeB64 ? `data:${safeMime};base64,${safeB64}` : "";
+  }
+
+  function appendTextWithBreaks(parent, text) {
+    String(text || "").split("\n").forEach((line, index) => {
+      if (index) parent.appendChild(document.createElement("br"));
+      parent.appendChild(document.createTextNode(line));
+    });
   }
 
   function renderLeveledSheet(data) {
+    const sheet = document.createDocumentFragment();
     const worksheet = data.worksheet;
     if (worksheet) {
-      const title = escapeHtml(worksheet.Title || "");
-      const story = escapeHtml(worksheet.Story || "").replace(/\n/g, "<br/>");
-      const image = worksheet.image
-        ? `<img alt="" src="${worksheet.image}" />`
-        : "";
-      const questions = [1, 2, 3, 4, 5].map((index) => {
-        const text = escapeHtml(worksheet[`Q${index}`] || "");
-        return `<div class="sheet-question">
-          <div><span class="sheet-question-number">${index}.</span> ${text}</div>
-          <div class="sheet-answer-line"></div>
-        </div>`;
-      }).join("");
-      return `
-        <table class="meta-table">
-          <tr>
-            <td><div class="meta-label">Name</div><div class="meta-line"></div></td>
-            <td><div class="meta-label">Date</div><div class="meta-line"></div></td>
-          </tr>
-        </table>
-        <h3>${title}</h3>
-        <div class="sheet-story-wrap">${image}${story}</div>
-        ${questions}
-      `;
+      const table = document.createElement("table");
+      table.className = "meta-table";
+      const row = document.createElement("tr");
+      ["Name", "Date"].forEach((labelText) => {
+        const cell = document.createElement("td");
+        const label = document.createElement("div");
+        label.className = "meta-label";
+        label.textContent = labelText;
+        const line = document.createElement("div");
+        line.className = "meta-line";
+        cell.append(label, line);
+        row.appendChild(cell);
+      });
+      table.appendChild(row);
+      const title = document.createElement("h3");
+      title.textContent = worksheet.Title || "";
+      const storyWrap = document.createElement("div");
+      storyWrap.className = "sheet-story-wrap";
+      const imageSrc = safeImageSrc(worksheet.image);
+      if (imageSrc) {
+        const image = document.createElement("img");
+        image.alt = "";
+        image.src = imageSrc;
+        storyWrap.appendChild(image);
+      }
+      appendTextWithBreaks(storyWrap, worksheet.Story || "");
+      sheet.append(table, title, storyWrap);
+      [1, 2, 3, 4, 5].forEach((index) => {
+        const question = document.createElement("div");
+        question.className = "sheet-question";
+        const textWrap = document.createElement("div");
+        const number = document.createElement("span");
+        number.className = "sheet-question-number";
+        number.textContent = `${index}.`;
+        textWrap.append(number, document.createTextNode(` ${worksheet[`Q${index}`] || ""}`));
+        const answer = document.createElement("div");
+        answer.className = "sheet-answer-line";
+        question.append(textWrap, answer);
+        sheet.appendChild(question);
+      });
+      return sheet;
     }
-    const parts = [`<h3>${escapeHtml(data.title || "Worksheet")}</h3>`];
+    const title = document.createElement("h3");
+    title.textContent = data.title || "Worksheet";
+    sheet.appendChild(title);
     (data.blocks || []).forEach((block) => {
       if (block.block_type === "image" && block.asset_base64) {
-        parts.push(
-          `<img alt="" src="data:${block.asset_mime || "image/png"};base64,${block.asset_base64}" />`
-        );
+        const src = safeAssetSrc(block.asset_mime, block.asset_base64);
+        if (src) {
+          const image = document.createElement("img");
+          image.alt = "";
+          image.src = src;
+          sheet.appendChild(image);
+        }
         return;
       }
-      const text = escapeHtml(block.text || "").replace(/\n/g, "<br/>");
-      if (block.block_type === "instructions") parts.push(`<p><em>${text}</em></p>`);
-      else if (block.block_type === "passage") parts.push(`<p>${text}</p>`);
-      else if (block.block_type === "question") {
-        parts.push(`<div class="sheet-question"><div>${text}</div><div class="sheet-answer-line"></div></div>`);
+      const text = block.text || "";
+      if (block.block_type === "instructions") {
+        const p = document.createElement("p");
+        const em = document.createElement("em");
+        appendTextWithBreaks(em, text);
+        p.appendChild(em);
+        sheet.appendChild(p);
+      } else if (block.block_type === "passage") {
+        const p = document.createElement("p");
+        appendTextWithBreaks(p, text);
+        sheet.appendChild(p);
+      } else if (block.block_type === "question") {
+        const question = document.createElement("div");
+        question.className = "sheet-question";
+        const textWrap = document.createElement("div");
+        appendTextWithBreaks(textWrap, text);
+        const answer = document.createElement("div");
+        answer.className = "sheet-answer-line";
+        question.append(textWrap, answer);
+        sheet.appendChild(question);
+      } else if (block.block_type === "answer_choice") {
+        const p = document.createElement("p");
+        p.className = "sheet-choice";
+        appendTextWithBreaks(p, text);
+        sheet.appendChild(p);
+      } else if (text && block.block_type !== "ignore") {
+        const p = document.createElement("p");
+        appendTextWithBreaks(p, text);
+        sheet.appendChild(p);
       }
-      else if (block.block_type === "answer_choice") parts.push(`<p class="sheet-choice">${text}</p>`);
-      else if (text && block.block_type !== "ignore") parts.push(`<p>${text}</p>`);
     });
-    return parts.join("");
+    return sheet;
   }
 
   function setSideMode(mode) {
@@ -1017,13 +1080,15 @@
     setSideMode("result");
     const status = document.getElementById("worksheet-status");
     if (data.gate_passed) {
-      status.innerHTML = "";
+      status.textContent = "";
       status.style.display = "none";
     } else {
       status.style.display = "block";
-      status.innerHTML = `<span class="status-fail">Gate did not pass. You can still download the leveled worksheet.</span>`;
+      status.textContent = "Gate did not pass. You can still download the leveled worksheet.";
     }
-    document.getElementById("worksheet-sheet").innerHTML = renderLeveledSheet(data);
+    const worksheetSheet = document.getElementById("worksheet-sheet");
+    worksheetSheet.replaceChildren();
+    worksheetSheet.appendChild(renderLeveledSheet(data));
     worksheetGenerationId = data.generation_id || null;
     preparePdfDownload(data.pdf_base64, data.title);
     document.getElementById("worksheet-sheet").scrollTop = 0;

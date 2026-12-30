@@ -1,0 +1,25 @@
+{
+  "id": "campfire",
+  "word": "campfire",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "campfire.n.01",
+      "POS": "n",
+      "Definition": "a small outdoor fire for warmth or cooking (as at a camp)",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqleAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqleAQAAAAAAAA==/",
+  "_etag": "\"1c00827f-0000-0800-0000-6b308be40000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343652
+}

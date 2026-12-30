@@ -1,0 +1,23 @@
+{
+  "id": "adaptability",
+  "lemma": "adaptability",
+  "content": "adaptability",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:52.788015+00:00",
+  "last_seen": "2026-12-27T05:17:44.192102+00:00",
+  "examples": [
+    "It requires a blend of confidence, adaptability, and a willingness to step outside one's comfort zone."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9uAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9uAAAAAAAAAA==/",
+  "_etag": "\"4500b4e1-0000-0800-0000-6b309f780000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348664
+}

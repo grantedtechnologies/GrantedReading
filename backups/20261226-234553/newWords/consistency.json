@@ -1,0 +1,23 @@
+{
+  "id": "consistency",
+  "lemma": "consistency",
+  "content": "consistency",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:55.920387+00:00",
+  "last_seen": "2026-12-27T05:17:49.904347+00:00",
+  "examples": [
+    "The pet may be used to their usual schedule, so it's important to maintain consistency to avoid stress."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s91AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s91AAAAAAAAAA==/",
+  "_etag": "\"4500eee1-0000-0800-0000-6b309f7e0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348670
+}

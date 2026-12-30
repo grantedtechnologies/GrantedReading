@@ -514,14 +514,6 @@
     return window.matchMedia("(max-width: 800px)").matches;
   }
 
-  function escapeHtml(value) {
-    return String(value ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function studentLabel(student) {
     const first = (student.first_name || "").trim();
     const last = (student.last_name || "").trim();
@@ -532,15 +524,20 @@
   function fillStudents() {
     const classId = filterClass.value;
     filterStudent.disabled = !classId;
-    const options = [`<option value="">${classId ? "All students" : "Pick a class first"}</option>`];
-    if (classId) {
-      filterStudents
-        .filter((student) => String(student.class_id) === classId)
-        .forEach((student) => {
-          options.push(`<option value="${student.student_id}">${escapeHtml(studentLabel(student))}</option>`);
-        });
-    }
-    filterStudent.innerHTML = options.join("");
+    filterStudent.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = classId ? "All students" : "Pick a class first";
+    filterStudent.appendChild(placeholder);
+    if (!classId) return;
+    filterStudents
+      .filter((student) => String(student.class_id) === classId)
+      .forEach((student) => {
+        const option = document.createElement("option");
+        option.value = String(Number(student.student_id) || "");
+        option.textContent = studentLabel(student);
+        filterStudent.appendChild(option);
+      });
   }
 
   function applyFilter() {

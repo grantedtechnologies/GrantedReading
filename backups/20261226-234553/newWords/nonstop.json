@@ -1,0 +1,23 @@
+{
+  "id": "nonstop",
+  "lemma": "nonstop",
+  "content": "nonstop",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:29.698790+00:00",
+  "last_seen": "2026-12-27T03:33:29.698790+00:00",
+  "examples": [
+    "Even their dog, Scout, seemed to know something exciting was happening, wagging his tail nonstop."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8pAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8pAAAAAAAAAA==/",
+  "_etag": "\"450094cc-0000-0800-0000-6b3087090000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342409
+}

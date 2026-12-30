@@ -1,0 +1,25 @@
+{
+  "id": "kindergarten",
+  "word": "kindergarten",
+  "WordGrade": 11,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "kindergarten.n.01",
+      "POS": "n",
+      "Definition": "a preschool for children age 4 to 6 to prepare them for primary school",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmBAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmBAQAAAAAAAA==/",
+  "_etag": "\"1c00ca7f-0000-0800-0000-6b308bf80000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343672
+}

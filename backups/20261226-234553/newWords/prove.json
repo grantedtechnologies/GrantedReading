@@ -1,0 +1,23 @@
+{
+  "id": "prove",
+  "lemma": "prove",
+  "content": "prove",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:36.133949+00:00",
+  "last_seen": "2026-12-27T05:03:36.133949+00:00",
+  "examples": [
+    "What began as a potential failure turned into a demonstration of ingenuity, proving that even when things go wrong, there’s always an opportunity to learn and grow."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9RAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9RAQAAAAAAAA==/",
+  "_etag": "\"450002e1-0000-0800-0000-6b309c280000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347816
+}

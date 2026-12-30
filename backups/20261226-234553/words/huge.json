@@ -1,0 +1,47 @@
+{
+  "id": "huge",
+  "word": "huge",
+  "WordGrade": 2,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "huge.s.01",
+      "POS": "s",
+      "Definition": "unusually great in size or amount or degree or especially extent or scope; ; ; ; ; ; ; ; ; - W.R.Inge",
+      "Synonyms": {
+        "6": [
+          "vast"
+        ],
+        "11": [
+          "immense"
+        ]
+      },
+      "NeighborSynonyms": {
+        "0": [
+          "large",
+          "big"
+        ]
+      },
+      "NumSentences": 20,
+      "CanSwap": true,
+      "PhraseSynonyms": {
+        "0": [
+          {
+            "phrase": "big time",
+            "head": "time",
+            "transitive_ok": false
+          }
+        ]
+      },
+      "PhraseStatus": "built",
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVql+AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVql+AQAAAAAAAA==/",
+  "_etag": "\"1c00c47f-0000-0800-0000-6b308bf70000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343671
+}

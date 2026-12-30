@@ -1,0 +1,50 @@
+{
+  "id": "hesitant",
+  "word": "hesitant",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "hesitant.s.01",
+      "POS": "s",
+      "Definition": "lacking decisiveness of character; unable to act or decide quickly or firmly",
+      "Synonyms": {
+        "11": [
+          "hesitating"
+        ]
+      },
+      "NeighborSynonyms": {
+        "12": [
+          "indecisive"
+        ]
+      },
+      "NumSentences": 9,
+      "CanSwap": true,
+      "PhraseSynonyms": {
+        "0": [
+          {
+            "phrase": "not sure",
+            "head": "sure",
+            "transitive_ok": false
+          }
+        ],
+        "2": [
+          {
+            "phrase": "wait a minute",
+            "head": "minute",
+            "transitive_ok": false
+          }
+        ]
+      },
+      "PhraseStatus": "built",
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVql7AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVql7AQAAAAAAAA==/",
+  "_etag": "\"1c00be7f-0000-0800-0000-6b308bf50000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343669
+}

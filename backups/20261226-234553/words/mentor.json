@@ -1,0 +1,46 @@
+{
+  "id": "mentor",
+  "word": "mentor",
+  "WordGrade": 10,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "mentor.n.01",
+      "POS": "n",
+      "Definition": "a wise and trusted guide and advisor",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "mentor.v.01",
+      "POS": "v",
+      "Definition": "serve as a teacher or trusted counselor",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "1": [
+          "learn"
+        ],
+        "5": [
+          "teach"
+        ],
+        "12": [
+          "instruct"
+        ]
+      },
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVql2AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVql2AAAAAAAAAA==/",
+  "_etag": "\"01001ce0-0000-0800-0000-6b2752b30000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797739187
+}

@@ -1,0 +1,129 @@
+{
+  "original": "When heavy rain floods a city, storm drains and flood barriers help prevent disaster. City engineers design these systems by studying the land\u2019s shape, past rainfall, and future climate patterns. Storm drains are usually built from reinforced concrete and are made to handle specific amounts of rain, like a \"100-year storm\"\u2014which has a 1% chance of happening each year. The drains have grates to catch debris, and underground pipes use gravity to move water to retention basins or nearby waterways. Engineers also use flood barriers like levees, floodwalls, and movable gates. Levees are earthen walls often strengthened with clay or steel, while floodwalls are made of concrete and stand on their own. Newer \"green infrastructure\" methods, such as permeable pavements and bioswales, help reduce runoff by letting water soak into the ground. This mix of traditional and green systems needs regular modeling and upkeep to handle stronger storms caused by climate change. Together, these engineered solutions protect lives, buildings, and essential services from serious damage during urban floods.",
+  "rewritten": "When heavy rain floods a city, storm drains and flood barriers help prevent disaster. City engineers design these systems by studying the land\u2019s shape, past rainfall, and future climate patterns. Storm drains are usually built from reinforced concrete and are made to handle specific amounts of rain, like a \"100-year storm\"\u2014which has a 1% chance of happening each year. The drains have grates to catch debris. Underground pipes use gravity to move water to retention basins or nearby waterways. Engineers also use flood barriers like levees, floodwalls, and movable gates. Levees are earthen walls often strengthened with clay or steel, while floodwalls are made of concrete and stand on their own. Newer \"green infrastructure\" methods, such as permeable pavements and bioswales, help reduce runoff by letting water soak into the ground. This mix of traditional and green systems needs regular modeling and upkeep to handle stronger storms caused by climate change. Together, these engineered solutions protect lives, buildings, and essential services from serious damage during urban floods.",
+  "target_grade": 7,
+  "stats": {
+    "after_join": null,
+    "after_split": {
+      "grade": 7.83,
+      "lexile": 1088.6,
+      "mean_lf": 1.823,
+      "mean_sl": 16.8
+    },
+    "after_swap": {
+      "grade": 7.83,
+      "lexile": 1088.6,
+      "mean_lf": 1.823,
+      "mean_sl": 16.8
+    },
+    "applied": [],
+    "band": "Grade 7",
+    "cosmos_fetch_ms": 1645,
+    "direction": "lower",
+    "final": {
+      "grade": 7.83,
+      "lexile": 1088.6,
+      "mean_lf": 1.823,
+      "mean_sl": 16.8
+    },
+    "final_adjusted": {
+      "grade": 7.31,
+      "lexile": 1061.5,
+      "mean_lf": 1.878,
+      "mean_sl": 16.8
+    },
+    "find_words_ms": 65,
+    "grammar": "failed: HTTPConnectionPool(host='127.0.0.1', port=8001): Max retries exceeded with url: /fix_grammar (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8001): Failed to establish a new connection: [Errno 61] Connection refused\"))",
+    "grammar_ms": 23,
+    "grammar_sentences_checked": 0,
+    "hard_words": 9,
+    "join_details": null,
+    "join_skipped": null,
+    "joins": 0,
+    "lemmas": [
+      "rainfall",
+      "reinforce",
+      "debris",
+      "pipe",
+      "retention",
+      "strengthen",
+      "clay",
+      "soak",
+      "upkeep"
+    ],
+    "load_ms": 0,
+    "lock_wait_ms": 0,
+    "ms": 3308,
+    "original": {
+      "grade": 9.36,
+      "lexile": 1173.8,
+      "mean_lf": 1.823,
+      "mean_sl": 18.78
+    },
+    "original_adjusted": {
+      "grade": 8.86,
+      "lexile": 1146.7,
+      "mean_lf": 1.878,
+      "mean_sl": 18.78
+    },
+    "protected_domain_nouns": [
+      {
+        "category": "artifact",
+        "lemma": "barrier",
+        "word": "barriers"
+      },
+      {
+        "category": "artifact",
+        "lemma": "grate",
+        "word": "grates"
+      },
+      {
+        "category": "artifact",
+        "lemma": "basin",
+        "word": "basins"
+      },
+      {
+        "category": "object",
+        "lemma": "waterway",
+        "word": "waterways"
+      },
+      {
+        "category": "artifact",
+        "lemma": "pavement",
+        "word": "pavements"
+      }
+    ],
+    "raise_target_grade": null,
+    "split_details": [
+      {
+        "connectors": [
+          "and"
+        ],
+        "new_sentences": [
+          "The drains have grates to catch debris.",
+          "Underground pipes use gravity to move water to retention basins or nearby waterways."
+        ],
+        "notes": [],
+        "original": "The drains have grates to catch debris, and underground pipes use gravity to move water to retention basins or nearby waterways."
+      }
+    ],
+    "split_swap_ms": 1116,
+    "splits": 1,
+    "status": "in band",
+    "swaps": 0,
+    "target_grade": 7,
+    "text_before_grammar": "When heavy rain floods a city, storm drains and flood barriers help prevent disaster. City engineers design these systems by studying the land\u2019s shape, past rainfall, and future climate patterns. Storm drains are usually built from reinforced concrete and are made to handle specific amounts of rain, like a \"100-year storm\"\u2014which has a 1% chance of happening each year. The drains have grates to catch debris. Underground pipes use gravity to move water to retention basins or nearby waterways. Engineers also use flood barriers like levees, floodwalls, and movable gates. Levees are earthen walls often strengthened with clay or steel, while floodwalls are made of concrete and stand on their own. Newer \"green infrastructure\" methods, such as permeable pavements and bioswales, help reduce runoff by letting water soak into the ground. This mix of traditional and green systems needs regular modeling and upkeep to handle stronger storms caused by climate change. Together, these engineered solutions protect lives, buildings, and essential services from serious damage during urban floods.",
+    "words_available": 1,
+    "words_missing": [
+      "rainfall",
+      "reinforce",
+      "debris",
+      "pipe",
+      "retention",
+      "strengthen",
+      "soak",
+      "upkeep"
+    ]
+  },
+  "elapsed_s": 3.3
+}

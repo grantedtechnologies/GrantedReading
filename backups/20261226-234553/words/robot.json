@@ -1,0 +1,30 @@
+{
+  "id": "robot",
+  "word": "robot",
+  "WordGrade": 8,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "automaton.n.02",
+      "POS": "n",
+      "Definition": "a mechanism that can move automatically",
+      "Synonyms": {
+        "12": [
+          "automaton",
+          "golem"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 8,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVql3AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVql3AAAAAAAAAA==/",
+  "_etag": "\"01001de0-0000-0800-0000-6b2752b30000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797739187
+}

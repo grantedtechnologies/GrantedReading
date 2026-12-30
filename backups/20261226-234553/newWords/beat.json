@@ -1,0 +1,23 @@
+{
+  "id": "beat",
+  "lemma": "beat",
+  "content": "beat",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:55:52.559503+00:00",
+  "last_seen": "2026-12-27T03:55:52.559503+00:00",
+  "examples": [
+    "My heart started to beat as I paced a few blocks, trying to find a street name I recognized."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9rAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9rAAAAAAAAAA==/",
+  "_etag": "\"450067d3-0000-0800-0000-6b308c480000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343752
+}

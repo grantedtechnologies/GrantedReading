@@ -1,0 +1,23 @@
+{
+  "id": "audience",
+  "lemma": "audience",
+  "content": "audience",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:25.095076+00:00",
+  "last_seen": "2026-12-27T05:03:25.095076+00:00",
+  "examples": [
+    "The audience, once engaged, grew restless as the team scrambled to salvage the situation."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8yAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8yAQAAAAAAAA==/",
+  "_etag": "\"4500dfe0-0000-0800-0000-6b309c1d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347805
+}

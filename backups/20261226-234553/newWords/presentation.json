@@ -1,0 +1,23 @@
+{
+  "id": "presentation",
+  "lemma": "presentation",
+  "content": "presentation",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:35:28.689224+00:00",
+  "last_seen": "2026-12-27T05:35:48.052697+00:00",
+  "examples": [
+    "But on the day of the presentation, the chosen material—plastic tubing—unexpectedly collapsed under the weight of the object, sending it tumbling across the table."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9dAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9dAQAAAAAAAA==/",
+  "_etag": "\"450018ed-0000-0800-0000-6b30a3b40000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349748
+}

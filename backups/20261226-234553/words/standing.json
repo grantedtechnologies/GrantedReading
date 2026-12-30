@@ -1,0 +1,143 @@
+{
+  "id": "standing",
+  "word": "standing",
+  "WordGrade": 3,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "standing.n.01",
+      "POS": "n",
+      "Definition": "social or financial or professional status or reputation",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 5,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "standing.n.02",
+      "POS": "n",
+      "Definition": "an ordered listing of scores or results showing the relative positions of competitors (individuals or teams) in a sporting event",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "standing.n.03",
+      "POS": "n",
+      "Definition": "the act of assuming or maintaining an erect upright position",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "standing.s.01",
+      "POS": "s",
+      "Definition": "having a supporting base",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "9": [
+          "vertical"
+        ],
+        "12": [
+          "erect",
+          "upright"
+        ]
+      },
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "standing.s.02",
+      "POS": "s",
+      "Definition": "not created for a particular occasion",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "0": [
+          "lasting"
+        ],
+        "5": [
+          "permanent"
+        ]
+      },
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "standing.a.03",
+      "POS": "a",
+      "Definition": "(of fluids) not moving or flowing",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "0": [
+          "still"
+        ],
+        "1": [
+          "dead"
+        ],
+        "12": [
+          "slack",
+          "stagnant"
+        ]
+      },
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "standing.a.04",
+      "POS": "a",
+      "Definition": "executed in or initiated from a standing position",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "standing.a.05",
+      "POS": "a",
+      "Definition": "(of persons) on the feet; having the torso in an erect position supported by straight legs",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "standing.s.03",
+      "POS": "s",
+      "Definition": "permanent",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "2": [
+          "regular"
+        ]
+      },
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqnvAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqnvAAAAAAAAAA==/",
+  "_etag": "\"020012ab-0000-0800-0000-6b28218c0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797792140
+}

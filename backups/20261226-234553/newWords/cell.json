@@ -1,0 +1,23 @@
+{
+  "id": "cell",
+  "lemma": "cell",
+  "content": "cell",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:24.932781+00:00",
+  "last_seen": "2026-12-27T05:03:24.932781+00:00",
+  "examples": [
+    "They had no cell service, no maps, and no idea how far they were from the nearest town."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8xAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8xAQAAAAAAAA==/",
+  "_etag": "\"4500dee0-0000-0800-0000-6b309c1d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347805
+}

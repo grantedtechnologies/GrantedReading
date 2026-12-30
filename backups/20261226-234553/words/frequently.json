@@ -1,0 +1,33 @@
+{
+  "id": "frequently",
+  "word": "frequently",
+  "WordGrade": 6,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "frequently.r.01",
+      "POS": "r",
+      "Definition": "many times at short intervals",
+      "Synonyms": {
+        "0": [
+          "often"
+        ],
+        "12": [
+          "oftentimes",
+          "oft"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 0,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkNAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkNAAAAAAAAAA==/",
+  "_etag": "\"010009df-0000-0800-0000-6b26fd550000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717333
+}

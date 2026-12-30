@@ -1,0 +1,23 @@
+{
+  "id": "responsive",
+  "lemma": "responsive",
+  "content": "responsive",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:58.288475+00:00",
+  "last_seen": "2026-12-27T05:17:51.840258+00:00",
+  "examples": [
+    "You’ll need to stay observant and responsive, adjusting your approach as needed."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+AAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+AAAAAAAAAAA==/",
+  "_etag": "\"450009e2-0000-0800-0000-6b309f800000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348672
+}

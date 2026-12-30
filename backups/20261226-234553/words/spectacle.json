@@ -1,0 +1,47 @@
+{
+  "id": "spectacle",
+  "word": "spectacle",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "spectacle.n.01",
+      "POS": "n",
+      "Definition": "something or someone seen (especially a notable or unusual sight)",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 6,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "spectacle.n.02",
+      "POS": "n",
+      "Definition": "an elaborate and remarkable display on a lavish scale",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "spectacle.n.03",
+      "POS": "n",
+      "Definition": "a blunder that makes you look ridiculous; used in the phrase `make a spectacle of' yourself",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkfAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkfAAAAAAAAAA==/",
+  "_etag": "\"01001bdf-0000-0800-0000-6b26fd580000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717336
+}

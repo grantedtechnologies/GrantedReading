@@ -1,0 +1,25 @@
+{
+  "id": "trust",
+  "lemma": "trust",
+  "content": "trust",
+  "pos": [
+    "VERB",
+    "NOUN"
+  ],
+  "count": 7,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:11.830923+00:00",
+  "last_seen": "2026-12-27T05:35:54.973739+00:00",
+  "examples": [
+    "As the team begins to trust your presence, you’ll gradually find your place within the group.",
+    "Beyond the practical tasks, there’s also the emotional aspect—building trust, offering comfort, and ensuring the pet feels secure in your care."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-aAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-aAAAAAAAAAA==/",
+  "_etag": "\"450022ed-0000-0800-0000-6b30a3bb0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349755
+}

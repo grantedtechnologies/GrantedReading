@@ -1,0 +1,23 @@
+{
+  "id": "mix",
+  "lemma": "mix",
+  "content": "mix",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:23.891505+00:00",
+  "last_seen": "2026-12-27T05:03:23.891505+00:00",
+  "examples": [
+    "The rest of the family gathered around, their voices a mix of concern and frustration."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8qAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8qAQAAAAAAAA==/",
+  "_etag": "\"4500d7e0-0000-0800-0000-6b309c1c0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347804
+}

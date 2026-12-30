@@ -1,0 +1,58 @@
+{
+  "id": "grumpy",
+  "word": "grumpy",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "crabbed.s.01",
+      "POS": "s",
+      "Definition": "annoyed and irritable",
+      "Synonyms": {
+        "2": [
+          "cross"
+        ],
+        "12": [
+          "crabby",
+          "fussy",
+          "grouchy"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 9,
+      "CanSwap": true,
+      "PhraseSynonyms": {
+        "5": [
+          {
+            "phrase": "angry",
+            "head": "angry",
+            "transitive_ok": true
+          }
+        ],
+        "4": [
+          {
+            "phrase": "mad",
+            "head": "mad",
+            "transitive_ok": true
+          }
+        ],
+        "0": [
+          {
+            "phrase": "not happy",
+            "head": "happy",
+            "transitive_ok": false
+          }
+        ]
+      },
+      "PhraseStatus": "built",
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqk9AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqk9AQAAAAAAAA==/",
+  "_etag": "\"1c00ba7f-0000-0800-0000-6b308bf30000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343667
+}

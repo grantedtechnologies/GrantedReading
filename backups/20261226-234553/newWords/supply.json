@@ -1,0 +1,23 @@
+{
+  "id": "supply",
+  "lemma": "supply",
+  "content": "supply",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:34.764809+00:00",
+  "last_seen": "2026-12-24T00:48:52.799592+00:00",
+  "examples": [
+    "After they obtained additional supplies, they used a map to discover the rest of the trail."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8SAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8SAAAAAAAAAA==/",
+  "_etag": "\"4000a9db-0000-0800-0000-6b2c6bf40000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798073332
+}

@@ -1,0 +1,23 @@
+{
+  "id": "explain",
+  "lemma": "explain",
+  "content": "explain",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:28.190386+00:00",
+  "last_seen": "2026-12-27T05:03:28.190386+00:00",
+  "examples": [
+    "The team’s confidence wavered as they tried to explain the mishap, their once-clear hypothesis now clouded by uncertainty."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s86AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s86AQAAAAAAAA==/",
+  "_etag": "\"4500e9e0-0000-0800-0000-6b309c200000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347808
+}

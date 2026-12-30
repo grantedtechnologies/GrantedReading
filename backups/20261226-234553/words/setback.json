@@ -1,0 +1,35 @@
+{
+  "id": "setback",
+  "word": "setback",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "reverse.n.03",
+      "POS": "n",
+      "Definition": "an unfortunate happening that hinders or impedes; something that is thwarting or frustrating",
+      "Synonyms": {
+        "5": [
+          "blow"
+        ],
+        "7": [
+          "reverse"
+        ],
+        "12": [
+          "reversal"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 12,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqnPAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqnPAAAAAAAAAA==/",
+  "_etag": "\"02009425-0000-0800-0000-6b2805e40000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797785060
+}

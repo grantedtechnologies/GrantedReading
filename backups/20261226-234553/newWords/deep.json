@@ -1,0 +1,24 @@
+{
+  "id": "deep",
+  "lemma": "deep",
+  "content": "deep",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:19.097044+00:00",
+  "last_seen": "2026-12-27T05:36:00.256107+00:00",
+  "examples": [
+    "There is a quiet satisfaction in mastering a recipe that once felt elusive, and a deep sense of pride in being able to share it with others.",
+    "There is a quiet satisfaction in mastering a formula that once felt elusive, and a deep sense of pride in being able to share it with others."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8NAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8NAQAAAAAAAA==/",
+  "_etag": "\"45002ded-0000-0800-0000-6b30a3c00000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349760
+}

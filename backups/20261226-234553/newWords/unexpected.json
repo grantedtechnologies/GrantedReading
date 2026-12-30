@@ -1,0 +1,24 @@
+{
+  "id": "unexpected",
+  "lemma": "unexpected",
+  "content": "unexpected",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 5,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:56.743001+00:00",
+  "last_seen": "2026-12-27T05:17:50.579968+00:00",
+  "examples": [
+    "While some days might feel routine, others could bring unexpected challenges, like a sudden change in behavior or an emergency that requires quick action.",
+    "The moment felt like a turning point, a reminder that even in the most unexpected places, help can find you."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s94AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s94AAAAAAAAAA==/",
+  "_etag": "\"4500f8e1-0000-0800-0000-6b309f7e0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348670
+}

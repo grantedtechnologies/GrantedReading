@@ -1,0 +1,25 @@
+{
+  "id": "anniversary",
+  "word": "anniversary",
+  "WordGrade": 6,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "anniversary.n.01",
+      "POS": "n",
+      "Definition": "the date on which an event occurred in some previous year (or the celebration of it)",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 5,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlZAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlZAQAAAAAAAA==/",
+  "_etag": "\"1c00727f-0000-0800-0000-6b308bdf0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343647
+}

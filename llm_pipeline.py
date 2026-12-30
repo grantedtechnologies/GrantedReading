@@ -1627,7 +1627,7 @@ def _score_summary(score):
     return {
         "estimated_grade": round(score.estimated_grade, 2),
         "confidence": score.confidence,
-        "flags": list(score.flags),
+        "flags": list(getattr(score, "flags", None) or []),
     }
 
 

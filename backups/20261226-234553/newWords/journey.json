@@ -1,0 +1,23 @@
+{
+  "id": "journey",
+  "lemma": "journey",
+  "content": "journey",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:22.016106+00:00",
+  "last_seen": "2026-12-27T05:03:22.016106+00:00",
+  "examples": [
+    "It’s not just about the final dish, but the journey of learning, adapting, and honoring the past."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8eAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8eAQAAAAAAAA==/",
+  "_etag": "\"4500c9e0-0000-0800-0000-6b309c1a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347802
+}

@@ -1,0 +1,23 @@
+{
+  "id": "timeline",
+  "lemma": "timeline",
+  "content": "timeline",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:36.172003+00:00",
+  "last_seen": "2026-12-27T03:33:36.172003+00:00",
+  "examples": [
+    "Every surface was a timeline of a long life: stacks of books by the armchair, porcelain figurines on the windowsill, and a collection of clay pots that had once held herbs."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9AAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9AAAAAAAAAAA==/",
+  "_etag": "\"4500accc-0000-0800-0000-6b3087100000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342416
+}

@@ -1,0 +1,23 @@
+{
+  "id": "unexpectedly",
+  "lemma": "unexpectedly",
+  "content": "unexpectedly",
+  "pos": [
+    "ADV"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:57.930815+00:00",
+  "last_seen": "2026-12-27T05:17:50.243801+00:00",
+  "examples": [
+    "But on the day of the demonstration, the chosen material—plastic tubing—unexpectedly collapsed under the weight of the object, sending it tumbling across the table."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9+AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9+AAAAAAAAAA==/",
+  "_etag": "\"4500f4e1-0000-0800-0000-6b309f7e0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348670
+}

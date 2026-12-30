@@ -4,7 +4,7 @@ One call levels a draft: the service pulls word vectors from Cosmos, splits
 long sentences, swaps hard words, and runs GECToR grammar repair.
 
 .env:
-  gector-endpoint      base URL, e.g. https://<service>.up.railway.app
+  gector_endpoint      base URL, e.g. https://<service>.up.railway.app
                        (ADJUST_SERVICE_URL also works)
   ADJUST_API_KEY       optional shared secret (must match the service's ADJUST_API_KEY)
   ADJUST_TIMEOUT_S     optional request timeout (default 120)
@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 def _base_url() -> str:
     # Accepts "gector-production.up.railway.app", a full https URL, or one
     # ending in /adjust or /fix_grammar; all become the service root.
-    url = (os.getenv("gector-endpoint") or os.getenv("ADJUST_SERVICE_URL") or "").strip().rstrip("/")
+    url = (os.getenv("gector_endpoint") or os.getenv("ADJUST_SERVICE_URL") or "").strip().rstrip("/")
     if not url:
         return ""
     if not url.startswith(("http://", "https://")):
@@ -57,7 +57,7 @@ def enabled() -> bool:
 def adjust(text: str, reading_level, protected_terms=None, run_id=None) -> tuple[str, dict]:
     """Send the draft to /adjust. Returns (text, stats)."""
     if not enabled():
-        return text, {"skipped": "gector-endpoint not set" if not _base_url() else "mock AI"}
+        return text, {"skipped": "gector_endpoint not set" if not _base_url() else "mock AI"}
     try:
         resp = requests.post(
             f"{_base_url()}/adjust",

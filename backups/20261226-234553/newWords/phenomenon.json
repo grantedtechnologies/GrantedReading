@@ -1,0 +1,25 @@
+{
+  "id": "phenomenon",
+  "lemma": "phenomenon",
+  "content": "phenomenon",
+  "pos": [
+    "X",
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-23T06:16:31.439220+00:00",
+  "last_seen": "2026-12-23T06:17:06.486627+00:00",
+  "examples": [
+    "test sentence",
+    "The students commenced a thorough investigation of the peculiar phenomenon."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8EAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8EAAAAAAAAAA==/",
+  "_etag": "\"3f0011e1-0000-0800-0000-6b2b67620000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798006626
+}

@@ -1,0 +1,23 @@
+{
+  "id": "confidential",
+  "lemma": "confidential",
+  "content": "confidential",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:02.598913+00:00",
+  "last_seen": "2026-12-27T05:17:56.501629+00:00",
+  "examples": [
+    "The protracted negotiation finally concluded after extensive confidential correspondence between both institutional counterparties."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+dAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+dAAAAAAAAAA==/",
+  "_etag": "\"450052e2-0000-0800-0000-6b309f840000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348676
+}

@@ -1,0 +1,23 @@
+{
+  "id": "framework",
+  "lemma": "framework",
+  "content": "framework",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:32.091592+00:00",
+  "last_seen": "2026-12-27T05:03:32.091592+00:00",
+  "examples": [
+    "The revised agreement establishes an elaborate framework for adjudicating subsequent commercial disputes expeditiously."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9IAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9IAQAAAAAAAA==/",
+  "_etag": "\"4500f8e0-0000-0800-0000-6b309c240000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347812
+}

@@ -471,14 +471,6 @@
     }
   }
 
-  function escapeHtml(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function dueLabel(survey) {
     const due = (survey.due_at || "").slice(0, 10);
     if (survey.completed) return `Completed · due ${due}`;
@@ -487,59 +479,109 @@
   }
 
   function questionField(survey, question) {
-    const qid = question.question_id;
+    const qid = Number(question.question_id);
+    const surveyId = Number(survey.survey_id);
     const type = (question.question_type || "text").toLowerCase();
-    const name = `q-${survey.survey_id}-${qid}`;
+    const name = `q-${surveyId}-${qid}`;
     const answered = question.answer || "";
     if (survey.completed) {
-      return `<div class="survey-answer-readonly">${escapeHtml(answered) || "—"}</div>`;
+      const readonly = document.createElement("div");
+      readonly.className = "survey-answer-readonly";
+      readonly.textContent = answered || "—";
+      return readonly;
     }
     if (type === "scale" || type === "likert" || type === "rating") {
-      const radios = [1, 2, 3, 4, 5].map((n) => {
-        const checked = String(answered) === String(n) ? " checked" : "";
-        return `<label><input type="radio" name="${name}" value="${n}" data-question="${qid}"${checked} /> ${n}</label>`;
-      }).join("");
-      return `<div class="scale-row">${radios}</div>`;
+      const row = document.createElement("div");
+      row.className = "scale-row";
+      [1, 2, 3, 4, 5].forEach((n) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = name;
+        input.value = String(n);
+        input.dataset.question = String(qid);
+        input.checked = String(answered) === String(n);
+        label.append(input, document.createTextNode(` ${n}`));
+        row.appendChild(label);
+      });
+      return row;
     }
     if (type === "text" || type === "short_text") {
-      return `<input type="text" name="${name}" data-question="${qid}" value="${escapeHtml(answered)}" maxlength="8000" />`;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.name = name;
+      input.dataset.question = String(qid);
+      input.value = answered;
+      input.maxLength = 8000;
+      return input;
     }
-    return `<textarea name="${name}" data-question="${qid}" maxlength="8000">${escapeHtml(answered)}</textarea>`;
+    const area = document.createElement("textarea");
+    area.name = name;
+    area.dataset.question = String(qid);
+    area.maxLength = 8000;
+    area.value = answered;
+    return area;
   }
 
   function renderSurveys(surveys, required) {
     const banner = document.getElementById("survey-banner");
     banner.hidden = !required;
     const list = document.getElementById("survey-list");
+    list.replaceChildren();
     if (!surveys || !surveys.length) {
-      list.innerHTML = `<p class="survey-empty">No surveys assigned yet.</p>`;
+      const empty = document.createElement("p");
+      empty.className = "survey-empty";
+      empty.textContent = "No surveys assigned yet.";
+      list.appendChild(empty);
       return;
     }
-    list.innerHTML = surveys.map((survey) => {
-      const classes = ["survey-item"];
-      if (survey.completed) classes.push("done");
-      if (survey.due_soon) classes.push("due-soon");
-      const questions = (survey.questions || []).map((question, index) => `
-        <div class="survey-q">
-          <label>${index + 1}. ${escapeHtml(question.content)}</label>
-          ${questionField(survey, question)}
-        </div>
-      `).join("");
-      const actions = survey.completed
-        ? ""
-        : `<button class="submit" type="button" data-submit-survey="${survey.survey_id}">Submit survey</button>`;
-      return `
-        <article class="${classes.join(" ")}" id="survey-${survey.survey_id}">
-          <div class="survey-head">
-            <div class="survey-title">${escapeHtml(survey.title)}</div>
-            <div class="survey-meta${survey.due_soon && !survey.completed ? " urgent" : ""}">${escapeHtml(dueLabel(survey))}</div>
-          </div>
-          <p class="survey-desc">${escapeHtml(survey.description || "")}</p>
-          ${questions || `<p class="survey-empty">No questions on this survey yet.</p>`}
-          ${actions}
-        </article>
-      `;
-    }).join("");
+    surveys.forEach((survey) => {
+      const surveyId = Number(survey.survey_id);
+      const article = document.createElement("article");
+      article.className = "survey-item";
+      if (survey.completed) article.classList.add("done");
+      if (survey.due_soon) article.classList.add("due-soon");
+      article.id = `survey-${surveyId}`;
+      const head = document.createElement("div");
+      head.className = "survey-head";
+      const title = document.createElement("div");
+      title.className = "survey-title";
+      title.textContent = survey.title || "";
+      const meta = document.createElement("div");
+      meta.className = "survey-meta";
+      if (survey.due_soon && !survey.completed) meta.classList.add("urgent");
+      meta.textContent = dueLabel(survey);
+      head.append(title, meta);
+      const desc = document.createElement("p");
+      desc.className = "survey-desc";
+      desc.textContent = survey.description || "";
+      article.append(head, desc);
+      const questions = survey.questions || [];
+      if (!questions.length) {
+        const empty = document.createElement("p");
+        empty.className = "survey-empty";
+        empty.textContent = "No questions on this survey yet.";
+        article.appendChild(empty);
+      } else {
+        questions.forEach((question, index) => {
+          const wrap = document.createElement("div");
+          wrap.className = "survey-q";
+          const label = document.createElement("label");
+          label.textContent = `${index + 1}. ${question.content || ""}`;
+          wrap.append(label, questionField(survey, question));
+          article.appendChild(wrap);
+        });
+      }
+      if (!survey.completed) {
+        const button = document.createElement("button");
+        button.className = "submit";
+        button.type = "button";
+        button.dataset.submitSurvey = String(surveyId);
+        button.textContent = "Submit survey";
+        article.appendChild(button);
+      }
+      list.appendChild(article);
+    });
     list.querySelectorAll("[data-submit-survey]").forEach((button) => {
       button.addEventListener("click", () => submitSurvey(Number(button.dataset.submitSurvey), button));
     });

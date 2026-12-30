@@ -1,0 +1,23 @@
+{
+  "id": "salvage",
+  "lemma": "salvage",
+  "content": "salvage",
+  "pos": [
+    "VERB"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:01.673847+00:00",
+  "last_seen": "2026-12-27T05:17:53.437529+00:00",
+  "examples": [
+    "The audience, once engaged, grew restless as the team scrambled to salvage the situation."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+UAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+UAAAAAAAAAA==/",
+  "_etag": "\"450021e2-0000-0800-0000-6b309f810000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348673
+}

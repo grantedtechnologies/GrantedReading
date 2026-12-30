@@ -1,0 +1,35 @@
+{
+  "id": "physician",
+  "word": "physician",
+  "WordGrade": 8,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "doctor.n.01",
+      "POS": "n",
+      "Definition": "a licensed medical practitioner",
+      "Synonyms": {
+        "3": [
+          "doctor"
+        ],
+        "7": [
+          "doc"
+        ],
+        "12": [
+          "medico"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 0,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkGAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkGAAAAAAAAAA==/",
+  "_etag": "\"010002df-0000-0800-0000-6b26fd540000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717332
+}

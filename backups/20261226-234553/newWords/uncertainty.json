@@ -1,0 +1,23 @@
+{
+  "id": "uncertainty",
+  "lemma": "uncertainty",
+  "content": "uncertainty",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:07.034252+00:00",
+  "last_seen": "2026-12-27T05:17:42.209788+00:00",
+  "examples": [
+    "The team’s confidence wavered as they tried to explain the mishap, their once-clear hypothesis now clouded by uncertainty."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+7AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+7AAAAAAAAAA==/",
+  "_etag": "\"4500a0e1-0000-0800-0000-6b309f760000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348662
+}

@@ -1,0 +1,21 @@
+{
+    "gaurdian1": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "john.doe@example.com",
+        "phone": "1234567890"
+    },
+    "gaurdian2": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "email": "jane.doe@example.com",
+        "phone": "0987654321"
+    },
+    "gaurdian3": {
+        "firstName": "Jim",
+        "lastName": "Beam",
+        "email": "jim.beam@example.com",
+        "phone": "1234567890"
+    }
+}
+

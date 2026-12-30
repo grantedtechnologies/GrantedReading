@@ -1,0 +1,23 @@
+{
+  "id": "panic",
+  "lemma": "panic",
+  "content": "panic",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:00.268698+00:00",
+  "last_seen": "2026-12-27T05:17:53.407327+00:00",
+  "examples": [
+    "Panic flickered through the group, but their father, calm and composed, pulled out a flashlight and peered under the hood."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+NAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+NAAAAAAAAAA==/",
+  "_etag": "\"45001fe2-0000-0800-0000-6b309f810000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348673
+}

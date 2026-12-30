@@ -1,0 +1,23 @@
+{
+  "id": "integration",
+  "lemma": "integration",
+  "content": "integration",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:00.246584+00:00",
+  "last_seen": "2026-12-27T05:17:49.359236+00:00",
+  "examples": [
+    "However, every moment spent observing is a step toward integration."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+LAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+LAAAAAAAAAA==/",
+  "_etag": "\"4500e8e1-0000-0800-0000-6b309f7d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348669
+}

@@ -1,0 +1,23 @@
+{
+  "id": "beige",
+  "lemma": "beige",
+  "content": "beige",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:31.882882+00:00",
+  "last_seen": "2026-12-27T03:33:31.882882+00:00",
+  "examples": [
+    "I had taken what I thought was a shortcut through a housing development, but every house looked the same—beige siding, white garage doors, and a single maple tree in each yard."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8wAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8wAAAAAAAAAA==/",
+  "_etag": "\"45009ccc-0000-0800-0000-6b30870c0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342412
+}

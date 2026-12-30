@@ -1,0 +1,33 @@
+{
+  "id": "replenish",
+  "word": "replenish",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "replenish.v.01",
+      "POS": "v",
+      "Definition": "fill something that had previously been emptied",
+      "Synonyms": {
+        "12": [
+          "refill"
+        ]
+      },
+      "NeighborSynonyms": {
+        "5": [
+          "fill"
+        ]
+      },
+      "NumSentences": 8,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlRAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlRAQAAAAAAAA==/",
+  "_etag": "\"0e002da9-0000-0800-0000-6b2af0770000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797976183
+}

@@ -1,0 +1,23 @@
+{
+  "id": "dynamic",
+  "lemma": "dynamic",
+  "content": "dynamic",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:09.769146+00:00",
+  "last_seen": "2026-12-27T05:17:44.794354+00:00",
+  "examples": [
+    "The first few days may feel overwhelming as you try to catch up with the pace of the game and familiarize yourself with the team’s dynamics."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-OAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-OAAAAAAAAAA==/",
+  "_etag": "\"4500b9e1-0000-0800-0000-6b309f780000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348664
+}

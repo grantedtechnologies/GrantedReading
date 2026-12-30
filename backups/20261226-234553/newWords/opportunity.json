@@ -1,0 +1,25 @@
+{
+  "id": "opportunity",
+  "lemma": "opportunity",
+  "content": "opportunity",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 7,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:22.729689+00:00",
+  "last_seen": "2026-12-27T05:35:59.998637+00:00",
+  "examples": [
+    "It's a test of resilience and determination, and those who embrace the opportunity often find themselves growing in ways they hadn’t anticipated.",
+    "What began as a potential failure turned into a demonstration of ingenuity, proving that even when things go wrong, there’s always an opportunity to learn and grow.",
+    "It's a test of resilience and purpose, and those who embrace the opportunity often find themselves growing in ways they hadn’t anticipated."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8iAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8iAQAAAAAAAA==/",
+  "_etag": "\"45002bed-0000-0800-0000-6b30a3c00000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349760
+}

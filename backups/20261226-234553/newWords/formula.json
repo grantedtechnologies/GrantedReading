@@ -1,0 +1,23 @@
+{
+  "id": "formula",
+  "lemma": "formula",
+  "content": "formula",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:35:34.527792+00:00",
+  "last_seen": "2026-12-27T05:35:59.582420+00:00",
+  "examples": [
+    "There is a quiet satisfaction in mastering a formula that once felt elusive, and a deep sense of pride in being able to share it with others."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9fAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9fAQAAAAAAAA==/",
+  "_etag": "\"45002aed-0000-0800-0000-6b30a3bf0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349759
+}

@@ -1,0 +1,23 @@
+{
+  "id": "institutional",
+  "lemma": "institutional",
+  "content": "institutional",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:04.123244+00:00",
+  "last_seen": "2026-12-27T05:17:43.076100+00:00",
+  "examples": [
+    "The protracted negotiation finally concluded after extensive confidential correspondence between both institutional counterparties."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+oAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+oAAAAAAAAAA==/",
+  "_etag": "\"4500a7e1-0000-0800-0000-6b309f770000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348663
+}

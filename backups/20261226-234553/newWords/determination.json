@@ -1,0 +1,23 @@
+{
+  "id": "determination",
+  "lemma": "determination",
+  "content": "determination",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:02.521640+00:00",
+  "last_seen": "2026-12-27T05:17:51.299843+00:00",
+  "examples": [
+    "It's a test of resilience and determination, and those who embrace the opportunity often find themselves growing in ways they hadn’t anticipated."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+cAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+cAAAAAAAAAA==/",
+  "_etag": "\"450002e2-0000-0800-0000-6b309f7f0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348671
+}

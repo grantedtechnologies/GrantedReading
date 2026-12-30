@@ -1,0 +1,36 @@
+{
+  "id": "tomato",
+  "word": "tomato",
+  "WordGrade": 11,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "tomato.n.01",
+      "POS": "n",
+      "Definition": "mildly acid red or yellow pulpy fruit eaten as a vegetable",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "tomato.n.02",
+      "POS": "n",
+      "Definition": "native to South America; widely cultivated in many varieties",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqllAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqllAAAAAAAAAA==/",
+  "_etag": "\"01000be0-0000-0800-0000-6b274e3a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797738042
+}

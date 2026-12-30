@@ -1,0 +1,23 @@
+{
+  "id": "sinking",
+  "lemma": "sinking",
+  "content": "sinking",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:35.928383+00:00",
+  "last_seen": "2026-12-27T03:33:35.928383+00:00",
+  "examples": [
+    "I looked west and saw the last orange glow sinking behind some trees."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8+AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8+AAAAAAAAAA==/",
+  "_etag": "\"4500aacc-0000-0800-0000-6b3087100000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342416
+}

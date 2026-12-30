@@ -1,0 +1,24 @@
+{
+  "id": "sudden",
+  "lemma": "sudden",
+  "content": "sudden",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:15.221905+00:00",
+  "last_seen": "2026-12-27T05:17:55.067896+00:00",
+  "examples": [
+    "While some days might feel routine, others could bring unexpected challenges, like a sudden change in behavior or an emergency that requires quick action.",
+    "A sudden noise echoed from beneath the hood, followed by a sharp hiss of steam."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-zAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-zAAAAAAAAAA==/",
+  "_etag": "\"450038e2-0000-0800-0000-6b309f830000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348675
+}

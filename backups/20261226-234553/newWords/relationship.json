@@ -1,0 +1,23 @@
+{
+  "id": "relationship",
+  "lemma": "relationship",
+  "content": "relationship",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:20.062645+00:00",
+  "last_seen": "2026-12-27T05:35:44.710313+00:00",
+  "examples": [
+    "The challenge is not just in mastering the physical aspects of the sport, but in building relationships and earning respect."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8UAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8UAQAAAAAAAA==/",
+  "_etag": "\"45000ded-0000-0800-0000-6b30a3b00000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349744
+}

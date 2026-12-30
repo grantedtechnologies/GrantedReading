@@ -1,0 +1,32 @@
+{
+  "id": "doorway",
+  "word": "doorway",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "doorway.n.01",
+      "POS": "n",
+      "Definition": "the entrance (the space in a wall) through which you enter or leave a room or building; the space that a door can close",
+      "Synonyms": {
+        "1": [
+          "door"
+        ],
+        "10": [
+          "threshold"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 20,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlIAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlIAQAAAAAAAA==/",
+  "_etag": "\"1c009a7f-0000-0800-0000-6b308bea0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343658
+}

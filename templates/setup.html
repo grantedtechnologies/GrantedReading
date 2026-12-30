@@ -146,9 +146,6 @@
   let classes = [];
   const fromAccount = {{ 'true' if from_account else 'false' }};
 
-  function escapeHtml(value) {
-    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
   function fillGradeSelect(select, selected) {
     select.innerHTML = grades.map((grade) => {
       const on = Number(selected) === grade.value ? " selected" : "";
@@ -181,22 +178,53 @@
 
   function renderClasses() {
     const box = document.getElementById("class-list");
+    box.replaceChildren();
     if (!classes.length) {
-      box.innerHTML = '<p class="empty">No classes yet.</p>';
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "No classes yet.";
+      box.appendChild(empty);
       return;
     }
-    box.innerHTML = classes.map((item) => `
-      <div class="class-row" data-class-id="${item.class_id}" data-testid="class-row-${item.class_id}">
-        <a class="class-link" href="/classes/${item.class_id}" data-testid="class-link-${item.class_id}">
-          <div class="class-name">${escapeHtml(item.name)}</div>
-          <div class="class-meta">${escapeHtml(item.subject)} · ${escapeHtml(classTypeLabels[item.class_type] || item.class_type)} · ${escapeHtml(gradeLabel(item.grade_level))} · ${escapeHtml(item.school_year)}</div>
-        </a>
-        <div class="class-actions">
-          <button class="text-btn rename rename-class" type="button" data-class-id="${item.class_id}">Rename</button>
-          <button class="text-btn remove remove-class" type="button" data-class-id="${item.class_id}">Remove</button>
-        </div>
-      </div>
-    `).join("");
+    classes.forEach((item) => {
+      const classId = Number(item.class_id);
+      if (!Number.isInteger(classId)) return;
+      const row = document.createElement("div");
+      row.className = "class-row";
+      row.dataset.classId = String(classId);
+      row.dataset.testid = `class-row-${classId}`;
+      const link = document.createElement("a");
+      link.className = "class-link";
+      link.href = `/classes/${classId}`;
+      link.dataset.testid = `class-link-${classId}`;
+      const name = document.createElement("div");
+      name.className = "class-name";
+      name.textContent = item.name || "";
+      const meta = document.createElement("div");
+      meta.className = "class-meta";
+      meta.textContent = [
+        item.subject || "",
+        classTypeLabels[item.class_type] || item.class_type || "",
+        gradeLabel(item.grade_level),
+        item.school_year || "",
+      ].join(" · ");
+      link.append(name, meta);
+      const actions = document.createElement("div");
+      actions.className = "class-actions";
+      const rename = document.createElement("button");
+      rename.className = "text-btn rename rename-class";
+      rename.type = "button";
+      rename.dataset.classId = String(classId);
+      rename.textContent = "Rename";
+      const remove = document.createElement("button");
+      remove.className = "text-btn remove remove-class";
+      remove.type = "button";
+      remove.dataset.classId = String(classId);
+      remove.textContent = "Remove";
+      actions.append(rename, remove);
+      row.append(link, actions);
+      box.appendChild(row);
+    });
     box.querySelectorAll(".remove-class").forEach((button) => {
       button.addEventListener("click", async () => {
         const response = await fetch(`/api/classes/${button.dataset.classId}`, { method: "DELETE" });

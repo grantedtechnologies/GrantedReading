@@ -1,0 +1,32 @@
+{
+  "id": "exam",
+  "word": "exam",
+  "WordGrade": 8,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "examination.n.02",
+      "POS": "n",
+      "Definition": "a set of questions or exercises evaluating skill or knowledge",
+      "Synonyms": {
+        "1": [
+          "test"
+        ],
+        "8": [
+          "examination"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 12,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVql5AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVql5AAAAAAAAAA==/",
+  "_etag": "\"01001fe0-0000-0800-0000-6b2752b40000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797739188
+}

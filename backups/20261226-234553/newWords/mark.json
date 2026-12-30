@@ -1,0 +1,23 @@
+{
+  "id": "mark",
+  "lemma": "mark",
+  "content": "mark",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:30.973333+00:00",
+  "last_seen": "2026-12-24T00:48:49.473016+00:00",
+  "examples": [
+    "Students attempted to locate tracks in the mud and examined each mark with care."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8MAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8MAAAAAAAAAA==/",
+  "_etag": "\"4000a3db-0000-0800-0000-6b2c6bf10000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798073329
+}

@@ -1,0 +1,24 @@
+{
+  "id": "allow",
+  "lemma": "allow",
+  "content": "allow",
+  "pos": [
+    "VERB"
+  ],
+  "count": 5,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:32.813306+00:00",
+  "last_seen": "2026-12-27T05:35:36.697723+00:00",
+  "examples": [
+    "They built a small residence of sticks and often asked how to allow the animal to remain wild.",
+    "The kitchen becomes a space where time slows down, allowing for reflection and appreciation."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8PAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8PAAAAAAAAAA==/",
+  "_etag": "\"4500fbec-0000-0800-0000-6b30a3a80000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349736
+}

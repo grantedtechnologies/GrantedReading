@@ -1,0 +1,29 @@
+{
+  "id": "canyon",
+  "word": "canyon",
+  "WordGrade": 10,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "canyon.n.01",
+      "POS": "n",
+      "Definition": "a ravine formed by a river in an area with little rainfall",
+      "Synonyms": {
+        "9": [
+          "canon"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 5,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlRAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlRAAAAAAAAAA==/",
+  "_etag": "\"01004edf-0000-0800-0000-6b2707360000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797719862
+}

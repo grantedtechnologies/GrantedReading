@@ -1,0 +1,23 @@
+{
+  "id": "absorb",
+  "lemma": "absorb",
+  "content": "absorb",
+  "pos": [
+    "VERB"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:56.772328+00:00",
+  "last_seen": "2026-12-27T05:17:46.555127+00:00",
+  "examples": [
+    "You might find yourself watching from the sidelines, absorbing the rhythm of the play and the unspoken communication between teammates."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s96AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s96AAAAAAAAAA==/",
+  "_etag": "\"4500cae1-0000-0800-0000-6b309f7a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348666
+}

@@ -1,0 +1,23 @@
+{
+  "id": "stick",
+  "lemma": "stick",
+  "content": "stick",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:32.291766+00:00",
+  "last_seen": "2026-12-24T00:48:50.624936+00:00",
+  "examples": [
+    "They built a small residence of sticks and often asked how to allow the animal to remain wild."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8OAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8OAAAAAAAAAA==/",
+  "_etag": "\"4000a5db-0000-0800-0000-6b2c6bf20000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798073330
+}

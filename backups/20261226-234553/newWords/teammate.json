@@ -1,0 +1,23 @@
+{
+  "id": "teammate",
+  "lemma": "teammate",
+  "content": "teammate",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:59.469747+00:00",
+  "last_seen": "2026-12-27T05:17:48.755772+00:00",
+  "examples": [
+    "You might find yourself watching from the sidelines, absorbing the rhythm of the play and the unspoken communication between teammates."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+HAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+HAAAAAAAAAA==/",
+  "_etag": "\"4500e0e1-0000-0800-0000-6b309f7c0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348668
+}

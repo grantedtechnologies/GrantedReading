@@ -1,0 +1,62 @@
+{
+  "id": "garden",
+  "word": "garden",
+  "WordGrade": 4,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "garden.n.01",
+      "POS": "n",
+      "Definition": "a plot of ground where plants are cultivated",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 7,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "garden.n.02",
+      "POS": "n",
+      "Definition": "the flowers or vegetables or fruits or herbs that are cultivated in a garden",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 6,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "garden.n.03",
+      "POS": "n",
+      "Definition": "a yard or lawn adjoining a house",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 6,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "garden.v.01",
+      "POS": "v",
+      "Definition": "work in the garden",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "5": [
+          "tend"
+        ]
+      },
+      "NumSentences": 4,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVql8AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVql8AAAAAAAAAA==/",
+  "_etag": "\"010022e0-0000-0800-0000-6b2758410000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797740609
+}

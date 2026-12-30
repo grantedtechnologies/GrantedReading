@@ -1,0 +1,23 @@
+{
+  "id": "celebration",
+  "lemma": "celebration",
+  "content": "celebration",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:09.375309+00:00",
+  "last_seen": "2026-12-27T05:17:46.567661+00:00",
+  "examples": [
+    "The act of learning to cook a family recipe is a celebration of culture, identity, and the enduring power of food to bring people together."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-MAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-MAAAAAAAAAA==/",
+  "_etag": "\"4500cbe1-0000-0800-0000-6b309f7a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348666
+}

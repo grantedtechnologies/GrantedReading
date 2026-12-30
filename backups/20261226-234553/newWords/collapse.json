@@ -1,0 +1,23 @@
+{
+  "id": "collapse",
+  "lemma": "collapse",
+  "content": "collapse",
+  "pos": [
+    "VERB"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:58.690775+00:00",
+  "last_seen": "2026-12-27T05:17:50.862606+00:00",
+  "examples": [
+    "But on the day of the demonstration, the chosen material—plastic tubing—unexpectedly collapsed under the weight of the object, sending it tumbling across the table."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+CAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+CAAAAAAAAAA==/",
+  "_etag": "\"4500fce1-0000-0800-0000-6b309f7f0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348671
+}

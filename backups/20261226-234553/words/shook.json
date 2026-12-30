@@ -1,0 +1,25 @@
+{
+  "id": "shook",
+  "word": "shook",
+  "WordGrade": 9,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "shook.n.01",
+      "POS": "n",
+      "Definition": "a disassembled barrel; the parts packed for storage or shipment",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmZAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmZAQAAAAAAAA==/",
+  "_etag": "\"1c000a80-0000-0800-0000-6b308c050000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343685
+}

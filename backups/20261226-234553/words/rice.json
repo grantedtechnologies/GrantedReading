@@ -1,0 +1,55 @@
+{
+  "id": "rice",
+  "word": "rice",
+  "WordGrade": 6,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "rice.n.01",
+      "POS": "n",
+      "Definition": "grains used as food either unpolished or more often polished",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 5,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "rice.n.02",
+      "POS": "n",
+      "Definition": "annual or perennial rhizomatous marsh grasses; seed used for food; straw used for paper",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 4,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "rice.v.01",
+      "POS": "v",
+      "Definition": "sieve so that it becomes the consistency of rice",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "9": [
+          "strain"
+        ],
+        "12": [
+          "sift",
+          "sieve"
+        ]
+      },
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqluAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqluAAAAAAAAAA==/",
+  "_etag": "\"010014e0-0000-0800-0000-6b274e3c0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797738044
+}

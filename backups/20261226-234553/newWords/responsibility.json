@@ -1,0 +1,23 @@
+{
+  "id": "responsibility",
+  "lemma": "responsibility",
+  "content": "responsibility",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:02.181892+00:00",
+  "last_seen": "2026-12-27T05:17:54.704002+00:00",
+  "examples": [
+    "Taking care of a neighbor's pet for a week is a responsibility that demands both patience and care."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+ZAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+ZAAAAAAAAAA==/",
+  "_etag": "\"450035e2-0000-0800-0000-6b309f820000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348674
+}

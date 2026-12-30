@@ -1,0 +1,25 @@
+{
+  "id": "eyes",
+  "word": "eyes",
+  "WordGrade": 0,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "eyes.n.01",
+      "POS": "n",
+      "Definition": "opinion or judgment",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 5,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlwAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlwAQAAAAAAAA==/",
+  "_etag": "\"1c00a87f-0000-0800-0000-6b308bee0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343662
+}

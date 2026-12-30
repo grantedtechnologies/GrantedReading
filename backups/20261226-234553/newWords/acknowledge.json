@@ -1,0 +1,23 @@
+{
+  "id": "acknowledge",
+  "lemma": "acknowledge",
+  "content": "acknowledge",
+  "pos": [
+    "VERB"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:11.200780+00:00",
+  "last_seen": "2026-12-27T05:17:45.857875+00:00",
+  "examples": [
+    "The judges, impressed by their ability to recover, acknowledged the value of the experience."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-WAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-WAAAAAAAAAA==/",
+  "_etag": "\"4500c4e1-0000-0800-0000-6b309f7a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348666
+}

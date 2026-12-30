@@ -1,0 +1,25 @@
+{
+  "id": "intently",
+  "word": "intently",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "intently.r.01",
+      "POS": "r",
+      "Definition": "with strained or eager attention",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlFAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlFAAAAAAAAAA==/",
+  "_etag": "\"010041df-0000-0800-0000-6b26fd600000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717344
+}

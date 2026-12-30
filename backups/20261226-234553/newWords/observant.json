@@ -1,0 +1,23 @@
+{
+  "id": "observant",
+  "lemma": "observant",
+  "content": "observant",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:57.526388+00:00",
+  "last_seen": "2026-12-27T05:17:51.185444+00:00",
+  "examples": [
+    "You’ll need to stay observant and responsive, adjusting your approach as needed."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s98AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s98AAAAAAAAAA==/",
+  "_etag": "\"4500ffe1-0000-0800-0000-6b309f7f0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348671
+}

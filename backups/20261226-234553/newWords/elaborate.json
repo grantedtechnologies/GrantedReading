@@ -1,0 +1,23 @@
+{
+  "id": "elaborate",
+  "lemma": "elaborate",
+  "content": "elaborate",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:31.284995+00:00",
+  "last_seen": "2026-12-27T05:03:31.284995+00:00",
+  "examples": [
+    "The revised agreement establishes an elaborate framework for adjudicating subsequent commercial disputes expeditiously."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9GAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9GAQAAAAAAAA==/",
+  "_etag": "\"4500f6e0-0000-0800-0000-6b309c230000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347811
+}

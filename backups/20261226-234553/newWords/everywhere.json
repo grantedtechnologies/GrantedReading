@@ -1,0 +1,23 @@
+{
+  "id": "everywhere",
+  "lemma": "everywhere",
+  "content": "everywhere",
+  "pos": [
+    "ADV"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:40.505982+00:00",
+  "last_seen": "2026-12-27T03:33:40.505982+00:00",
+  "examples": [
+    "Within ten minutes, blankets were draped over chairs, pillows were scattered everywhere, and the pretend campfire (a flashlight with a red scarf on top) was glowing."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9PAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9PAAAAAAAAAA==/",
+  "_etag": "\"4500bbcc-0000-0800-0000-6b3087140000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342420
+}

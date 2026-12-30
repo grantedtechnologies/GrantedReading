@@ -281,6 +281,7 @@ def test_login_reports_when_the_confirmation_email_does_not_send(monkeypatch):
         },
     )
     monkeypatch.setattr(app_module, "_issue_verification", lambda *args: False)
+    monkeypatch.setattr(app_module.db, "set_teacher_password", lambda *args: None)
     with _client(monkeypatch) as client:
         response = client.post("/login", json={"email": "ada@x.test", "password": "Pass1!"})
     data = response.get_json()

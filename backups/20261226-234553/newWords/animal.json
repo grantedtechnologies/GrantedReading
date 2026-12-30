@@ -1,0 +1,24 @@
+{
+  "id": "animal",
+  "lemma": "animal",
+  "content": "animal",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 5,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:33.341816+00:00",
+  "last_seen": "2026-12-27T05:17:42.906392+00:00",
+  "examples": [
+    "They built a small residence of sticks and often asked how to allow the animal to remain wild.",
+    "When you step into the role of a temporary caregiver, you're not just looking after an animal—you're becoming part of their daily routine."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8QAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8QAAAAAAAAAA==/",
+  "_etag": "\"4500a6e1-0000-0800-0000-6b309f770000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348663
+}

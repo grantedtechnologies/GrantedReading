@@ -1,0 +1,23 @@
+{
+  "id": "empty",
+  "lemma": "empty",
+  "content": "empty",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:40.564701+00:00",
+  "last_seen": "2026-12-27T03:33:40.564701+00:00",
+  "examples": [
+    "We stood in the empty living room, and I could feel the space where her laughter used to echo."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9RAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9RAAAAAAAAAA==/",
+  "_etag": "\"4500bdcc-0000-0800-0000-6b3087140000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342420
+}

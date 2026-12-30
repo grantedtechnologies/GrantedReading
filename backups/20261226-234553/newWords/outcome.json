@@ -1,0 +1,24 @@
+{
+  "id": "outcome",
+  "lemma": "outcome",
+  "content": "outcome",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:16.592317+00:00",
+  "last_seen": "2026-12-27T05:17:51.187183+00:00",
+  "examples": [
+    "There’s a unique energy that comes from contributing at a critical moment, whether it's an important pass, a defensive stop, or a final play that changes the outcome.",
+    "Executives characterized the eventual outcome as a deliberate attempt to negotiate favorable terms."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-7AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-7AAAAAAAAAA==/",
+  "_etag": "\"450000e2-0000-0800-0000-6b309f7f0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348671
+}

@@ -1,0 +1,23 @@
+{
+  "id": "detriment",
+  "lemma": "detriment",
+  "content": "detriment",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:22.594028+00:00",
+  "last_seen": "2026-12-27T05:03:22.594028+00:00",
+  "examples": [
+    "Persistently inadequate disclosure could precipitate onerous regulatory penalties and enduring reputational detriment."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8hAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8hAQAAAAAAAA==/",
+  "_etag": "\"4500cde0-0000-0800-0000-6b309c1a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347802
+}

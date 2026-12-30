@@ -1,0 +1,24 @@
+{
+  "id": "officer",
+  "lemma": "officer",
+  "content": "officer",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:35.991512+00:00",
+  "last_seen": "2026-12-27T05:35:39.865563+00:00",
+  "examples": [
+    "Compliance officers must scrutinize the requisite quarterly documentation with considerable professional diligence.",
+    "Compliance officers must scrutinize the required quarterly documentation with considerable professional diligence."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9QAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9QAQAAAAAAAA==/",
+  "_etag": "\"450003ed-0000-0800-0000-6b30a3ac0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349740
+}

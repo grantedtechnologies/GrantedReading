@@ -1,0 +1,23 @@
+{
+  "id": "tomorrow",
+  "lemma": "tomorrow",
+  "content": "tomorrow",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:20.619075+00:00",
+  "last_seen": "2026-12-27T03:33:20.619075+00:00",
+  "examples": [
+    "Tomorrow was her first day at a new school."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8WAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8WAAAAAAAAAA==/",
+  "_etag": "\"450081cc-0000-0800-0000-6b3087000000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342400
+}

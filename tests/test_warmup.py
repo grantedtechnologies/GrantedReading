@@ -25,12 +25,23 @@ def warmup(monkeypatch):
     monkeypatch.setattr(app_module, "_warmup_last_global", 0.0)
 
     teacher = {"id": 1}
+    monkeypatch.setattr(app_module.db, "find_teacher_by_id", lambda teacher_id: {
+        "teacher_id": int(teacher_id),
+        "first_name": "A",
+        "last_name": "B",
+        "verified": True,
+    })
+    monkeypatch.setattr(app_module.db, "touch_login_session", lambda *a, **k: None)
     monkeypatch.setattr(
         app_module, "_require_teacher_id", lambda: (teacher["id"], None)
     )
     now = {"t": 1000.0}
     monkeypatch.setattr(app_module.time, "monotonic", lambda: now["t"])
-    return app_module, app_module.app.test_client(), sent, teacher, now
+    from tests.conftest_auth import login_as
+
+    client = app_module.app.test_client()
+    login_as(client, 1)
+    return app_module, client, sent, teacher, now
 
 
 def test_requires_login(monkeypatch):

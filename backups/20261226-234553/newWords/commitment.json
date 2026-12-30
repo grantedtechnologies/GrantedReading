@@ -1,0 +1,23 @@
+{
+  "id": "commitment",
+  "lemma": "commitment",
+  "content": "commitment",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:25.637102+00:00",
+  "last_seen": "2026-12-27T05:03:25.637102+00:00",
+  "examples": [
+    "This experience teaches responsibility, empathy, and the value of commitment."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s80AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s80AQAAAAAAAA==/",
+  "_etag": "\"4500e2e0-0000-0800-0000-6b309c1d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347805
+}

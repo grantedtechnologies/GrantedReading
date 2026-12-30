@@ -1,0 +1,23 @@
+{
+  "id": "tubing",
+  "lemma": "tubing",
+  "content": "tubing",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:22.152822+00:00",
+  "last_seen": "2026-12-27T05:17:55.870036+00:00",
+  "examples": [
+    "But on the day of the demonstration, the chosen material—plastic tubing—unexpectedly collapsed under the weight of the object, sending it tumbling across the table."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8fAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8fAQAAAAAAAA==/",
+  "_etag": "\"450046e2-0000-0800-0000-6b309f840000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348676
+}

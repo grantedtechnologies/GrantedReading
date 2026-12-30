@@ -1,0 +1,33 @@
+{
+  "id": "astonish",
+  "word": "astonish",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "amaze.v.01",
+      "POS": "v",
+      "Definition": "affect with wonder",
+      "Synonyms": {
+        "12": [
+          "amaze"
+        ]
+      },
+      "NeighborSynonyms": {
+        "4": [
+          "surprise"
+        ]
+      },
+      "NumSentences": 7,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkgAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkgAAAAAAAAAA==/",
+  "_etag": "\"01001cdf-0000-0800-0000-6b26fd580000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717336
+}

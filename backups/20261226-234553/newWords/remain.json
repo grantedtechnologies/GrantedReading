@@ -1,0 +1,24 @@
+{
+  "id": "remain",
+  "lemma": "remain",
+  "content": "remain",
+  "pos": [
+    "VERB"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:33.880565+00:00",
+  "last_seen": "2026-12-27T05:03:29.068798+00:00",
+  "examples": [
+    "They built a small residence of sticks and often asked how to allow the animal to remain wild.",
+    "Analysts nonetheless remained skeptical about the underlying motive behind this unprecedented contractual concession."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8RAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8RAAAAAAAAAA==/",
+  "_etag": "\"4500eee0-0000-0800-0000-6b309c210000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347809
+}

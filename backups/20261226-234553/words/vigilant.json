@@ -1,0 +1,32 @@
+{
+  "id": "vigilant",
+  "word": "vigilant",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "argus-eyed.s.02",
+      "POS": "s",
+      "Definition": "carefully observant or attentive; on the lookout for possible danger",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "7": [
+          "alert"
+        ],
+        "12": [
+          "watchful"
+        ]
+      },
+      "NumSentences": 9,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlTAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlTAQAAAAAAAA==/",
+  "_etag": "\"1300a5f6-0000-0800-0000-6b2c60ac0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798070444
+}

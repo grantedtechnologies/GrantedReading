@@ -1,0 +1,23 @@
+{
+  "id": "nowhere",
+  "lemma": "nowhere",
+  "content": "nowhere",
+  "pos": [
+    "ADV"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:16.965723+00:00",
+  "last_seen": "2026-12-27T05:17:54.468405+00:00",
+  "examples": [
+    "The car, a reliable old sedan, had carried them through winding roads and quiet towns, but now, in the middle of nowhere, it sputtered to a stop."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s--AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s--AAAAAAAAAA==/",
+  "_etag": "\"450030e2-0000-0800-0000-6b309f820000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348674
+}

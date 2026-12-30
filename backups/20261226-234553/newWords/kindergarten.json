@@ -1,0 +1,23 @@
+{
+  "id": "kindergarten",
+  "lemma": "kindergarten",
+  "content": "kindergarten",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:23.549818+00:00",
+  "last_seen": "2026-12-27T03:33:23.549818+00:00",
+  "examples": [
+    "Mia and Lena had been best friends since kindergarten."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8ZAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8ZAAAAAAAAAA==/",
+  "_etag": "\"450084cc-0000-0800-0000-6b3087030000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342403
+}

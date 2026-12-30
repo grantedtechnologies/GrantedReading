@@ -1,7 +1,7 @@
 """Redis-backed ephemeral state for multi-worker deploys.
 
 redis_client — shared connection
-sessions     — login cookies + pending checkout
+sessions     — pending checkout cookies (login sessions are Flask signed cookies)
 worksheets   — daily quota, pending PDFs, save locks
 
 Import through cache.py (the facade), same idea as llm_pipeline → reading_level.

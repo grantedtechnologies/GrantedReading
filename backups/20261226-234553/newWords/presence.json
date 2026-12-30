@@ -1,0 +1,23 @@
+{
+  "id": "presence",
+  "lemma": "presence",
+  "content": "presence",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:12.570262+00:00",
+  "last_seen": "2026-12-27T05:17:47.712699+00:00",
+  "examples": [
+    "As the team begins to trust your presence, you’ll gradually find your place within the group."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-gAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-gAAAAAAAAAA==/",
+  "_etag": "\"4500d3e1-0000-0800-0000-6b309f7b0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348667
+}

@@ -1,0 +1,29 @@
+{
+  "id": "explorer",
+  "word": "explorer",
+  "WordGrade": 11,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "explorer.n.01",
+      "POS": "n",
+      "Definition": "someone who travels into little known regions (especially for some scientific purpose)",
+      "Synonyms": {
+        "12": [
+          "adventurer"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 11,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlUAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlUAAAAAAAAAA==/",
+  "_etag": "\"010051df-0000-0800-0000-6b2707360000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797719862
+}

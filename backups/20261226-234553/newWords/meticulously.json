@@ -1,0 +1,23 @@
+{
+  "id": "meticulously",
+  "lemma": "meticulously",
+  "content": "meticulously",
+  "pos": [
+    "ADV"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:56.045343+00:00",
+  "last_seen": "2026-12-27T05:17:49.044776+00:00",
+  "examples": [
+    "The project, designed to test how different materials affect the speed of a rolling object, had been meticulously planned."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s93AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s93AAAAAAAAAA==/",
+  "_etag": "\"4500e5e1-0000-0800-0000-6b309f7d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348669
+}

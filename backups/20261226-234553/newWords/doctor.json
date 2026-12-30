@@ -1,0 +1,23 @@
+{
+  "id": "doctor",
+  "lemma": "doctor",
+  "content": "doctor",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:31.504176+00:00",
+  "last_seen": "2026-12-24T00:48:49.936557+00:00",
+  "examples": [
+    "A doctor assisted a camper who possessed an infant raccoon that had departed its nest."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8NAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8NAAAAAAAAAA==/",
+  "_etag": "\"4000a4db-0000-0800-0000-6b2c6bf20000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798073330
+}

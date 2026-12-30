@@ -1,0 +1,23 @@
+{
+  "id": "fitting",
+  "lemma": "fitting",
+  "content": "fitting",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:24.600074+00:00",
+  "last_seen": "2026-12-27T05:35:48.731452+00:00",
+  "examples": [
+    "Ultimately, joining a team mid-season is not just about fitting in—it's about making an impact."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8uAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8uAQAAAAAAAA==/",
+  "_etag": "\"450019ed-0000-0800-0000-6b30a3b40000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349748
+}

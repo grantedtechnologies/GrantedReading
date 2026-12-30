@@ -1,0 +1,23 @@
+{
+  "id": "resolve",
+  "lemma": "resolve",
+  "content": "resolve",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:35:38.141709+00:00",
+  "last_seen": "2026-12-27T05:35:38.141709+00:00",
+  "examples": [
+    "The revised agreement establishes an elaborate framework for resolving subsequent commercial disputes expeditiously."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9hAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9hAQAAAAAAAA==/",
+  "_etag": "\"450000ed-0000-0800-0000-6b30a3aa0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349738
+}

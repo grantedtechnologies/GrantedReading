@@ -1,0 +1,107 @@
+APPLY PLAN
+timestamp: 20261226-234553
+
+STEP 1 unvetted phrases
+  words with phrases to strip: 99
+  first 20: accept, accidentally, beige, blow, box, break, bright, build, carefully, clean, clumsy, comfort, cool, crack, dead, decide, determined, disappointed, dog, drape
+
+STEP 2 incomplete words
+  count: 80
+  additional: missing vectors [extra.s.03]
+  afternoon: missing vectors [afternoon.n.01, good_afternoon.n.01]
+  anniversary: missing vectors [anniversary.n.01]
+  apartment: missing vectors [apartment.n.01]
+  astonish: missing vectors [amaze.v.01]
+  bed: missing vectors [bed.n.01, bed.n.02, bed.n.03, bed.n.04, seam.n.03, layer.n.01, bed.n.07, bed.n.08, bed.v.01, bed.v.02, bed.v.03, go_to_bed.v.01]
+  beige: missing vectors [beige.n.01, beige.s.01]
+  belonging: missing vectors [belonging.n.01]
+  break: missing vectors [break.v.46]
+  camper: missing vectors [camper.n.01, camper.n.02]; WordMean is null
+  campfire: missing vectors [campfire.n.01]
+  camping: missing vectors [camping.n.01]
+  canyon: missing vectors [canyon.n.01]
+  celebration: missing vectors [celebration.n.02]
+  cooking: missing vectors [cooking.n.01]
+  crater: missing vectors [volcanic_crater.n.01, crater.n.03]; WordMean is null
+  dinner: missing vectors [dinner.n.01, dinner.n.02]; WordMean is null
+  disappointed: missing vectors [defeated.s.01]
+  doorway: missing vectors [doorway.n.01]
+  draw: missing vectors [draw.v.15]
+  empty: missing vectors [empty.v.02]
+  erupt: missing vectors [erupt.v.08]
+  everywhere: missing vectors [everywhere.r.01]
+  exam: missing vectors [examination.n.02]
+  exciting: missing vectors [exciting.a.01, exciting.s.01]; WordMean is null
+  explorer: missing vectors [explorer.n.01]
+  eyes: missing vectors [eyes.n.01]
+  fall: missing vectors [fall.v.14]
+  famous: missing vectors [celebrated.s.01]
+  follow: missing vectors [stick_to.v.02]
+  frequently: missing vectors [frequently.r.01]
+  garden: missing vectors [garden.n.01, garden.n.02, garden.n.03, garden.v.01]; WordMean is null
+  grumpy: missing vectors [crabbed.s.01]
+  hesitant: missing vectors [hesitant.s.01]
+  huge: missing vectors [huge.s.01]
+  infant: missing vectors [baby.n.01]
+  intently: missing vectors [intently.r.01]
+  jazz: missing vectors [wind.n.04, jazz.n.02, jazz.n.03, jazz.v.01]
+  kindergarten: missing vectors [kindergarten.n.01]
+  library: missing vectors [library.n.01, library.n.02, library.n.03, library.n.04, library.n.05]; WordMean is null
+  lily: missing vectors [lily.n.01]
+  location: missing vectors [location.n.01]
+  meatball: missing vectors [meatball.n.01]
+  mentor: missing vectors [mentor.n.01, mentor.v.01]; WordMean is null
+  minutes: missing vectors [minutes.n.01]
+  mix: missing vectors [mix.n.01]
+  mom: missing vectors [ma.n.01]
+  nonstop: missing vectors [nonstop_flight.n.01, nonstop.s.01, around-the-clock.s.01, nonstop.r.01]
+  page: missing vectors [page.n.01, page.n.04, page.n.05, page.n.06, page.v.01, page.v.02, foliate.v.04]; WordMean is null
+  physician: missing vectors [doctor.n.01]
+  ponder: missing vectors [chew_over.v.01]
+  protect: missing vectors [protect.v.01, protect.v.02]
+  raccoon: missing vectors [raccoon.n.01, raccoon.n.02]; WordMean is null
+  rainy: missing vectors [showery.s.01]
+  realized: missing vectors [accomplished.s.02]
+  replenish: missing vectors [replenish.v.01]
+  resounding: missing vectors [resonant.s.01]
+  rice: missing vectors [rice.n.01, rice.n.02, rice.v.01]; WordMean is null
+  ride: missing vectors [ride.v.04, ride.v.06]
+  robot: missing vectors [automaton.n.02]
+  rustle: missing vectors [rustle.v.01]
+  sauce: missing vectors [sauce.n.01, sauce.v.01, sauce.v.02, sauce.v.03]; WordMean is null
+  scientist: missing vectors [scientist.n.01]
+  setback: missing vectors [reverse.n.03]
+  shook: missing vectors [shook.n.01]
+  sigh: missing vectors [sigh.n.01, sigh.n.02, sigh.v.01, sigh.v.02]
+  sinking: missing vectors [sinking.n.01, sinking.n.02, sinking.n.03]
+  skit: missing vectors [skit.n.01]
+  soccer: missing vectors [soccer.n.01]
+  solar: missing vectors [solar.a.01]
+  spectacle: missing vectors [spectacle.n.01, spectacle.n.02, spectacle.n.03]; WordMean is null
+  spotted: missing vectors [patched.s.02]
+  standing: missing vectors [standing.n.01, standing.n.02, standing.n.03, standing.s.01, standing.s.02, standing.a.03, standing.a.04, standing.a.05, standing.s.03]; WordMean is null
+  step: missing vectors [footfall.n.01]
+  timeline: missing vectors [timeline.n.01]
+  tomato: missing vectors [tomato.n.01, tomato.n.02]; WordMean is null
+  tomorrow: missing vectors [tomorrow.n.01, tomorrow.n.02, tomorrow.r.01]
+  tumble: missing vectors [catch_on.v.01]
+  vigilant: missing vectors [argus-eyed.s.02]
+  weekend: missing vectors [weekend.n.01, weekend.v.01]
+
+STEP 3 queue
+  newWords docs: 292
+  Redis new_words:* keys: 1
+
+STEP 4 local leftovers
+  files to move: 11
+  /Users/k2/Desktop/GrantedReading/tests/phrase_experiment_report.txt
+  /Users/k2/Desktop/GrantedReading/tests/phrase_experiment_report_2.txt
+  /Users/k2/Desktop/GrantedReading/tests/phrase_experiment_words.txt
+  /Users/k2/Desktop/GrantedReading/tests/phrase_experiment_words_2.txt
+  /Users/k2/Desktop/GrantedReading/rebuild_table/synonyms.json
+  /Users/k2/Desktop/GrantedReading/rebuild_table/sense_vectors.npy
+  /Users/k2/Desktop/GrantedReading/rebuild_table/word_means.npz
+  /Users/k2/Desktop/GrantedReading/rebuild_table/vectors_meta.json
+  /Users/k2/Desktop/gector/rewritefeature/swap_log.txt
+  /Users/k2/Desktop/gector/rewritefeature/split_log.txt
+  /Users/k2/Desktop/gector/rewritefeature/adjustment_log.txt

@@ -1,0 +1,26 @@
+{
+  "id": "test",
+  "lemma": "test",
+  "content": "test",
+  "pos": [
+    "VERB",
+    "NOUN"
+  ],
+  "count": 8,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:16.677309+00:00",
+  "last_seen": "2026-12-27T05:35:46.218188+00:00",
+  "examples": [
+    "The project, designed to test how different materials affect the speed of a rolling object, had been meticulously planned.",
+    "It's a test of resilience and determination, and those who embrace the opportunity often find themselves growing in ways they hadn’t anticipated.",
+    "It's a test of resilience and purpose, and those who embrace the opportunity often find themselves growing in ways they hadn’t anticipated."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-8AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-8AAAAAAAAAA==/",
+  "_etag": "\"450013ed-0000-0800-0000-6b30a3b20000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349746
+}

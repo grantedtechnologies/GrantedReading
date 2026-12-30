@@ -1,0 +1,21 @@
+{
+  "topic": "how city engineers design storm drains and flood barriers after heavy rain",
+  "target_grade": 9,
+  "source": "foundry_grade9_prompt",
+  "title": "Engineering Urban Resilience: Storm Drains and Flood Barriers",
+  "passage": "When heavy rain floods a city, storm drains and flood barriers help prevent disaster. City engineers design these systems by studying the land\u2019s shape, past rainfall, and future climate patterns. Storm drains are usually built from reinforced concrete and are made to handle specific amounts of rain, like a \"100-year storm\"\u2014which has a 1% chance of happening each year. The drains have grates to catch debris, and underground pipes use gravity to move water to retention basins or nearby waterways. Engineers also use flood barriers like levees, floodwalls, and movable gates. Levees are earthen walls often strengthened with clay or steel, while floodwalls are made of concrete and stand on their own. Newer \"green infrastructure\" methods, such as permeable pavements and bioswales, help reduce runoff by letting water soak into the ground. This mix of traditional and green systems needs regular modeling and upkeep to handle stronger storms caused by climate change. Together, these engineered solutions protect lives, buildings, and essential services from serious damage during urban floods.",
+  "reading_level": {
+    "estimated_grade": 9.36,
+    "target_band": "Grade 8-9",
+    "in_band": true,
+    "confidence": "high"
+  },
+  "questions": {
+    "q1": "What specific data do engineers analyze to design storm drains and flood barriers?",
+    "q2": "What is a '100-year storm,' and how does it influence the sizing of storm drains?",
+    "q3": "Describe two types of flood barriers mentioned and one engineering feature of each.",
+    "q4": "How does 'green infrastructure' differ from traditional 'gray' stormwater systems?",
+    "q5": "Why is continuous modeling and maintenance necessary for these drainage systems?"
+  },
+  "generated_s": 22.8
+}

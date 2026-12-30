@@ -1,0 +1,103 @@
+{
+  "id": "page",
+  "word": "page",
+  "WordGrade": 1,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "page.n.01",
+      "POS": "n",
+      "Definition": "one side of one leaf (of a book or magazine or newspaper or letter etc.) or the written or pictorial matter it contains",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 19,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "page.n.04",
+      "POS": "n",
+      "Definition": "a boy who is employed to run errands",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "page.n.05",
+      "POS": "n",
+      "Definition": "a youthful attendant at official functions or ceremonies such as legislative functions and weddings",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "page.n.06",
+      "POS": "n",
+      "Definition": "in medieval times a youth acting as a knight's attendant as the first stage in training for knighthood",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "page.v.01",
+      "POS": "v",
+      "Definition": "contact, as with a pager or by calling somebody's name over a P.A. system",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "12": [
+          "summon"
+        ]
+      },
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "page.v.02",
+      "POS": "v",
+      "Definition": "work as a page",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "0": [
+          "work"
+        ]
+      },
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "foliate.v.04",
+      "POS": "v",
+      "Definition": "number the pages of a book or manuscript",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "0": [
+          "number"
+        ]
+      },
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmRAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmRAAAAAAAAAA==/",
+  "_etag": "\"010037e0-0000-0800-0000-6b27590d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797740813
+}

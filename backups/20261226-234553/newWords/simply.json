@@ -1,0 +1,23 @@
+{
+  "id": "simply",
+  "lemma": "simply",
+  "content": "simply",
+  "pos": [
+    "ADV"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:22.507892+00:00",
+  "last_seen": "2026-12-27T05:35:56.622177+00:00",
+  "examples": [
+    "The engine, once steady and strong, now lay silent, as if it had simply given up."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8gAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8gAQAAAAAAAA==/",
+  "_etag": "\"450025ed-0000-0800-0000-6b30a3bc0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349756
+}

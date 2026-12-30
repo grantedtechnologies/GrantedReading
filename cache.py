@@ -1,4 +1,4 @@
-"""Stateless Redis facade — sessions, quota, pending worksheets.
+"""Stateless Redis facade — pending checkout, quota, pending worksheets.
 
 Per-service implementations live in the stateless/ package. This module is the
 pipeline entry point (same role llm_pipeline plays for reading_level / Foundry).

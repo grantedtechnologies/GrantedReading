@@ -1,0 +1,36 @@
+{
+  "id": "crater",
+  "word": "crater",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "volcanic_crater.n.01",
+      "POS": "n",
+      "Definition": "a bowl-shaped geological formation at the top of a volcano",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "crater.n.03",
+      "POS": "n",
+      "Definition": "a bowl-shaped depression formed by the impact of a meteorite or bomb",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqleAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqleAAAAAAAAAA==/",
+  "_etag": "\"010004e0-0000-0800-0000-6b274dab0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797737899
+}

@@ -1,0 +1,23 @@
+{
+  "id": "flicker",
+  "lemma": "flicker",
+  "content": "flicker",
+  "pos": [
+    "VERB"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:01.006638+00:00",
+  "last_seen": "2026-12-27T05:17:53.988737+00:00",
+  "examples": [
+    "Panic flickered through the group, but their father, calm and composed, pulled out a flashlight and peered under the hood."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+RAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+RAAAAAAAAAA==/",
+  "_etag": "\"450027e2-0000-0800-0000-6b309f820000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348674
+}

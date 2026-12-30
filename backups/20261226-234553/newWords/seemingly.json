@@ -1,0 +1,23 @@
+{
+  "id": "seemingly",
+  "lemma": "seemingly",
+  "content": "seemingly",
+  "pos": [
+    "ADV"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:52.764375+00:00",
+  "last_seen": "2026-12-27T05:17:47.087502+00:00",
+  "examples": [
+    "At the height of the science fair, a seemingly simple experiment spiraled into chaos."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9tAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9tAAAAAAAAAA==/",
+  "_etag": "\"4500cee1-0000-0800-0000-6b309f7b0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348667
+}

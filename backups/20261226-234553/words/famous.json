@@ -1,0 +1,46 @@
+{
+  "id": "famous",
+  "word": "famous",
+  "WordGrade": 3,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "celebrated.s.01",
+      "POS": "s",
+      "Definition": "widely known and esteemed",
+      "Synonyms": {
+        "2": [
+          "noted"
+        ],
+        "8": [
+          "celebrated"
+        ],
+        "9": [
+          "notable"
+        ],
+        "10": [
+          "renowned"
+        ],
+        "12": [
+          "famed",
+          "illustrious"
+        ]
+      },
+      "NeighborSynonyms": {
+        "0": [
+          "known"
+        ]
+      },
+      "NumSentences": 20,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkzAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkzAQAAAAAAAA==/",
+  "_etag": "\"03001e3e-0000-0800-0000-6b283a860000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797798534
+}

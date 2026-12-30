@@ -1,0 +1,66 @@
+{
+  "id": "disappointed",
+  "word": "disappointed",
+  "WordGrade": 7,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "defeated.s.01",
+      "POS": "s",
+      "Definition": "disappointingly unsuccessful",
+      "Synonyms": {
+        "6": [
+          "defeated"
+        ],
+        "9": [
+          "frustrated"
+        ],
+        "11": [
+          "foiled"
+        ],
+        "12": [
+          "thwarted"
+        ]
+      },
+      "NeighborSynonyms": {
+        "12": [
+          "unsuccessful"
+        ]
+      },
+      "NumSentences": 10,
+      "CanSwap": true,
+      "PhraseSynonyms": {
+        "1": [
+          {
+            "phrase": "fall short",
+            "head": "fall",
+            "transitive_ok": false
+          }
+        ],
+        "5": [
+          {
+            "phrase": "fail",
+            "head": "fail",
+            "transitive_ok": false
+          }
+        ],
+        "0": [
+          {
+            "phrase": "let down",
+            "head": "let",
+            "transitive_ok": true
+          }
+        ]
+      },
+      "PhraseStatus": "built",
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlnAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlnAQAAAAAAAA==/",
+  "_etag": "\"1c00957f-0000-0800-0000-6b308be90000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343657
+}

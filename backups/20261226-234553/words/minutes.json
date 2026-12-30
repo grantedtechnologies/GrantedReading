@@ -1,0 +1,30 @@
+{
+  "id": "minutes",
+  "word": "minutes",
+  "WordGrade": 0,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "minutes.n.01",
+      "POS": "n",
+      "Definition": "a written account of what transpired at a meeting",
+      "Synonyms": {
+        "8": [
+          "proceedings",
+          "transactions"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 8,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmJAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmJAQAAAAAAAA==/",
+  "_etag": "\"1c00e17f-0000-0800-0000-6b308bfc0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343676
+}

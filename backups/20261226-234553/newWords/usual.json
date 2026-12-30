@@ -1,0 +1,23 @@
+{
+  "id": "usual",
+  "lemma": "usual",
+  "content": "usual",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:11.586461+00:00",
+  "last_seen": "2026-12-27T05:17:48.372711+00:00",
+  "examples": [
+    "The pet may be used to their usual schedule, so it's important to maintain consistency to avoid stress."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-YAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-YAAAAAAAAAA==/",
+  "_etag": "\"4500dce1-0000-0800-0000-6b309f7c0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348668
+}

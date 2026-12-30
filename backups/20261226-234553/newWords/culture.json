@@ -1,0 +1,23 @@
+{
+  "id": "culture",
+  "lemma": "culture",
+  "content": "culture",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:23.809372+00:00",
+  "last_seen": "2026-12-27T05:35:38.507029+00:00",
+  "examples": [
+    "The act of learning to cook a family recipe is a celebration of culture, identity, and the enduring power of food to bring people together."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8oAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8oAQAAAAAAAA==/",
+  "_etag": "\"450001ed-0000-0800-0000-6b30a3aa0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349738
+}

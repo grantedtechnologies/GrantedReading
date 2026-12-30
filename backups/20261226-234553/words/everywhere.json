@@ -1,0 +1,27 @@
+{
+  "id": "everywhere",
+  "word": "everywhere",
+  "WordGrade": 5,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "everywhere.r.01",
+      "POS": "r",
+      "Definition": "to or in any or all places; ; ; ; ; (`everyplace' is used informally for `everywhere')",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 20,
+      "CanSwap": false,
+      "PhraseSynonyms": {},
+      "PhraseStatus": "built",
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlvAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlvAQAAAAAAAA==/",
+  "_etag": "\"1c00a77f-0000-0800-0000-6b308bee0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343662
+}

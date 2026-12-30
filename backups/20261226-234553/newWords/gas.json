@@ -1,0 +1,23 @@
+{
+  "id": "gas",
+  "lemma": "gas",
+  "content": "gas",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:29.718050+00:00",
+  "last_seen": "2026-12-27T05:36:01.070391+00:00",
+  "examples": [
+    "Eventually, a distant light appeared on the horizon—a small gas station, a lifeline in the vastness of the desert."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8-AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8-AQAAAAAAAA==/",
+  "_etag": "\"450032ed-0000-0800-0000-6b30a3c10000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349761
+}

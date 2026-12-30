@@ -1,0 +1,26 @@
+{
+  "id": "scrutinize",
+  "lemma": "scrutinize",
+  "content": "scrutinize",
+  "pos": [
+    "X",
+    "VERB"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-23T06:16:33.182155+00:00",
+  "last_seen": "2026-12-27T05:17:53.014627+00:00",
+  "examples": [
+    "test sentence",
+    "They utilized a sophisticated apparatus to scrutinize the residue.",
+    "Compliance officers must scrutinize the requisite quarterly documentation with considerable professional diligence."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8HAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8HAAAAAAAAAA==/",
+  "_etag": "\"45001de2-0000-0800-0000-6b309f810000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348673
+}

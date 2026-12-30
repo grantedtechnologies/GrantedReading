@@ -1,0 +1,86 @@
+{
+  "id": "sauce",
+  "word": "sauce",
+  "WordGrade": 8,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "sauce.n.01",
+      "POS": "n",
+      "Definition": "flavorful relish or dressing or topping served as an accompaniment to food",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "sauce.v.01",
+      "POS": "v",
+      "Definition": "behave saucily or impudently towards",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "0": [
+          "act",
+          "do"
+        ],
+        "10": [
+          "behave"
+        ]
+      },
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "sauce.v.02",
+      "POS": "v",
+      "Definition": "dress (food) with a relish",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "0": [
+          "season"
+        ],
+        "9": [
+          "flavor"
+        ],
+        "12": [
+          "flavour"
+        ]
+      },
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "sauce.v.03",
+      "POS": "v",
+      "Definition": "add zest or flavor to, make more interesting",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "0": [
+          "change"
+        ],
+        "9": [
+          "alter"
+        ],
+        "11": [
+          "modify"
+        ]
+      },
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlqAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlqAAAAAAAAAA==/",
+  "_etag": "\"010010e0-0000-0800-0000-6b274e3b0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797738043
+}

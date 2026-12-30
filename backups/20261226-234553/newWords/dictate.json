@@ -1,0 +1,23 @@
+{
+  "id": "dictate",
+  "lemma": "dictate",
+  "content": "dictate",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:24.860430+00:00",
+  "last_seen": "2026-12-27T05:03:24.860430+00:00",
+  "examples": [
+    "Prevailing commercial imperatives increasingly dictate the fundamental architecture of contemporary corporate arrangements."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8wAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8wAQAAAAAAAA==/",
+  "_etag": "\"4500dde0-0000-0800-0000-6b309c1d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347805
+}

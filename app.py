@@ -1,4 +1,5 @@
 import base64
+import html
 import io
 import json
 import logging
@@ -10,10 +11,12 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
-from flask import Flask, abort, g, jsonify, redirect, render_template, request, send_file
+from flask import Flask, abort, g, jsonify, redirect, render_template, request, send_file, session
+from flask_login import LoginManager, UserMixin, current_user, login_required, login_user, logout_user
 from itsdangerous import URLSafeTimedSerializer
 from redis.exceptions import RedisError
 from sqlalchemy.exc import IntegrityError
+from werkzeug.security import check_password_hash
 from user_agents import parse as parse_user_agent
 import requests
 import stripe
@@ -163,8 +166,22 @@ def send_email(subject, text, to_email, category="email_verification", html=None
 
 
 app = Flask(__name__)
-# SECRET_KEY still signs email verify / password-reset links (itsdangerous).
-app.secret_key = os.getenv("SECRET_KEY", "granted-dev-secret")
+# SECRET_KEY signs the Flask session cookie and email verify / reset links.
+_secret_key = (os.getenv("SECRET_KEY") or "").strip()
+if not _secret_key:
+    raise RuntimeError("SECRET_KEY must be set")
+app.secret_key = _secret_key
+# Sliding inactivity window: a permanent cookie whose expiry refreshes each request.
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(
+    seconds=int(os.getenv("SESSION_IDLE_SECONDS") or "1800")
+)
+app.config["SESSION_REFRESH_EACH_REQUEST"] = True
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SECURE"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "login_page"
 app.config["MAIL_PASSWORD"] = _env_text("MAIL_PASSWORD")
 app.config["MAIL_DEFAULT_SENDER"] = _env_text(
     "MAIL_DEFAULT_SENDER",
@@ -285,7 +302,7 @@ def _optional_student_id(teacher_id, raw):
     try:
         student_id = int(raw)
     except (TypeError, ValueError) as exc:
-        raise ValueError("That student is not on your account.") from exc
+        raise ValueError("Choose a valid student.") from exc
     if not db.student_belongs_to_teacher(teacher_id, student_id):
         raise ValueError("That student is not on your account.")
     return student_id
@@ -297,7 +314,7 @@ def _optional_vocab_list_id(teacher_id, raw):
     try:
         vocab_list_id = int(raw)
     except (TypeError, ValueError) as exc:
-        raise ValueError("That vocab is not on your account.") from exc
+        raise ValueError("Choose a valid vocab list.") from exc
     if not db.vocab_list_belongs_to_teacher(teacher_id, vocab_list_id):
         raise ValueError("That vocab is not on your account.")
     return vocab_list_id
@@ -606,92 +623,135 @@ def _client_device():
     return device, browser, os_name
 
 
+class TeacherUser(UserMixin):
+    """Flask-Login wrapper around the existing Teachers row."""
+
+    def __init__(self, teacher):
+        self.teacher = teacher
+        self.id = str(teacher["teacher_id"])
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    try:
+        teacher_id = int(user_id)
+    except (TypeError, ValueError):
+        return None
+    teacher = db.find_teacher_by_id(teacher_id)
+    if teacher is None:
+        return None
+    return TeacherUser(teacher)
+
+
+@login_manager.unauthorized_handler
+def _unauthorized():
+    return _session_expired_response()
+
+
+MYSQL_ACTIVITY_SECONDS = 5 * 60
+
+
+def _session_idle_seconds():
+    return int(app.config["PERMANENT_SESSION_LIFETIME"].total_seconds())
+
+
+def _idle_session_key(mysql_session_id):
+    return f"session:{mysql_session_id}"
+
+
+def _write_idle_session(mysql_session_id, teacher_id):
+    """Start the server-side idle window. Cookie expiry remains the fallback."""
+    if not mysql_session_id:
+        return
+    try:
+        cache.get_redis().set(
+            _idle_session_key(mysql_session_id),
+            str(int(teacher_id)),
+            ex=_session_idle_seconds(),
+        )
+    except Exception:
+        app.logger.exception("Could not write Redis idle session %s", mysql_session_id)
+
+
+def _refresh_idle_session(mysql_session_id):
+    """Slide the Redis idle window. False means the key is gone and the session expired.
+
+    If Redis is unavailable, log and keep the cookie's existing expiry.
+    """
+    if not mysql_session_id:
+        return True
+    try:
+        refreshed = cache.get_redis().expire(
+            _idle_session_key(mysql_session_id),
+            _session_idle_seconds(),
+        )
+        return bool(refreshed)
+    except Exception:
+        app.logger.exception("Could not refresh Redis idle session %s", mysql_session_id)
+        return True
+
+
+def _delete_idle_session(mysql_session_id):
+    if not mysql_session_id:
+        return
+    try:
+        cache.get_redis().delete(_idle_session_key(mysql_session_id))
+    except Exception:
+        app.logger.exception("Could not delete Redis idle session %s", mysql_session_id)
+
+
 def _start_login_session(teacher):
-    """Create MySQL analytics row + Redis session; cookie set in after_request."""
+    """Create the MySQL analytics row and a permanent Flask-Login session."""
     mysql_session_id = str(uuid.uuid4())
     device, browser, os_name = _client_device()
     db.create_login_session(
         mysql_session_id, teacher["teacher_id"], device, browser, os_name, APP_VERSION
     )
-    token = cache.sessions.create_session(
-        teacher["teacher_id"],
-        mysql_session_id=mysql_session_id,
-        user_agent=request.headers.get("User-Agent") or "",
-        teacher_email=teacher.get("email") or "",
-        teacher_name=f"{teacher['first_name']} {teacher['last_name']}",
-    )
-    g.set_session_cookie = token
-    g.clear_session_cookie = False
-    # Fresh auth context for this request.
-    g._auth_loaded = True
-    g.auth_session = {
-        "teacher_id": str(teacher["teacher_id"]),
-        "mysql_session_id": mysql_session_id,
-        "teacher_email": teacher.get("email") or "",
-        "teacher_name": f"{teacher['first_name']} {teacher['last_name']}",
-    }
-    g.session_token = token
+    login_user(TeacherUser(teacher))
+    session.permanent = True
+    session["mysql_session_id"] = mysql_session_id
+    session["last_mysql_touch"] = int(time.time())
     g.teacher_id = int(teacher["teacher_id"])
-    return token
+    _write_idle_session(mysql_session_id, teacher["teacher_id"])
+    return mysql_session_id
 
 
 def _load_auth_session():
-    """Load Redis session once per request. Fail closed on Redis errors."""
-    if getattr(g, "_auth_loaded", False):
-        return getattr(g, "auth_session", None)
-    g._auth_loaded = True
-    g.auth_session = None
-    g.session_token = None
-    g.teacher_id = None
-    token = cache.sessions.token_from_request(request)
-    if not token:
+    """Read the signed cookie session and refresh the Redis idle timeout."""
+    if not current_user.is_authenticated:
+        return None
+    mysql_session_id = session.get("mysql_session_id")
+    if mysql_session_id and not _refresh_idle_session(mysql_session_id):
+        _end_idle_session()
         return None
     try:
-        data = cache.sessions.load_and_touch(token)
-    except RedisError:
-        app.logger.exception("Redis unavailable during session check; treating as logged out")
-        g.clear_session_cookie = True
-        return None
-    if not data:
-        g.clear_session_cookie = True
-        return None
-    g.auth_session = data
-    g.session_token = token
-    g.teacher_id = int(data["teacher_id"])
-    # Approximate activity in MySQL at most every 5 minutes.
-    if cache.sessions.should_touch_mysql(data):
+        last_touch = int(session.get("last_mysql_touch") or 0)
+    except (TypeError, ValueError):
+        last_touch = 0
+    if mysql_session_id and (int(time.time()) - last_touch) >= MYSQL_ACTIVITY_SECONDS:
         try:
-            db.touch_login_session(data.get("mysql_session_id"))
-            cache.sessions.mark_mysql_touched(token)
+            db.touch_login_session(mysql_session_id)
+            session["last_mysql_touch"] = int(time.time())
         except Exception:
-            app.logger.exception(
-                "Could not touch MySQL session %s", data.get("mysql_session_id")
-            )
-    return data
+            app.logger.exception("Could not touch MySQL session %s", mysql_session_id)
+    return {
+        "teacher_id": current_user.get_id(),
+        "mysql_session_id": mysql_session_id,
+    }
 
 
 def _clear_auth_session(*, end_mysql=True):
-    """End Redis (+ optional MySQL analytics) session and clear cookie."""
-    token = getattr(g, "session_token", None) or cache.sessions.token_from_request(request)
-    data = None
-    try:
-        data = cache.sessions.destroy_session(token)
-    except RedisError:
-        app.logger.exception("Redis destroy_session failed")
+    """Clear the signed session cookie and optionally end the MySQL analytics row."""
+    mysql_id = session.get("mysql_session_id")
+    _delete_idle_session(mysql_id)
+    logout_user()
+    session.clear()
     if end_mysql:
-        mysql_id = (data or {}).get("mysql_session_id") or (
-            (getattr(g, "auth_session", None) or {}).get("mysql_session_id")
-        )
         try:
             db.end_login_session(mysql_id)
         except Exception:
             app.logger.exception("Could not end MySQL session %s", mysql_id)
-    g.clear_session_cookie = True
-    g.set_session_cookie = None
-    g.auth_session = None
-    g.session_token = None
     g.teacher_id = None
-    g._auth_loaded = True
 
 
 def _current_teacher_id():
@@ -739,9 +799,21 @@ def _session_expired_response():
         "generate",
         "download_worksheet",
         "update_pdf",
+        "create_pdf",
     ):
         return jsonify({"error": "session_expired"}), 401
     return redirect("/login?expired=1")
+
+
+def _ownership_error(exc):
+    """Unowned objects look missing, so the response is 404 rather than 400."""
+    message = str(exc)
+    missing = (
+        "not on your account" in message
+        or "not available" in message
+        or "on your account" in message
+    )
+    return jsonify({"error": message}), 404 if missing else 400
 
 
 def _require_teacher_id():
@@ -759,11 +831,6 @@ def _require_teacher_id():
 
 @app.after_request
 def _apply_auth_cookies(response):
-    token = getattr(g, "set_session_cookie", None)
-    if token:
-        cache.sessions.attach_cookie(response, token)
-    if getattr(g, "clear_session_cookie", False):
-        cache.sessions.clear_cookie(response)
     pending = getattr(g, "set_pending_cookie", None)
     if pending:
         cache.sessions.attach_pending_cookie(response, pending)
@@ -797,6 +864,7 @@ ACCOUNT_ENDPOINTS = {
     "api_delete_vocab_list",
     "generate",
     "update_pdf",
+    "create_pdf",
     "download_worksheet",
     "view_worksheet",
     "worksheet_history",
@@ -842,6 +910,7 @@ def _enforce_verified_account():
             "generate",
             "download_worksheet",
             "update_pdf",
+            "create_pdf",
         ):
             return jsonify({
                 "error": "Confirm your email before using your account.",
@@ -866,6 +935,7 @@ def _enforce_verified_account():
         "generate",
         "download_worksheet",
         "update_pdf",
+        "create_pdf",
     ):
         return jsonify({
             "error": "Finish your survey on the Account page before continuing.",
@@ -889,6 +959,29 @@ def _password_problem(password, confirm):
     if not re.search(r"[A-Za-z]", password) or not re.search(r"\d", password) or not re.search(r"[^A-Za-z0-9]", password):
         return "Password needs a letter, a number, and a symbol."
     return None
+
+
+def _password_matches(teacher, password):
+    """Check a login password against the stored hash.
+
+    During the plaintext-to-hash transition, a matching leftover plaintext
+    value is accepted once, then replaced with a hash.
+    """
+    stored = teacher.get("password") or ""
+    try:
+        if check_password_hash(stored, password):
+            return True
+    except (ValueError, TypeError):
+        pass
+    if db.password_is_hashed(stored) or stored != password:
+        return False
+    try:
+        db.set_teacher_password(teacher["teacher_id"], password)
+    except Exception:
+        app.logger.exception(
+            "Could not upgrade password hash for teacher %s", teacher.get("teacher_id")
+        )
+    return True
 
 
 def _parse_grade(value, label):
@@ -953,11 +1046,13 @@ def index():
 
 
 @app.route("/worksheet")
+@login_required
 def worksheet():
     return render_template("index.html", active_page="worksheet")
 
 
 @app.route("/api/students")
+@login_required
 def api_students():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -994,7 +1089,7 @@ def login():
             error_message="unknown_email",
         )
         return jsonify({"error": "That email or password is not right."}), 401
-    if teacher["password"] != password:
+    if not _password_matches(teacher, password):
         events.log_event(
             events.LOGIN,
             teacher_id=teacher["teacher_id"],
@@ -1279,20 +1374,18 @@ def _email_bodies(greeting, intro, link, expires):
         f"{link}\n\n"
         f"{expires}\n"
     )
-    safe_link = (
-        link.replace("&", "&amp;")
-        .replace('"', "&quot;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-    )
-    html = (
-        f"<p>Hi {greeting},</p>"
-        f"<p>{intro}</p>"
+    safe_greeting = html.escape(str(greeting or ""), quote=True)
+    safe_intro = html.escape(str(intro or ""), quote=True)
+    safe_expires = html.escape(str(expires or ""), quote=True)
+    safe_link = html.escape(str(link or ""), quote=True)
+    html_body = (
+        f"<p>Hi {safe_greeting},</p>"
+        f"<p>{safe_intro}</p>"
         f'<p><a href="{safe_link}">Open this link</a></p>'
-        f"<p>{expires}</p>"
+        f"<p>{safe_expires}</p>"
         f"<p style=\"word-break:break-all;color:#6b7280;font-size:13px\">{safe_link}</p>"
     )
-    return text, html
+    return text, html_body
 
 
 def _issue_verification(teacher, host_url):
@@ -1407,14 +1500,7 @@ def reset_password():
     if problem:
         return jsonify({"error": problem}), 400
     db.set_teacher_password(teacher["teacher_id"], password)
-    try:
-        cache.sessions.destroy_all_sessions(teacher["teacher_id"])
-    except RedisError:
-        app.logger.exception(
-            "Redis revoke-all failed after password reset for teacher %s",
-            teacher["teacher_id"],
-        )
-    g.clear_session_cookie = True
+    _clear_auth_session()
     return jsonify({"ok": True})
 
 
@@ -1434,8 +1520,9 @@ def resend_verification():
 
 
 @app.route("/api/session/activity", methods=["POST"])
+@login_required
 def api_session_activity():
-    """Touch Redis idle TTL so an open page with real activity stays signed in."""
+    """Any authenticated request refreshes the signed cookie idle timeout."""
     if not _current_teacher_id():
         return jsonify({"error": "session_expired"}), 401
     return jsonify({"ok": True})
@@ -1465,6 +1552,7 @@ def _claim_warmup_slot(teacher_id) -> bool:
 
 
 @app.route("/api/warmup", methods=["POST"])
+@login_required
 def api_warmup():
     """Start a RunPod image worker early so the first real picture is faster.
 
@@ -1499,6 +1587,7 @@ def logout():
 
 
 @app.route("/account")
+@login_required
 def account():
     teacher_id = _current_teacher_id()
     if not teacher_id:
@@ -1522,6 +1611,7 @@ def account():
 
 
 @app.route("/api/account")
+@login_required
 def api_account():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -1574,6 +1664,7 @@ def api_account():
 
 
 @app.route("/api/account/surveys/<int:survey_id>", methods=["POST"])
+@login_required
 def api_submit_survey(survey_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -1591,7 +1682,7 @@ def api_submit_survey(survey_id):
     try:
         db.save_survey_answers(teacher_id, survey_id, answers)
     except ValueError as exc:
-        return jsonify({"error": str(exc)}), 400
+        return _ownership_error(exc)
     except Exception:
         app.logger.exception(
             "Could not save survey %s for teacher %s", survey_id, teacher_id
@@ -1607,6 +1698,7 @@ def api_submit_survey(survey_id):
 
 
 @app.route("/api/account", methods=["POST"])
+@login_required
 def api_update_account():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -1627,6 +1719,7 @@ def api_update_account():
 
 
 @app.route("/api/account/pilot-code", methods=["POST"])
+@login_required
 def api_redeem_pilot():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -1672,6 +1765,7 @@ def api_redeem_pilot():
 
 
 @app.route("/billing/create-checkout-session", methods=["POST"])
+@login_required
 def billing_create_checkout_session():
     teacher = _verified_teacher()
     if teacher is None:
@@ -1692,6 +1786,7 @@ def billing_create_checkout_session():
 
 
 @app.route("/billing/create-portal-session", methods=["POST"])
+@login_required
 def billing_create_portal_session():
     """Open Stripe Billing Portal so a paid subscriber can cancel / downgrade."""
     teacher_id, error = _require_teacher_id()
@@ -1883,6 +1978,7 @@ def _class_page(teacher_id, class_id, student=None, is_new=False):
 
 
 @app.route("/setup")
+@login_required
 def setup():
     if not _current_teacher_id():
         return redirect("/login")
@@ -1897,6 +1993,7 @@ def setup():
 
 
 @app.route("/api/classes")
+@login_required
 def api_classes():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -1905,6 +2002,7 @@ def api_classes():
 
 
 @app.route("/api/classes", methods=["POST"])
+@login_required
 def api_create_class():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -1946,6 +2044,7 @@ def api_create_class():
 
 
 @app.route("/api/classes/<int:class_id>", methods=["PATCH"])
+@login_required
 def api_update_class(class_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -1968,7 +2067,7 @@ def api_update_class(class_id):
     try:
         classroom = db.update_class_name(teacher_id, class_id, name)
     except ValueError as exc:
-        return jsonify({"error": str(exc)}), 400
+        return _ownership_error(exc)
     except Exception:
         app.logger.exception("Could not rename class %s for teacher %s", class_id, teacher_id)
         events.log_event(
@@ -1993,6 +2092,7 @@ def api_update_class(class_id):
 
 
 @app.route("/api/classes/<int:class_id>", methods=["DELETE"])
+@login_required
 def api_delete_class(class_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2000,47 +2100,53 @@ def api_delete_class(class_id):
     try:
         db.delete_class(teacher_id, class_id)
     except ValueError as exc:
-        return jsonify({"error": str(exc)}), 400
+        return _ownership_error(exc)
     return jsonify({"ok": True})
 
 
 @app.route("/classes/<int:class_id>")
+@login_required
 def class_roster(class_id):
     teacher = _verified_teacher()
     if teacher is None:
         return redirect("/login")
     page = _class_page(teacher["teacher_id"], class_id)
     if page is None:
-        return redirect("/account")
+        abort(404)
     return page
 
 
 @app.route("/classes/<int:class_id>/students/new")
+@login_required
 def new_student(class_id):
     teacher = _verified_teacher()
     if teacher is None:
         return redirect("/login")
     page = _class_page(teacher["teacher_id"], class_id, is_new=True)
     if page is None:
-        return redirect("/account")
+        abort(404)
     return page
 
 
 @app.route("/classes/<int:class_id>/students/<int:student_id>")
+@login_required
 def student_profile(class_id, student_id):
     teacher = _verified_teacher()
     if teacher is None:
         return redirect("/login")
     student = db.find_student_for_teacher(teacher["teacher_id"], student_id)
-    if student is None or int(student["class_id"]) != class_id:
+    if student is None:
+        abort(404)
+    if int(student["class_id"]) != class_id:
         return redirect(f"/classes/{class_id}")
     page = _class_page(teacher["teacher_id"], class_id, student=student)
     if page is None:
-        return redirect("/account")
+        abort(404)
     return page
 
 
 @app.route("/api/classes/<int:class_id>/students")
+@login_required
 def api_class_students(class_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2055,6 +2161,7 @@ def api_class_students(class_id):
 
 
 @app.route("/api/students", methods=["POST"])
+@login_required
 def api_create_student():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2083,15 +2190,15 @@ def api_create_student():
             notes=notes,
         )
     except ValueError as exc:
-        missing = "not on your account" in str(exc)
+        response, status = _ownership_error(exc)
         events.log_event(
             events.STUDENT_CREATED,
             teacher_id=teacher_id,
             success=False,
-            status_code=404 if missing else 400,
-            error_message="not_found" if missing else "invalid_student",
+            status_code=status,
+            error_message="not_found" if status == 404 else "invalid_student",
         )
-        return jsonify({"error": str(exc)}), 404 if missing else 400
+        return response, status
     except Exception:
         app.logger.exception("Could not create student for teacher %s", teacher_id)
         events.log_event(
@@ -2114,6 +2221,7 @@ def api_create_student():
 
 
 @app.route("/api/students/<int:student_id>", methods=["POST"])
+@login_required
 def api_update_student(student_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2131,11 +2239,12 @@ def api_update_student(student_id):
             notes=notes,
         )
     except ValueError as exc:
-        return jsonify({"error": str(exc)}), 400
+        return _ownership_error(exc)
     return jsonify({"ok": True, "student": student})
 
 
 @app.route("/api/students/<int:student_id>", methods=["DELETE"])
+@login_required
 def api_delete_student(student_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2143,11 +2252,12 @@ def api_delete_student(student_id):
     try:
         db.delete_student(teacher_id, student_id)
     except ValueError as exc:
-        return jsonify({"error": str(exc)}), 400
+        return _ownership_error(exc)
     return jsonify({"ok": True})
 
 
 @app.route("/api/vocab-lists", methods=["POST"])
+@login_required
 def api_create_vocab_list():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2190,15 +2300,15 @@ def api_create_vocab_list():
             teacher_id, student_id, list_name, description, words
         )
     except ValueError as exc:
-        missing = "not on your account" in str(exc)
+        response, status = _ownership_error(exc)
         events.log_event(
             events.VOCAB_LIST_CREATED,
             teacher_id=teacher_id,
             success=False,
-            status_code=404 if missing else 400,
-            error_message="not_found" if missing else "invalid_vocab",
+            status_code=status,
+            error_message="not_found" if status == 404 else "invalid_vocab",
         )
-        return jsonify({"error": str(exc)}), 404 if missing else 400
+        return response, status
     except Exception:
         app.logger.exception("Could not create vocab list for teacher %s", teacher_id)
         events.log_event(
@@ -2221,6 +2331,7 @@ def api_create_vocab_list():
 
 
 @app.route("/api/vocab-lists/<int:vocab_list_id>/words", methods=["POST"])
+@login_required
 def api_add_vocab_words(vocab_list_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2241,17 +2352,17 @@ def api_add_vocab_words(vocab_list_id):
     try:
         added = db.add_words_to_list(teacher_id, vocab_list_id, words)
     except ValueError as exc:
-        missing = "not on your account" in str(exc)
+        response, status = _ownership_error(exc)
         events.log_event(
             events.VOCAB_LIST_UPDATED,
             teacher_id=teacher_id,
             entity="vocabList",
             entity_id=vocab_list_id,
             success=False,
-            status_code=404 if missing else 400,
-            error_message="not_found" if missing else "invalid_vocab",
+            status_code=status,
+            error_message="not_found" if status == 404 else "invalid_vocab",
         )
-        return jsonify({"error": str(exc)}), 404 if missing else 400
+        return response, status
     events.log_event(
         events.VOCAB_LIST_UPDATED,
         teacher_id=teacher_id,
@@ -2264,6 +2375,7 @@ def api_add_vocab_words(vocab_list_id):
 
 
 @app.route("/api/vocab-lists/<int:vocab_list_id>", methods=["PUT"])
+@login_required
 def api_update_vocab_list(vocab_list_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2290,17 +2402,17 @@ def api_update_vocab_list(vocab_list_id):
             teacher_id, vocab_list_id, list_name, description, words
         )
     except ValueError as exc:
-        missing = "not on your account" in str(exc)
+        response, status = _ownership_error(exc)
         events.log_event(
             events.VOCAB_LIST_UPDATED,
             teacher_id=teacher_id,
             entity="vocabList",
             entity_id=vocab_list_id,
             success=False,
-            status_code=404 if missing else 400,
-            error_message="not_found" if missing else "invalid_vocab",
+            status_code=status,
+            error_message="not_found" if status == 404 else "invalid_vocab",
         )
-        return jsonify({"error": str(exc)}), 404 if missing else 400
+        return response, status
     events.log_event(
         events.VOCAB_LIST_UPDATED,
         teacher_id=teacher_id,
@@ -2313,6 +2425,7 @@ def api_update_vocab_list(vocab_list_id):
 
 
 @app.route("/api/vocab-lists/<int:vocab_list_id>", methods=["DELETE"])
+@login_required
 def api_delete_vocab_list(vocab_list_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2320,17 +2433,17 @@ def api_delete_vocab_list(vocab_list_id):
     try:
         db.delete_vocab_list(teacher_id, vocab_list_id)
     except ValueError as exc:
-        missing = "not on your account" in str(exc)
+        response, status = _ownership_error(exc)
         events.log_event(
             events.VOCAB_LIST_DELETED,
             teacher_id=teacher_id,
             entity="vocabList",
             entity_id=vocab_list_id,
             success=False,
-            status_code=404 if missing else 400,
-            error_message="not_found" if missing else "invalid_vocab",
+            status_code=status,
+            error_message="not_found" if status == 404 else "invalid_vocab",
         )
-        return jsonify({"error": str(exc)}), 404 if missing else 400
+        return response, status
     except Exception:
         app.logger.exception("Could not delete vocab list %s", vocab_list_id)
         events.log_event(
@@ -2498,7 +2611,7 @@ def modulate_worksheet():
         try:
             student_id = _optional_student_id(teacher["teacher_id"], body.get("student_id"))
         except ValueError as exc:
-            return jsonify({"error": str(exc)}), 400
+            return _ownership_error(exc)
 
     try:
         result = llm_pipeline.modulate_worksheet(
@@ -2670,6 +2783,7 @@ def _log_update_failure(teacher_id, status_code, error_message):
 
 
 @app.route("/generate", methods=["POST"])
+@login_required
 def generate():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -2728,9 +2842,9 @@ def generate():
         student_id = _optional_student_id(teacher_id, body.get("student_id"))
         vocab_list_id = _optional_vocab_list_id(teacher_id, body.get("vocab_list_id"))
     except ValueError as exc:
-        missing = "not on your account" in str(exc)
-        _log_generation_failure(teacher_id, 404 if missing else 400, "not_found" if missing else "invalid_request")
-        return jsonify({"error": str(exc)}), 404 if missing else 400
+        response, status = _ownership_error(exc)
+        _log_generation_failure(teacher_id, status, "not_found" if status == 404 else "invalid_request")
+        return response, status
 
     include_image = body.get("include_image")
     if include_image is None:
@@ -2879,7 +2993,11 @@ def generate():
 
 
 @app.route("/create-pdf", methods=["POST"])
+@login_required
 def create_pdf():
+    _teacher_id, error = _require_teacher_id()
+    if error:
+        return error
     body = request.get_json() or {}
 
     try:
@@ -2972,6 +3090,7 @@ def _restash_edited_generation(body, pdf_bytes, source, audit=None):
 
 
 @app.route("/update-pdf", methods=["POST"])
+@login_required
 def update_pdf():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -3069,6 +3188,7 @@ def _log_download(teacher_id, *, success, status_code, error_message=None, versi
 
 
 @app.route("/worksheets/download/<generation_id>", methods=["POST"])
+@login_required
 def download_worksheet(generation_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -3115,6 +3235,7 @@ def download_worksheet(generation_id):
 
 
 @app.route("/worksheets/<int:sheet_id>/view")
+@login_required
 def view_worksheet(sheet_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -3125,7 +3246,7 @@ def view_worksheet(sheet_id):
         try:
             version_id = int(raw_version)
         except ValueError:
-            return jsonify({"error": "Worksheet not found."}), 404
+            return jsonify({"error": "Choose a valid version."}), 400
     sheet = db.find_worksheet(teacher_id, sheet_id, version_id=version_id)
     if sheet is None:
         return jsonify({"error": "Worksheet not found."}), 404
@@ -3146,6 +3267,7 @@ def view_worksheet(sheet_id):
 
 
 @app.route("/worksheets/history")
+@login_required
 def worksheet_history():
     teacher_id, error = _require_teacher_id()
     if error:
@@ -3175,6 +3297,7 @@ def worksheet_history():
 
 
 @app.route("/api/worksheets/<int:sheet_id>/feedback", methods=["POST"])
+@login_required
 def api_worksheet_feedback(sheet_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -3208,7 +3331,7 @@ def api_worksheet_feedback(sheet_id):
         try:
             version_id = int(version_id)
         except (TypeError, ValueError):
-            return jsonify({"error": "Worksheet not found."}), 404
+            return jsonify({"error": "Choose a valid version."}), 400
     else:
         version = db.latest_downloaded_version(teacher_id, sheet_id)
         if version is None:
@@ -3323,6 +3446,7 @@ def inject_nav():
 
 
 @app.route("/api/admin/events")
+@login_required
 def api_admin_events():
     """Admin Events list including durationMs / memPeakKb (non-prod useful)."""
     teacher_id, error = _require_teacher_id()
@@ -3346,6 +3470,7 @@ def api_admin_events():
 
 
 @app.route("/api/admin/versions/<int:version_id>/perf")
+@login_required
 def api_admin_version_perf(version_id):
     teacher_id, error = _require_teacher_id()
     if error:
@@ -3361,6 +3486,7 @@ def api_admin_version_perf(version_id):
 
 
 @app.route("/api/admin/perf/charts")
+@login_required
 def api_admin_perf_charts():
     teacher_id, error = _require_teacher_id()
     if error:

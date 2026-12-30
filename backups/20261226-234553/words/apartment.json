@@ -1,0 +1,29 @@
+{
+  "id": "apartment",
+  "word": "apartment",
+  "WordGrade": 5,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "apartment.n.01",
+      "POS": "n",
+      "Definition": "a suite of rooms usually on one floor of an apartment house",
+      "Synonyms": {
+        "4": [
+          "flat"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 18,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlFAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlFAQAAAAAAAA==/",
+  "_etag": "\"1c00737f-0000-0800-0000-6b308bdf0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343647
+}

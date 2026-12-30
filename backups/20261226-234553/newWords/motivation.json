@@ -1,0 +1,23 @@
+{
+  "id": "motivation",
+  "lemma": "motivation",
+  "content": "motivation",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:35:36.219371+00:00",
+  "last_seen": "2026-12-27T05:36:01.130288+00:00",
+  "examples": [
+    "Analysts nonetheless remained skeptical about the underlying motivation behind this unprecedented contractual concession."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9gAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9gAQAAAAAAAA==/",
+  "_etag": "\"450033ed-0000-0800-0000-6b30a3c10000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349761
+}

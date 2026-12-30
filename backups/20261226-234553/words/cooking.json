@@ -1,0 +1,32 @@
+{
+  "id": "cooking",
+  "word": "cooking",
+  "WordGrade": 6,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "cooking.n.01",
+      "POS": "n",
+      "Definition": "the act of preparing something (as food) by the application of heat",
+      "Synonyms": {
+        "7": [
+          "preparation"
+        ],
+        "12": [
+          "cookery"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 7,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqliAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqliAAAAAAAAAA==/",
+  "_etag": "\"010008e0-0000-0800-0000-6b274e390000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797738041
+}

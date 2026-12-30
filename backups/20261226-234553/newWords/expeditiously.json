@@ -1,0 +1,23 @@
+{
+  "id": "expeditiously",
+  "lemma": "expeditiously",
+  "content": "expeditiously",
+  "pos": [
+    "ADV"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:14.587268+00:00",
+  "last_seen": "2026-12-27T05:17:52.407247+00:00",
+  "examples": [
+    "The revised agreement establishes an elaborate framework for adjudicating subsequent commercial disputes expeditiously."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-vAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-vAAAAAAAAAA==/",
+  "_etag": "\"450012e2-0000-0800-0000-6b309f800000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348672
+}

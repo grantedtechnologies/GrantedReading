@@ -1,0 +1,25 @@
+{
+  "id": "timeline",
+  "word": "timeline",
+  "WordGrade": 9,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "timeline.n.01",
+      "POS": "n",
+      "Definition": "a sequence of related events arranged in chronological order and displayed along a line (usually drawn left to right or top to bottom)",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmpAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmpAQAAAAAAAA==/",
+  "_etag": "\"1c002680-0000-0800-0000-6b308c0d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343693
+}

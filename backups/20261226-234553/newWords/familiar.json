@@ -1,0 +1,23 @@
+{
+  "id": "familiar",
+  "lemma": "familiar",
+  "content": "familiar",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:17.457617+00:00",
+  "last_seen": "2026-12-27T05:17:54.005577+00:00",
+  "examples": [
+    "The process of preparing a dish that has been cooked for decades can feel both familiar and new, like stepping into a time capsule of flavors and emotions."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8CAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8CAQAAAAAAAA==/",
+  "_etag": "\"45002fe2-0000-0800-0000-6b309f820000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348674
+}

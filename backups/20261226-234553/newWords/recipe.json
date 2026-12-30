@@ -1,0 +1,23 @@
+{
+  "id": "recipe",
+  "lemma": "recipe",
+  "content": "recipe",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:59.496391+00:00",
+  "last_seen": "2026-12-27T05:17:53.445004+00:00",
+  "examples": [
+    "Learning to cook a family recipe is more than just following steps—it's about connecting with heritage, tradition, and personal history."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+IAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+IAAAAAAAAAA==/",
+  "_etag": "\"450023e2-0000-0800-0000-6b309f810000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348673
+}

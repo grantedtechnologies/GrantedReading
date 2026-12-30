@@ -1,0 +1,69 @@
+{
+  "id": "library",
+  "word": "library",
+  "WordGrade": 3,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "library.n.01",
+      "POS": "n",
+      "Definition": "a room where books are kept",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 4,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "library.n.02",
+      "POS": "n",
+      "Definition": "a collection of literary documents or records kept for reference or borrowing",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "library.n.03",
+      "POS": "n",
+      "Definition": "a depository built to contain books and other materials for reading and study",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 3,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "library.n.04",
+      "POS": "n",
+      "Definition": "(computing) a collection of standard programs and subroutines that are stored and available for immediate use",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "library.n.05",
+      "POS": "n",
+      "Definition": "a building that houses a collection of books and other materials",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmHAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmHAAAAAAAAAA==/",
+  "_etag": "\"01002de0-0000-0800-0000-6b27590b0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797740811
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ponder",
+  "word": "ponder",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "chew_over.v.01",
+      "POS": "v",
+      "Definition": "reflect deeply on a subject",
+      "Synonyms": {
+        "7": [
+          "reflect"
+        ],
+        "12": [
+          "meditate",
+          "contemplate",
+          "muse",
+          "mull",
+          "speculate"
+        ]
+      },
+      "NeighborSynonyms": {
+        "0": [
+          "think"
+        ]
+      },
+      "NumSentences": 20,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlUAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlUAQAAAAAAAA==/",
+  "_etag": "\"1300a6f6-0000-0800-0000-6b2c60ac0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798070444
+}

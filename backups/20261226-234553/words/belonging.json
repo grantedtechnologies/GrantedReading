@@ -1,0 +1,25 @@
+{
+  "id": "belonging",
+  "word": "belonging",
+  "WordGrade": 7,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "belonging.n.01",
+      "POS": "n",
+      "Definition": "happiness felt in a secure relationship",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkCAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkCAQAAAAAAAA==/",
+  "_etag": "\"0200d6b4-0000-0800-0000-6b28232a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797792554
+}

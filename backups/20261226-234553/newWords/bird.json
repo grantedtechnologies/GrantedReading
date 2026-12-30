@@ -1,0 +1,23 @@
+{
+  "id": "bird",
+  "lemma": "bird",
+  "content": "bird",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:28.899310+00:00",
+  "last_seen": "2026-12-24T00:48:47.699363+00:00",
+  "examples": [
+    "The class began the hike at dawn and observed birds along the quiet creek."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8JAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8JAAAAAAAAAA==/",
+  "_etag": "\"4000a0db-0000-0800-0000-6b2c6bef0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798073327
+}

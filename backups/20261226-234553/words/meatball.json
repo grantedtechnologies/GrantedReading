@@ -1,0 +1,25 @@
+{
+  "id": "meatball",
+  "word": "meatball",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "meatball.n.01",
+      "POS": "n",
+      "Definition": "ground meat formed into a ball and fried or simmered in broth",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlyAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlyAAAAAAAAAA==/",
+  "_etag": "\"010018e0-0000-0800-0000-6b274e3d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797738045
+}

@@ -1,0 +1,23 @@
+{
+  "id": "corporate",
+  "lemma": "corporate",
+  "content": "corporate",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:42.845407+00:00",
+  "last_seen": "2026-12-27T05:03:42.845407+00:00",
+  "examples": [
+    "Prevailing commercial imperatives increasingly dictate the fundamental architecture of contemporary corporate arrangements."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9aAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9aAQAAAAAAAA==/",
+  "_etag": "\"45000ce1-0000-0800-0000-6b309c2f0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347823
+}

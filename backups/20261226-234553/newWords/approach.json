@@ -1,0 +1,23 @@
+{
+  "id": "approach",
+  "lemma": "approach",
+  "content": "approach",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:18.453054+00:00",
+  "last_seen": "2026-12-27T05:17:54.145752+00:00",
+  "examples": [
+    "You’ll need to stay observant and responsive, adjusting your approach as needed."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8JAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8JAQAAAAAAAA==/",
+  "_etag": "\"45002de2-0000-0800-0000-6b309f820000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348674
+}

@@ -1,0 +1,24 @@
+{
+  "id": "softly",
+  "lemma": "softly",
+  "content": "softly",
+  "pos": [
+    "ADV"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:55:35.607419+00:00",
+  "last_seen": "2026-12-27T03:55:39.823006+00:00",
+  "examples": [
+    "“You’ll be great,” she said softly.",
+    "“I’m sorry I knocked over the washing,” Mia said softly."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9pAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9pAAAAAAAAAA==/",
+  "_etag": "\"450066d3-0000-0800-0000-6b308c3b0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343739
+}

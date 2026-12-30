@@ -1,0 +1,38 @@
+{
+  "id": "spotted",
+  "word": "spotted",
+  "WordGrade": 3,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "patched.s.02",
+      "POS": "s",
+      "Definition": "having spots or patches (small areas of contrasting color or texture)",
+      "Synonyms": {
+        "8": [
+          "patched"
+        ],
+        "12": [
+          "spotty"
+        ]
+      },
+      "NeighborSynonyms": {
+        "6": [
+          "patterned"
+        ]
+      },
+      "NumSentences": 11,
+      "CanSwap": true,
+      "PhraseSynonyms": {},
+      "PhraseStatus": "built",
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmjAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmjAQAAAAAAAA==/",
+  "_etag": "\"1c001b80-0000-0800-0000-6b308c090000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343689
+}

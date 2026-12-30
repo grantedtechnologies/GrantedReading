@@ -5,6 +5,7 @@ from urllib.parse import quote_plus
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import IntegrityError
+from werkzeug.security import generate_password_hash
 
 load_dotenv()
 
@@ -45,6 +46,23 @@ def _database_url():
 
 engine = create_engine(_database_url(), pool_pre_ping=True)
 
+# Werkzeug hashes start with the method name and a $ salt separator.
+_HASH_METHODS = ("scrypt", "pbkdf2", "argon2")
+
+
+def hash_password(password):
+    """Hash a plaintext password for storage. Never store the raw value."""
+    return generate_password_hash(password)
+
+
+def password_is_hashed(stored):
+    """True when the stored value is already a Werkzeug password hash."""
+    value = "" if stored is None else str(stored)
+    if "$" not in value:
+        return False
+    method = value.split("$", 1)[0].split(":", 1)[0]
+    return method in _HASH_METHODS
+
 
 def find_teacher_by_email(email):
     with engine.connect() as conn:
@@ -81,7 +99,7 @@ def create_teacher(first_name, last_name, email, password, school, district, cou
                     "first_name": first_name,
                     "last_name": last_name,
                     "email": email,
-                    "password": password,
+                    "password": hash_password(password),
                     "country": country,
                     "state": state,
                     "city": city,
@@ -122,7 +140,7 @@ def refresh_unverified_teacher(teacher_id, first_name, last_name, password, scho
                 "teacher_id": teacher_id,
                 "first_name": first_name,
                 "last_name": last_name,
-                "password": password,
+                "password": hash_password(password),
                 "country": country,
                 "state": state,
                 "city": city,
@@ -135,7 +153,6 @@ def refresh_unverified_teacher(teacher_id, first_name, last_name, password, scho
     teacher = find_teacher_by_id(teacher_id)
     if teacher is None:
         raise ValueError("That email is already in use.")
-    teacher["password"] = password
     return teacher
 
 
@@ -143,7 +160,7 @@ def set_teacher_password(teacher_id, password):
     with engine.begin() as conn:
         conn.execute(
             text("UPDATE Teachers SET password = :password WHERE teacherid = :teacher_id"),
-            {"teacher_id": teacher_id, "password": password},
+            {"teacher_id": teacher_id, "password": hash_password(password)},
         )
 
 
@@ -1180,6 +1197,8 @@ def update_worksheet_feedback(teacher_id, sheet_id, feedback, rating, version_id
         if latest is None:
             return None
         version_id = latest["versionid"]
+    elif find_version_for_teacher(teacher_id, version_id=version_id, sheet_id=sheet_id) is None:
+        return None
     return update_version_feedback(teacher_id, version_id, feedback, rating)
 
 
@@ -1301,7 +1320,7 @@ def create_teacher_with_pilot(first_name, last_name, email, password, school, di
                     "first_name": first_name,
                     "last_name": last_name,
                     "email": email,
-                    "password": password,
+                    "password": hash_password(password),
                     "country": country,
                     "state": state,
                     "city": city,
@@ -1355,7 +1374,7 @@ def refresh_unverified_teacher_with_pilot(teacher_id, first_name, last_name, pas
                 "teacher_id": int(teacher_id),
                 "first_name": first_name,
                 "last_name": last_name,
-                "password": password,
+                "password": hash_password(password),
                 "country": country,
                 "state": state,
                 "city": city,
@@ -1383,7 +1402,6 @@ def refresh_unverified_teacher_with_pilot(teacher_id, first_name, last_name, pas
     teacher = find_teacher_by_id(teacher_id)
     if teacher is None:
         raise ValueError("That email is already in use.")
-    teacher["password"] = password
     return teacher
 
 

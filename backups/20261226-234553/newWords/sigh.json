@@ -1,0 +1,23 @@
+{
+  "id": "sigh",
+  "lemma": "sigh",
+  "content": "sigh",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:34.569171+00:00",
+  "last_seen": "2026-12-27T03:33:34.569171+00:00",
+  "examples": [
+    "“Well, so much for the great outdoors,” Mom sighed, looking out at the gray sky."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s86AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s86AAAAAAAAAA==/",
+  "_etag": "\"4500a6cc-0000-0800-0000-6b30870e0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342414
+}

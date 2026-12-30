@@ -1,0 +1,23 @@
+{
+  "id": "reminder",
+  "lemma": "reminder",
+  "content": "reminder",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:09.272197+00:00",
+  "last_seen": "2026-12-27T05:17:47.092888+00:00",
+  "examples": [
+    "The moment felt like a turning point, a reminder that even in the most unexpected places, help can find you."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-LAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-LAAAAAAAAAA==/",
+  "_etag": "\"4500cfe1-0000-0800-0000-6b309f7b0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348667
+}

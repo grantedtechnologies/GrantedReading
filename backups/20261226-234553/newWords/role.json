@@ -1,0 +1,23 @@
+{
+  "id": "role",
+  "lemma": "role",
+  "content": "role",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 5,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:04.162092+00:00",
+  "last_seen": "2026-12-27T05:35:45.126149+00:00",
+  "examples": [
+    "When you step into the role of a temporary caregiver, you're not just looking after an animal—you're becoming part of their daily routine."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+pAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+pAAAAAAAAAA==/",
+  "_etag": "\"45000fed-0000-0800-0000-6b30a3b10000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349745
+}

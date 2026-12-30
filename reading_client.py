@@ -6,7 +6,7 @@ and word-frequency table live only in gector; this module calls its
 /score, /band, /vocab, /lexile_to_grade and /sentences endpoints.
 
 .env (same names as adjust_client.py):
-  gector-endpoint     gector base URL (ADJUST_SERVICE_URL also works)
+  gector_endpoint     gector base URL (ADJUST_SERVICE_URL also works)
   ADJUST_API_KEY      shared secret, if the service requires one
   READING_TIMEOUT_S   optional per-call timeout in seconds (default 30)
 
@@ -72,7 +72,7 @@ def _post(path: str, payload: dict) -> dict:
     url = adjust_client._base_url()
     if not url:
         raise ReadingLevelError(
-            "gector-endpoint is not set, so reading-level scoring is unavailable",
+            "gector_endpoint is not set, so reading-level scoring is unavailable",
             reason="scoring_unavailable",
         )
     try:

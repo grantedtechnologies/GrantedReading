@@ -2054,36 +2054,39 @@
     let activeIndex = -1;
     let visible = [];
 
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function matches(option, query) {
       const hay = `${option.value} ${option.examples}`.toLowerCase();
       return hay.includes(query);
     }
 
-    function render(query) {
+  function render(query) {
       const q = (query || "").trim().toLowerCase();
       visible = q ? PHONICS_OPTIONS.filter(opt => matches(opt, q)) : PHONICS_OPTIONS.slice();
       activeIndex = visible.length ? 0 : -1;
+      list.replaceChildren();
       if (!visible.length) {
         const typed = (query || "").trim();
-        list.innerHTML = typed
-          ? `<li class="combo-empty">Use “${escapeHtml(typed)}”</li>`
-          : `<li class="combo-empty">No matching patterns</li>`;
+        const empty = document.createElement("li");
+        empty.className = "combo-empty";
+        empty.textContent = typed ? `Use “${typed}”` : "No matching patterns";
+        list.appendChild(empty);
         return;
       }
-      list.innerHTML = visible.map((opt, i) => (
-        `<li class="combo-option${i === activeIndex ? " active" : ""}" role="option" data-value="${escapeHtml(opt.value)}">` +
-        `<span class="combo-option-value">${escapeHtml(opt.value)}</span>` +
-        `<span class="combo-option-examples">${escapeHtml(opt.examples)}</span>` +
-        `</li>`
-      )).join("");
+      visible.forEach((opt, i) => {
+        const item = document.createElement("li");
+        item.className = "combo-option" + (i === activeIndex ? " active" : "");
+        item.setAttribute("role", "option");
+        item.dataset.value = opt.value;
+        const value = document.createElement("span");
+        value.className = "combo-option-value";
+        value.textContent = opt.value;
+        const examples = document.createElement("span");
+        examples.className = "combo-option-examples";
+        examples.textContent = opt.examples;
+        item.appendChild(value);
+        item.appendChild(examples);
+        list.appendChild(item);
+      });
     }
 
     function openList() {
@@ -2744,14 +2747,6 @@
     renderPerfAudit(data.perf_audit);
   }
 
-  function _escHtml(value) {
-    return String(value ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function _fmtLatency(ms) {
     if (ms == null || ms === undefined) return "—";
     const n = Number(ms);
@@ -2776,56 +2771,73 @@
     return `${pct.toFixed(1)}% missed`;
   }
 
-  function _tagList(items, cls) {
+  function _perfEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = String(text);
+    return el;
+  }
+
+  function _tagList(parent, items, cls) {
     if (!items || !items.length) {
-      return `<span class="perf-tag ${cls || "muted"}">(none)</span>`;
+      parent.appendChild(_perfEl("span", `perf-tag ${cls || "muted"}`, "(none)"));
+      return;
     }
-    return items.map((t) => `<span class="perf-tag ${cls || ""}">${_escHtml(t)}</span>`).join("");
+    items.forEach((item) => {
+      parent.appendChild(_perfEl("span", `perf-tag ${cls || ""}`.trim(), item));
+    });
   }
 
   function _coverageCard(title, rate, expected, missedFirst, missedAfter, emptyLabel) {
+    const card = _perfEl("div", "perf-coverage");
+    card.appendChild(_perfEl("div", "perf-coverage-name", title));
     const requested = (expected || []).length > 0;
     if (!requested) {
-      return `
-        <div class="perf-coverage">
-          <div class="perf-coverage-name">${_escHtml(title)}</div>
-          <div class="perf-coverage-rate">Not requested</div>
-          <div class="perf-coverage-meta">${_escHtml(emptyLabel)}</div>
-        </div>`;
+      card.appendChild(_perfEl("div", "perf-coverage-rate", "Not requested"));
+      card.appendChild(_perfEl("div", "perf-coverage-meta", emptyLabel));
+      return card;
     }
+    card.appendChild(_perfEl("div", "perf-coverage-rate", _fmtRate(rate)));
+    card.appendChild(_perfEl("div", "perf-coverage-meta", `${expected.length} requested`));
     const missed = missedFirst || [];
     const after = missedAfter;
-    let tags;
     if (missed.length) {
-      tags = `
-        <div class="perf-coverage-meta">Missing in first draft</div>
-        <div class="perf-tags">${_tagList(missed, "miss")}</div>`;
+      card.appendChild(_perfEl("div", "perf-coverage-meta", "Missing in first draft"));
+      const firstTags = _perfEl("div", "perf-tags");
+      _tagList(firstTags, missed, "miss");
+      card.appendChild(firstTags);
       if (after && after.length === 0) {
-        tags += `<div class="perf-tags"><span class="perf-tag ok">All recovered after rewrite</span></div>`;
+        const recovered = _perfEl("div", "perf-tags");
+        recovered.appendChild(_perfEl("span", "perf-tag ok", "All recovered after rewrite"));
+        card.appendChild(recovered);
       } else if (after && after.length) {
-        tags += `
-          <div class="perf-coverage-meta">Still missing after rewrite</div>
-          <div class="perf-tags">${_tagList(after, "miss")}</div>`;
+        card.appendChild(_perfEl("div", "perf-coverage-meta", "Still missing after rewrite"));
+        const afterTags = _perfEl("div", "perf-tags");
+        _tagList(afterTags, after, "miss");
+        card.appendChild(afterTags);
       }
     } else {
-      tags = `<div class="perf-tags"><span class="perf-tag ok">Nothing missing</span></div>`;
+      const okTags = _perfEl("div", "perf-tags");
+      okTags.appendChild(_perfEl("span", "perf-tag ok", "Nothing missing"));
+      card.appendChild(okTags);
     }
-    return `
-      <div class="perf-coverage">
-        <div class="perf-coverage-name">${_escHtml(title)}</div>
-        <div class="perf-coverage-rate">${_escHtml(_fmtRate(rate))}</div>
-        <div class="perf-coverage-meta">${expected.length} requested</div>
-        ${tags}
-      </div>`;
+    return card;
+  }
+
+  function _perfChip(label, value, extraClass) {
+    const chip = _perfEl("span", extraClass ? `perf-chip ${extraClass}` : "perf-chip");
+    chip.appendChild(document.createTextNode(`${label} `));
+    chip.appendChild(_perfEl("strong", "", value));
+    return chip;
   }
 
   function renderPerfAudit(audit) {
     const panel = document.getElementById("perf-audit");
     const body = document.getElementById("perf-audit-body");
     if (!panel || !body) return;
+    body.replaceChildren();
     if (!audit) {
       panel.hidden = true;
-      body.innerHTML = "";
       return;
     }
 
@@ -2839,16 +2851,17 @@
       pdf: "PDF build",
     };
     const stageOrder = ["initial", "rewrite", "scoring", "questions", "image", "pdf"];
-    const stageCards = stageOrder.map((name) => {
+    const stageGrid = _perfEl("div", "perf-stage-grid");
+    stageOrder.forEach((name) => {
       const s = stages[name];
       if (s == null) {
-        if (name !== "rewrite") return "";
-        return `
-          <div class="perf-stage is-empty">
-            <div class="perf-stage-name">${stageLabels[name]}</div>
-            <div class="perf-stage-latency">Skipped</div>
-            <div class="perf-stage-meta">${_escHtml(audit.adjustOutcome || "No rewrite needed")}</div>
-          </div>`;
+        if (name !== "rewrite") return;
+        const empty = _perfEl("div", "perf-stage is-empty");
+        empty.appendChild(_perfEl("div", "perf-stage-name", stageLabels[name]));
+        empty.appendChild(_perfEl("div", "perf-stage-latency", "Skipped"));
+        empty.appendChild(_perfEl("div", "perf-stage-meta", audit.adjustOutcome || "No rewrite needed"));
+        stageGrid.appendChild(empty);
+        return;
       }
       const meta = [];
       const mem = _fmtMem(s.memPeakKb);
@@ -2861,55 +2874,56 @@
         if (s.succeeded === false) meta.push("failed");
       }
       if (name === "rewrite" && audit.adjustOutcome) meta.push(audit.adjustOutcome);
-      return `
-        <div class="perf-stage">
-          <div class="perf-stage-name">${stageLabels[name]}</div>
-          <div class="perf-stage-latency">${_escHtml(_fmtLatency(s.durationMs))}</div>
-          <div class="perf-stage-meta">Latency${meta.length ? " · " + _escHtml(meta.join(" · ")) : ""}</div>
-        </div>`;
-    }).join("");
+      const card = _perfEl("div", "perf-stage");
+      card.appendChild(_perfEl("div", "perf-stage-name", stageLabels[name]));
+      card.appendChild(_perfEl("div", "perf-stage-latency", _fmtLatency(s.durationMs)));
+      card.appendChild(_perfEl(
+        "div",
+        "perf-stage-meta",
+        `Latency${meta.length ? " · " + meta.join(" · ") : ""}`
+      ));
+      stageGrid.appendChild(card);
+    });
+
+    const rewriteValue = audit.rewriteApplied
+      ? (audit.adjustDetail || "applied")
+      : (audit.adjustOutcome && audit.adjustOutcome !== "already in band" ? "no safe change" : "not needed");
+    const summary = _perfEl("div", "perf-summary");
+    summary.appendChild(_perfChip("Expected", audit.expectedLevel ?? "—"));
+    summary.appendChild(_perfChip("Initial", audit.initialLevel ?? "—"));
+    summary.appendChild(_perfChip("Final", audit.trueLevel ?? "—"));
+    summary.appendChild(_perfChip("Rewrite", rewriteValue, audit.rewriteApplied ? "ok" : ""));
+    summary.appendChild(_perfChip(
+      "Total latency",
+      audit.totalDurationMs != null ? _fmtLatency(audit.totalDurationMs) : "—"
+    ));
+    summary.appendChild(_perfChip(
+      "Total CPU",
+      audit.totalCpuMs != null ? _fmtLatency(audit.totalCpuMs) : "—"
+    ));
 
     const cov = audit.coverageDetail || {};
     const vocab = cov.vocab || {};
     const phon = cov.phonics || {};
-    const coverageHtml = `
-      <div class="perf-coverage-grid">
-        ${_coverageCard(
-          "Missing vocabulary",
-          audit.vocabMissRate,
-          vocab.expected,
-          vocab.missedFirstDraft,
-          vocab.missedAfterRewrite,
-          "No focus vocabulary on this run"
-        )}
-        ${_coverageCard(
-          "Missing phonics",
-          audit.phonicsMissRate,
-          phon.expected,
-          phon.missedFirstDraft,
-          phon.missedAfterRewrite,
-          "No focus phonics on this run"
-        )}
-      </div>`;
+    const coverageGrid = _perfEl("div", "perf-coverage-grid");
+    coverageGrid.appendChild(_coverageCard(
+      "Missing vocabulary",
+      audit.vocabMissRate,
+      vocab.expected,
+      vocab.missedFirstDraft,
+      vocab.missedAfterRewrite,
+      "No focus vocabulary on this run"
+    ));
+    coverageGrid.appendChild(_coverageCard(
+      "Missing phonics",
+      audit.phonicsMissRate,
+      phon.expected,
+      phon.missedFirstDraft,
+      phon.missedAfterRewrite,
+      "No focus phonics on this run"
+    ));
 
-    const totalLatency = audit.totalDurationMs != null
-      ? _fmtLatency(audit.totalDurationMs)
-      : "—";
-    const totalCpu = audit.totalCpuMs != null
-      ? _fmtLatency(audit.totalCpuMs)
-      : "—";
-    body.innerHTML = `
-      <div class="perf-stage-grid">${stageCards}</div>
-      <div class="perf-summary">
-        <span class="perf-chip">Expected <strong>${_escHtml(audit.expectedLevel ?? "—")}</strong></span>
-        <span class="perf-chip">Initial <strong>${_escHtml(audit.initialLevel ?? "—")}</strong></span>
-        <span class="perf-chip">Final <strong>${_escHtml(audit.trueLevel ?? "—")}</strong></span>
-        <span class="perf-chip ${audit.rewriteApplied ? "ok" : ""}">Rewrite <strong>${audit.rewriteApplied ? _escHtml(audit.adjustDetail || "applied") : (audit.adjustOutcome && audit.adjustOutcome !== "already in band" ? "no safe change" : "not needed")}</strong></span>
-        <span class="perf-chip">Total latency <strong>${_escHtml(totalLatency)}</strong></span>
-        <span class="perf-chip">Total CPU <strong>${_escHtml(totalCpu)}</strong></span>
-      </div>
-      ${coverageHtml}`;
-
+    body.append(stageGrid, summary, coverageGrid);
     panel.hidden = false;
   }
 
@@ -3322,23 +3336,33 @@
     setEditableText(document.getElementById("review-story"), content.story || "");
     const box = document.getElementById("review-questions");
     const entries = questionEntries(content.questions || {});
-    box.innerHTML = entries.map(([number, text]) => `
-      <div class="ws-question">
-        <div class="ws-question-line">
-          <span class="ws-question-number">${number}.</span>
-          <span
-            id="review-q${number}"
-            class="ws-question-text"
-            contenteditable="true"
-            role="textbox"
-            data-question-number="${number}"
-            data-testid="review-q${number}"
-            aria-label="Question ${number}"
-          >${_escHtml(text || "")}</span>
-        </div>
-        <div class="ws-answer-line" aria-hidden="true"></div>
-      </div>
-    `).join("");
+    box.replaceChildren();
+    entries.forEach(([number, text]) => {
+      const wrap = document.createElement("div");
+      wrap.className = "ws-question";
+      const line = document.createElement("div");
+      line.className = "ws-question-line";
+      const num = document.createElement("span");
+      num.className = "ws-question-number";
+      num.textContent = `${number}.`;
+      const question = document.createElement("span");
+      question.id = `review-q${number}`;
+      question.className = "ws-question-text";
+      question.contentEditable = "true";
+      question.setAttribute("role", "textbox");
+      question.dataset.questionNumber = String(number);
+      question.dataset.testid = `review-q${number}`;
+      question.setAttribute("aria-label", `Question ${number}`);
+      question.textContent = text || "";
+      line.appendChild(num);
+      line.appendChild(question);
+      const answer = document.createElement("div");
+      answer.className = "ws-answer-line";
+      answer.setAttribute("aria-hidden", "true");
+      wrap.appendChild(line);
+      wrap.appendChild(answer);
+      box.appendChild(wrap);
+    });
   }
 
   async function updatePdf(regenerateImage) {

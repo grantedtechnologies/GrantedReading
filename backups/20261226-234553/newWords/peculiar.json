@@ -1,0 +1,25 @@
+{
+  "id": "peculiar",
+  "lemma": "peculiar",
+  "content": "peculiar",
+  "pos": [
+    "X",
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-23T06:16:30.238672+00:00",
+  "last_seen": "2026-12-23T06:17:05.796455+00:00",
+  "examples": [
+    "test sentence",
+    "The students commenced a thorough investigation of the peculiar phenomenon."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8DAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8DAAAAAAAAAA==/",
+  "_etag": "\"3f0010e1-0000-0800-0000-6b2b67610000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798006625
+}

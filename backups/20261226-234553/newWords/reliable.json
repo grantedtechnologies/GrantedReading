@@ -1,0 +1,23 @@
+{
+  "id": "reliable",
+  "lemma": "reliable",
+  "content": "reliable",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:57.553572+00:00",
+  "last_seen": "2026-12-27T05:17:51.517289+00:00",
+  "examples": [
+    "The car, a reliable old sedan, had carried them through winding roads and quiet towns, but now, in the middle of nowhere, it sputtered to a stop."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s99AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s99AAAAAAAAAA==/",
+  "_etag": "\"450007e2-0000-0800-0000-6b309f7f0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348671
+}

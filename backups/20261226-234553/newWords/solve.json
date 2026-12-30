@@ -1,0 +1,23 @@
+{
+  "id": "solve",
+  "lemma": "solve",
+  "content": "solve",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:30.772407+00:00",
+  "last_seen": "2026-12-27T05:03:30.772407+00:00",
+  "examples": [
+    "Despite the blow, they adapted quickly, using the moment to showcase their problem-solving skills."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9EAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9EAQAAAAAAAA==/",
+  "_etag": "\"4500f4e0-0000-0800-0000-6b309c220000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347810
+}

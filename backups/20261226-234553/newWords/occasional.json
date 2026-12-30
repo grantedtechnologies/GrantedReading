@@ -1,0 +1,23 @@
+{
+  "id": "occasional",
+  "lemma": "occasional",
+  "content": "occasional",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:04.766429+00:00",
+  "last_seen": "2026-12-27T05:17:42.593521+00:00",
+  "examples": [
+    "Time seemed to stretch as they waited, the silence broken only by the wind and the occasional rustle of leaves."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+rAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+rAAAAAAAAAA==/",
+  "_etag": "\"4500a4e1-0000-0800-0000-6b309f760000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348662
+}

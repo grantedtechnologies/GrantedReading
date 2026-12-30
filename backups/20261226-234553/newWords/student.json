@@ -1,0 +1,23 @@
+{
+  "id": "student",
+  "lemma": "student",
+  "content": "student",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:29.691884+00:00",
+  "last_seen": "2026-12-24T00:48:48.376154+00:00",
+  "examples": [
+    "Students attempted to locate tracks in the mud and examined each mark with care."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8KAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8KAAAAAAAAAA==/",
+  "_etag": "\"4000a1db-0000-0800-0000-6b2c6bf00000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798073328
+}

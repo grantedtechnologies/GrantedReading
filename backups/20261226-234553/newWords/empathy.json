@@ -1,0 +1,23 @@
+{
+  "id": "empathy",
+  "lemma": "empathy",
+  "content": "empathy",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:59.822802+00:00",
+  "last_seen": "2026-12-27T05:17:53.035422+00:00",
+  "examples": [
+    "This experience teaches responsibility, empathy, and the value of commitment."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+JAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+JAAAAAAAAAA==/",
+  "_etag": "\"45001ce2-0000-0800-0000-6b309f810000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348673
+}

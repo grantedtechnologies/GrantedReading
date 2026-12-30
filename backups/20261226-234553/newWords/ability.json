@@ -1,0 +1,23 @@
+{
+  "id": "ability",
+  "lemma": "ability",
+  "content": "ability",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:32.830481+00:00",
+  "last_seen": "2026-12-27T05:35:57.138681+00:00",
+  "examples": [
+    "The judges, impressed by their ability to recover, acknowledged the value of the experience."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9JAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9JAQAAAAAAAA==/",
+  "_etag": "\"450027ed-0000-0800-0000-6b30a3bd0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349757
+}

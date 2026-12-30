@@ -1,0 +1,23 @@
+{
+  "id": "critical",
+  "lemma": "critical",
+  "content": "critical",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:14.772418+00:00",
+  "last_seen": "2026-12-27T05:17:49.572103+00:00",
+  "examples": [
+    "There’s a unique energy that comes from contributing at a critical moment, whether it's an important pass, a defensive stop, or a final play that changes the outcome."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-wAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-wAAAAAAAAAA==/",
+  "_etag": "\"4500ebe1-0000-0800-0000-6b309f7d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348669
+}

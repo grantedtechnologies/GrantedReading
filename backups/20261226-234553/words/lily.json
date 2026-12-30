@@ -1,0 +1,25 @@
+{
+  "id": "lily",
+  "word": "lily",
+  "WordGrade": 10,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "lily.n.01",
+      "POS": "n",
+      "Definition": "any liliaceous plant of the genus Lilium having showy pendulous flowers",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmGAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmGAQAAAAAAAA==/",
+  "_etag": "\"1c00d47f-0000-0800-0000-6b308bfa0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343674
+}

@@ -1,0 +1,749 @@
+SWAP-ONLY CURRENT STATE REPORT
+==============================
+
+Substitution only. No sentence split, join, or full-passage grammar rewrite.
+Phrases were enabled. Complete Cosmos objects were reused; missing words were built at runtime.
+Runtime objects were not written back to Cosmos.
+Words with no synonyms, neighbors, or phrases are omitted.
+
+========================================================================
+batch4-1: Joining a new sports team mid-season
+========================================================================
+Start grade: 8.98
+Target grade: 7
+Before: grade 8.98  lexile 1153.9  mean_log_freq 1.908  mean sentence length 19.3  in_band=False
+After:  grade 8.84  lexile 1145.9  mean_log_freq 1.925  mean sentence length 19.3  in_band=False
+Grade change: -0.14
+
+BEFORE
+------
+Joining a new sports team mid-season can be a thrilling yet daunting experience. It requires a blend of confidence, adaptability, and a willingness to step outside one's comfort zone. The first few days may feel overwhelming as you try to catch up with the pace of the game and familiarize yourself with the team’s dynamics. You might find yourself watching from the sidelines, absorbing the rhythm of the play and the unspoken communication between teammates. However, every moment spent observing is a step toward integration. As the team begins to trust your presence, you’ll gradually find your place within the group. There’s a unique energy that comes from contributing at a critical moment, whether it's a crucial pass, a defensive stop, or a final play that changes the outcome. The challenge is not just in mastering the physical aspects of the sport, but in building relationships and earning respect. It's a test of resilience and determination, and those who embrace the opportunity often find themselves growing in ways they hadn’t anticipated. Ultimately, joining a team mid-season is not just about fitting in—it's about making an impact.
+
+AFTER
+-----
+Joining a new sports team mid-season can be a thrilling yet daunting experience. It requires a blend of confidence, adaptability, and a willingness to step outside one's comfort zone. The first few days may feel overwhelming as you try to catch up with the pace of the game and familiarize yourself with the team’s dynamics. You might find yourself watching from the sidelines, absorbing the rhythm of the play and the unspoken communication between teammates. However, every moment spent observing is a step toward integration. As the team begins to trust your presence, you’ll gradually find your place within the group. There’s a unique energy that comes from contributing at a critical moment, whether it's an important pass, a defensive stop, or a final play that changes the outcome. The challenge is not just in mastering the physical aspects of the sport, but in building relationships and earning respect. It's a test of resilience and purpose, and those who embrace the opportunity often find themselves growing in ways they hadn’t anticipated. Ultimately, joining a team mid-season is not just about fitting in—it's about making an impact.
+
+WORDS THAT WERE SWAPPED
+-----------------------
+- crucial -> important
+  definition: of extreme importance; vital to the resolution of a crisis
+  synonyms: important (grade 0)
+  neighbors: critical (grade 3), polar (grade 10), decisive (grade 11), pivotal (grade 12)
+  phrases: very important (grade 0)
+  source=synonym  pass=1  fit=-0.00983428955078125  impact=1.137713024644729  syn_grade=0  confidence=0.25897048201465156  provisional=False  full_fix=True
+- determination -> purpose
+  definition: the quality of being determined to do or achieve something; firmness of purpose
+  synonyms: purpose (grade 3)
+  source=synonym  pass=1  fit=-1.527402400970459  impact=0.6955946416311396  syn_grade=3  confidence=0.4458826338431121  provisional=False  full_fix=True
+
+WORDS THAT WERE NOT SWAPPED
+---------------------------
+- thrilling
+  definition: causing a surge of emotion or excitement
+  synonyms: electrifying (grade 12)
+  neighbors: exciting (grade 6)
+  reason: no_pos_sense
+  explanation: the table has this word, but no sense matches the part of speech used here
+- overwhelming
+  definition: so strong as to be irresistible
+  synonyms: overpowering (grade 12)
+  neighbors: irresistible (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- familiarize
+  definition: make familiar or conversant with
+  synonyms: acquaint (grade 12)
+  neighbors: inform (grade 9)
+  phrases: know about (grade 0)
+  reason: phrase_poor_fit
+  tried 'know about' (grade 0, fit -4.7207725048065186, source phrase)
+  tried 'inform' (grade 9, fit -6.421005487442017, source neighbor)
+- unspoken
+  definition: expressed without speech; ; ; - Emily Dickinson; ; ; - Thomas Wolfe
+  synonyms: mute (grade 12), wordless (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- teammates
+  definition: a fellow member of a team
+  synonyms: mate (grade 6)
+  reason: poor_fit
+  explanation: easier synonyms existed, but none passed MIN_FIT / MIN_IMPACT in this sentence
+  tried 'mates' (grade 6, fit -3.8837454319000244, source synonym)
+- observing
+  definition: watch attentively
+  neighbors: watch (grade 0)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- integration
+  definition: the action of incorporating a racial or religious group into a community
+  synonyms: integrating (grade 12), desegregation (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- resilience
+  definition: the physical property of a material that can return to its original shape or position after deformation that does not exceed its elastic limit
+  synonyms: resiliency (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- embrace
+  definition: take up the cause, ideology, practice, method, of someone and use it as one's own
+  synonyms: adopt (grade 8), espouse (grade 12)
+  neighbors: accept (grade 3)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- anticipated
+  definition: regard something as probable or likely
+  synonyms: expect (grade 2)
+  neighbors: judge (grade 2), evaluate (grade 10)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+
+========================================================================
+batch4-2: A science fair project that goes wrong
+========================================================================
+Start grade: 8.80
+Target grade: 7
+Before: grade 8.8  lexile 1143.8  mean_log_freq 1.816  mean sentence length 18.0  in_band=False
+After:  grade 8.33  lexile 1116.2  mean_log_freq 1.871  mean sentence length 18.0  in_band=False
+Grade change: -0.47
+
+BEFORE
+------
+At the height of the science fair, a seemingly simple experiment spiraled into chaos. The project, designed to test how different materials affect the speed of a rolling object, had been meticulously planned. But on the day of the demonstration, the chosen material—plastic tubing—unexpectedly collapsed under the weight of the object, sending it tumbling across the table. The audience, once engaged, grew restless as the team scrambled to salvage the situation. A backup plan had been prepared, but it involved a second object that had not been tested, leading to further confusion. The team’s confidence wavered as they tried to explain the mishap, their once-clear hypothesis now clouded by uncertainty. Despite the setback, they adapted quickly, using the moment to showcase their problem-solving skills. The experiment, though flawed, became a lesson in resilience. The judges, impressed by their ability to recover, acknowledged the value of the experience. What began as a potential failure turned into a demonstration of ingenuity, proving that even when things go wrong, there’s always an opportunity to learn and grow.
+
+AFTER
+-----
+At the height of the science fair, an apparently simple experiment turned into chaos. The project, designed to test how different materials affect the speed of a rolling object, had been meticulously planned. But on the day of the presentation, the chosen material—plastic tubing—unexpectedly collapsed under the weight of the object, sending it tumbling across the table. The audience, once engaged, grew restless as the team scrambled to save the situation. A backup plan had been prepared, but it involved a second object that had not been tested, leading to further confusion. The team’s confidence wavered as they tried to explain the mishap, their once-clear hypothesis now clouded by uncertainty. Despite the blow, they changed quickly, using the moment to showcase their problem-solving skills. The experiment, though flawed, became a lesson in resilience. The judges, impressed by their ability to recover, acknowledged the value of the experience. What began as a potential failure turned into a demonstration of ingenuity, proving that even when things go wrong, there’s always an opportunity to learn and grow.
+
+WORDS THAT WERE SWAPPED
+-----------------------
+- salvage -> save
+  definition: save from ruin, destruction, or harm
+  synonyms: save (grade 1), relieve (grade 11), salve (grade 12)
+  neighbors: rescue (grade 6), deliver (grade 6)
+  source=synonym  pass=1  fit=-0.9451618194580078  impact=1.405027473920664  syn_grade=1  confidence=0.25465659649101424  provisional=False  full_fix=True
+- adapted -> changed
+  definition: make fit for, or change to suit a new purpose
+  synonyms: accommodate (grade 10)
+  neighbors: change (grade 0), vary (grade 8), alter (grade 9)
+  source=neighbor  pass=1  fit=0.08249855041503906  impact=1.3429221569921581  syn_grade=0  confidence=0.07402205704421097  provisional=False  full_fix=True
+- spiraled -> turned
+  definition: to wind or move in a spiral course
+  synonyms: coil (grade 12)
+  neighbors: turn (grade 0)
+  source=neighbor  pass=1  fit=0.7806005477905273  impact=1.186010324387649  syn_grade=0  confidence=0.18820435445106265  provisional=False  full_fix=True
+- setback -> blow
+  definition: an unfortunate happening that hinders or impedes; something that is thwarting or frustrating
+  synonyms: blow (grade 5), reverse (grade 7), reversal (grade 12)
+  source=synonym  pass=1  fit=-1.1391425132751465  impact=1.0772264288751838  syn_grade=5  confidence=1.0  provisional=False  full_fix=True
+- seemingly -> apparently
+  definition: from appearances alone; ; ; -Thomas Hardy
+  synonyms: apparently (grade 4), ostensibly (grade 12)
+  source=synonym  pass=1  fit=-1.7344588041305542  impact=0.6733191211486  syn_grade=4  confidence=1.0  provisional=False  full_fix=True
+- demonstration -> presentation
+  definition: a show or display; the act of presenting something to sight or view
+  synonyms: presentation (grade 7)
+  source=synonym  pass=1  fit=0.8571457862854004  impact=0.23350376034113451  syn_grade=7  confidence=0.14107315001518078  provisional=False  full_fix=True
+
+WORDS THAT WERE NOT SWAPPED
+---------------------------
+- chaos
+  definition: a state of extreme confusion and disorder
+  synonyms: pandemonium (grade 12), bedlam (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- restless
+  definition: worried and uneasy
+  synonyms: unsatisfied (grade 12)
+  neighbors: discontented (grade 12), discontent (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- scrambled
+  definition: an unceremonious and disorganized struggle
+  synonyms: scuffle (grade 12)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- involved
+  definition: connect closely and often incriminatingly
+  synonyms: affect (grade 5), regard (grade 7)
+  neighbors: touch (grade 3), concern (grade 5), refer (grade 6), relate (grade 8), pertain (grade 12)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- wavered
+  definition: be unsure or weak
+  synonyms: falter (grade 12)
+  neighbors: hesitate (grade 11), waffle (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- flawed
+  definition: having a blemish or flaw
+  neighbors: imperfect (grade 12)
+  phrases: not perfect (grade 0), not good (grade 0)
+  reason: phrase_poor_fit
+  tried 'not perfect' (grade 0, fit -3.4307124614715576, source phrase)
+  tried 'not good' (grade 0, fit -3.3966658115386963, source phrase)
+- resilience
+  definition: the physical property of a material that can return to its original shape or position after deformation that does not exceed its elastic limit
+  synonyms: resiliency (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- impressed
+  definition: impress positively
+  neighbors: move (grade 0), affect (grade 5), strike (grade 5)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- recover
+  definition: get or find back; recover the use of
+  synonyms: find (grade 0), retrieve (grade 12), regain (grade 12)
+  neighbors: get (grade 0), acquire (grade 9)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- acknowledged
+  definition: declare to be true or admit the existence or reality or truth of
+  synonyms: admit (grade 5)
+  neighbors: hold (grade 1), declare (grade 9)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- demonstration
+  definition: a show or display; the act of presenting something to sight or view
+  synonyms: presentation (grade 7)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- ingenuity
+  definition: the power of creative imagination
+  synonyms: inventiveness (grade 12), cleverness (grade 12)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+
+========================================================================
+batch4-3: Taking care of a neighbor's pet for a week
+========================================================================
+Start grade: 8.89
+Target grade: 7
+Before: grade 8.76  lexile 1141.1  mean_log_freq 2.024  mean sentence length 20.33  in_band=False
+After:  grade 8.76  lexile 1141.1  mean_log_freq 2.024  mean sentence length 20.33  in_band=False
+Grade change: +0.00
+
+BEFORE
+------
+Taking care of a neighbor's pet for a week is a responsibility that demands both patience and care. When you step into the role of a temporary caregiver, you're not just looking after an animal—you're becoming part of their daily routine. Each morning, you’ll wake up early to prepare meals, ensure the space is clean, and check for any signs of discomfort or illness. The pet may be used to their usual schedule, so it's important to maintain consistency to avoid stress. While some days might feel routine, others could bring unexpected challenges, like a sudden change in behavior or an emergency that requires quick action. You’ll need to stay observant and responsive, adjusting your approach as needed. Beyond the practical tasks, there’s also the emotional aspect—building trust, offering comfort, and ensuring the pet feels secure in your care. This experience teaches responsibility, empathy, and the value of commitment. It’s not just about feeding and walking the animal; it’s about showing them that they are valued and cared for, even when their usual family is away.
+
+AFTER
+-----
+Taking care of a neighbor's pet for a week is a responsibility that demands both patience and care. When you step into the role of a temporary caregiver, you're not just looking after an animal—you're becoming part of their daily routine. Each morning, you’ll wake up early to prepare meals, ensure the space is clean, and check for any signs of discomfort or illness. The pet may be used to their usual schedule, so it's important to maintain consistency to avoid stress. While some days might feel routine, others could bring unexpected challenges, like a sudden change in behavior or an emergency that requires quick action. You’ll need to stay observant and responsive, adjusting your approach as needed. Beyond the practical tasks, there’s also the emotional aspect—building trust, offering comfort, and ensuring the pet feels secure in your care. This experience teaches responsibility, empathy, and the value of commitment. It’s not just about feeding and walking the animal; it’s about showing them that they are valued and cared for, even when their usual family is away.
+
+WORDS THAT WERE SWAPPED
+-----------------------
+  (none)
+
+WORDS THAT WERE NOT SWAPPED
+---------------------------
+- patience
+  definition: good-natured tolerance of delay or incompetence
+  synonyms: forbearance (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- unexpected
+  definition: not expected or anticipated
+  neighbors: upset (grade 5), unanticipated (grade 12), unforeseen (grade 12), unannounced (grade 12)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- observant
+  definition: paying close attention especially to details
+  neighbors: attentive (grade 12)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- responsive
+  definition: readily reacting or replying to people or events or stimuli; showing emotion
+  neighbors: answering (grade 1), respondent (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- adjusting
+  definition: alter or regulate so as to achieve accuracy or conform to a standard
+  synonyms: set (grade 0), correct (grade 4)
+  neighbors: change (grade 0), alter (grade 9), modify (grade 11)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- sudden
+  definition: happening without warning or in a short space of time
+  neighbors: sharp (grade 6), explosive (grade 10), choppy (grade 12), jerky (grade 12), emergent (grade 12), abrupt (grade 12)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- teaches
+  definition: impart skills or knowledge to
+  synonyms: learn (grade 1), instruct (grade 12)
+  neighbors: inform (grade 9)
+  reason: poor_fit
+  explanation: easier synonyms existed, but none passed MIN_FIT / MIN_IMPACT in this sentence
+  tried 'learns' (grade 1, fit -2.652735710144043, source synonym)
+
+========================================================================
+batch4-4: A family road trip with a car breakdown
+========================================================================
+Start grade: 8.37
+Target grade: 6
+Before: grade 8.29  lexile 1114.0  mean_log_freq 1.963  mean sentence length 19.0  in_band=False
+After:  grade 8.29  lexile 1114.0  mean_log_freq 1.963  mean sentence length 19.0  in_band=False
+Grade change: +0.00
+
+BEFORE
+------
+The family had been driving for hours, the sun dipping low in the sky, casting long shadows across the highway. The car, a reliable old sedan, had carried them through winding roads and quiet towns, but now, in the middle of nowhere, it sputtered to a stop. A sudden noise echoed from beneath the hood, followed by a sharp hiss of steam. The engine, once steady and strong, now lay silent, as if it had simply given up. The rest of the family gathered around, their voices a mix of concern and frustration. They had no cell service, no maps, and no idea how far they were from the nearest town. Time seemed to stretch as they waited, the silence broken only by the wind and the occasional rustle of leaves. Eventually, a distant light appeared on the horizon—a small gas station, a lifeline in the vastness of the desert. The moment felt like a turning point, a reminder that even in the most unexpected places, help can find you.
+
+AFTER
+-----
+The family had been driving for hours, the sun dipping low in the sky, casting long shadows across the highway. The car, a reliable old sedan, had carried them through winding roads and quiet towns, but now, in the middle of nowhere, it sputtered to a stop. A sudden noise echoed from beneath the hood, followed by a sharp hiss of steam. The engine, once steady and strong, now lay silent, as if it had simply given up. The rest of the family gathered around, their voices a mix of concern and frustration. They had no cell service, no maps, and no idea how far they were from the nearest town. Time seemed to stretch as they waited, the silence broken only by the wind and the occasional rustle of leaves. Eventually, a distant light appeared on the horizon—a small gas station, a lifeline in the vastness of the desert. The moment felt like a turning point, a reminder that even in the most unexpected places, help can find you.
+
+WORDS THAT WERE SWAPPED
+-----------------------
+  (none)
+
+WORDS THAT WERE NOT SWAPPED
+---------------------------
+- dipping
+  definition: appear to move downward
+  synonyms: sink (grade 8)
+  neighbors: decline (grade 7)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- reliable
+  definition: worthy of reliance or trust
+  synonyms: dependable (grade 12)
+  neighbors: sure (grade 0), tried (grade 0), certain (grade 1), tested (grade 1)
+  reason: gray_zone_not_repaired
+  explanation: fit was in the gray zone, but grammar repair did not change the sentence
+  tried 'sure' (grade 0, fit -1.8200139999389648, source neighbor)
+  tried 'tried' (grade 0, fit -5.887558937072754, source neighbor)
+  tried 'certain' (grade 1, fit -2.318486213684082, source neighbor)
+  tried 'tested' (grade 1, fit -5.752626419067383, source neighbor)
+- sudden
+  definition: happening without warning or in a short space of time
+  neighbors: sharp (grade 6), explosive (grade 10), choppy (grade 12), jerky (grade 12), emergent (grade 12), abrupt (grade 12)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- echoed
+  definition: ring or echo with sound
+  synonyms: repeat (grade 6)
+  neighbors: utter (grade 11), emit (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- hood
+  definition: protective covering consisting of a metal part that covers the engine
+  synonyms: bonnet (grade 12), cowl (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- hiss
+  definition: a fricative sound (especially as an expression of disapproval)
+  synonyms: hissing (grade 12), fizzle (grade 12)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- steady
+  definition: a person loved by another person
+  synonyms: sweetheart (grade 12), sweetie (grade 12)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- gathered
+  definition: collect in one place
+  synonyms: meet (grade 0), assemble (grade 12)
+  neighbors: interact (grade 9)
+  phrases: get together (grade 0), meet up (grade 0)
+  reason: poor_fit
+  explanation: easier synonyms existed, but none passed MIN_FIT / MIN_IMPACT in this sentence
+  tried 'met' (grade 0, fit -10.754302978515625, source synonym)
+- frustration
+  definition: the feeling that accompanies an experience of being thwarted in attaining your goals
+  synonyms: defeat (grade 6)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- occasional
+  definition: occurring from time to time
+  neighbors: infrequent (grade 12)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- rustle
+  definition: a light noise, like the noise of silk clothing or leaves blowing in the wind
+  synonyms: rustling (grade 12), whisper (grade 12), whispering (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- distant
+  definition: separated in space or coming from or going to a distance
+  neighbors: deep (grade 2), extreme (grade 5), yonder (grade 12), yon (grade 12)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- horizon
+  definition: the line at which the sky and Earth appear to meet
+  synonyms: skyline (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- vastness
+  definition: unusual largeness in size or extent or number
+  synonyms: greatness (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- unexpected
+  definition: not expected or anticipated
+  neighbors: upset (grade 5), unanticipated (grade 12), unforeseen (grade 12), unannounced (grade 12)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- sun
+  definition: the rays of the sun
+  synonyms: sunshine (grade 9), sunlight (grade 11)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- reliable
+  definition: worthy of reliance or trust
+  synonyms: dependable (grade 12)
+  neighbors: sure (grade 0), tried (grade 0), certain (grade 1), tested (grade 1)
+  reason: accepted_but_not_applied_band_reached_or_would_overshoot
+  explanation: this candidate passed the swap checks, but it was not applied because the passage was already in band or the next swap would overshoot
+  tried 'sure' (grade 0, fit -1.8200139999389648, source neighbor)
+  tried 'tried' (grade 0, fit -5.887558937072754, source neighbor)
+  tried 'certain' (grade 1, fit -2.318486213684082, source neighbor)
+  tried 'tested' (grade 1, fit -5.752626419067383, source neighbor)
+
+========================================================================
+batch4-5: Learning to cook a family recipe
+========================================================================
+Start grade: 9.46
+Target grade: 7
+Before: grade 9.34  lexile 1172.7  mean_log_freq 1.997  mean sentence length 20.75  in_band=False
+After:  grade 9.12  lexile 1161.3  mean_log_freq 2.02  mean sentence length 20.75  in_band=False
+Grade change: -0.22
+
+BEFORE
+------
+Learning to cook a family recipe is more than just following steps—it's about connecting with heritage, tradition, and personal history. Each ingredient carries a story, and each movement in the kitchen echoes memories passed down through generations. The process of preparing a dish that has been cooked for decades can feel both familiar and new, like stepping into a time capsule of flavors and emotions. There is a quiet satisfaction in mastering a recipe that once felt elusive, and a deep sense of pride in being able to share it with others. The kitchen becomes a space where time slows down, allowing for reflection and appreciation. It’s not just about the final dish, but the journey of learning, adapting, and honoring the past. As you chop, stir, and simmer, you’re not just cooking—you’re preserving a legacy. The act of learning to cook a family recipe is a celebration of culture, identity, and the enduring power of food to bring people together.
+
+AFTER
+-----
+Learning to cook a family recipe is more than just following steps—it's about connecting with heritage, tradition, and personal history. Each ingredient carries a story, and each movement in the kitchen echoes memories passed down through generations. The process of preparing a dish that has been cooked for decades can feel both familiar and new, like stepping into a time capsule of flavors and emotions. There is a quiet satisfaction in mastering a formula that once felt elusive, and a deep sense of pride in being able to share it with others. The kitchen becomes a space where time slows down, allowing for reflection and appreciation. It’s not just about the final bag, but the journey of learning, adapting, and honoring the past. As you chop, stir, and simmer, you’re not just cooking—you’re keeping a legacy. The act of learning to cook a family recipe is a celebration of culture, identity, and the enduring power of food to bring people together.
+
+WORDS THAT WERE SWAPPED
+-----------------------
+- preserving -> keeping
+  definition: keep or maintain in unaltered condition; cause to remain or last
+  synonyms: continue (grade 1), uphold (grade 12)
+  neighbors: keep (grade 0), hold (grade 1), maintain (grade 5)
+  source=neighbor  pass=1  fit=1.9739913940429688  impact=1.443381533789963  syn_grade=0  confidence=0.09481307446300632  provisional=False  full_fix=True
+- dish -> bag
+  definition: an activity that you like or at which you are superior
+  synonyms: bag (grade 4)
+  source=synonym  pass=1  fit=-0.10309791564941406  impact=0.5617390939231675  syn_grade=4  confidence=0.14547149677940696  provisional=False  full_fix=True
+- recipe -> formula
+  definition: directions for making something
+  synonyms: formula (grade 6)
+  source=synonym  pass=1  fit=-1.127641201019287  impact=0.21011034634511216  syn_grade=6  confidence=1.0  provisional=False  full_fix=True
+
+WORDS THAT WERE NOT SWAPPED
+---------------------------
+- recipe
+  definition: directions for making something
+  synonyms: formula (grade 6)
+  reason: poor_fit
+  explanation: easier synonyms existed, but none passed MIN_FIT / MIN_IMPACT in this sentence
+  tried 'formula' (grade 6, fit -8.29808521270752, source synonym)
+- echoes
+  definition: the repetition of a sound resulting from reflection of the sound waves
+  synonyms: reverberation (grade 12), replication (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- flavors
+  definition: the taste experience when a savoury condiment is taken into the mouth
+  synonyms: relish (grade 12), flavour (grade 12), savor (grade 12), savour (grade 12), smack (grade 12), nip (grade 12), tang (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- reflection
+  definition: a calm, lengthy, intent consideration
+  synonyms: contemplation (grade 12), musing (grade 12), thoughtfulness (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- appreciation
+  definition: understanding of the nature or meaning or quality or magnitude of something
+  synonyms: hold (grade 1), grasp (grade 10)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- adapting
+  definition: make fit for, or change to suit a new purpose
+  synonyms: accommodate (grade 10)
+  neighbors: change (grade 0), vary (grade 8), alter (grade 9)
+  reason: gray_zone_not_repaired
+  explanation: fit was in the gray zone, but grammar repair did not change the sentence
+  tried 'changing' (grade 0, fit -0.6375131607055664, source neighbor)
+- chop
+  definition: cut into pieces
+  neighbors: cut (grade 0)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- stir
+  definition: mix or add by stirring
+  neighbors: work (grade 0)
+  phrases: mix in (grade 4)
+  reason: gray_zone_not_repaired
+  explanation: fit was in the gray zone, but grammar repair did not change the sentence
+  tried 'mix in' (grade 4, fit -2.1990346908569336, source phrase)
+  tried 'work' (grade 0, fit -3.009190559387207, source neighbor)
+- enduring
+  definition: continue to exist
+  synonyms: run (grade 0), prevail (grade 12), persist (grade 12)
+  neighbors: continue (grade 1)
+  reason: gray_zone_not_repaired
+  explanation: fit was in the gray zone, but grammar repair did not change the sentence
+  tried 'running' (grade 0, fit -6.249859809875488, source synonym)
+  tried 'continuing' (grade 1, fit -1.456899642944336, source neighbor)
+- adapting
+  definition: adapt or conform oneself to new or different conditions
+  synonyms: adjust (grade 9), conform (grade 12)
+  neighbors: change (grade 0)
+  reason: accepted_but_not_applied_band_reached_or_would_overshoot
+  explanation: this candidate passed the swap checks, but it was not applied because the passage was already in band or the next swap would overshoot
+  tried 'adjusting' (grade 9, fit -0.15291166305541992, source synonym)
+  tried 'changing' (grade 0, fit -0.36724328994750977, source neighbor)
+- stir
+  definition: mix or add by stirring
+  neighbors: work (grade 0)
+  phrases: mix in (grade 4)
+  reason: accepted_but_not_applied_band_reached_or_would_overshoot
+  explanation: this candidate passed the swap checks, but it was not applied because the passage was already in band or the next swap would overshoot
+  tried 'mix in' (grade 4, fit -2.089341163635254, source phrase)
+  tried 'work' (grade 0, fit -2.5800790786743164, source neighbor)
+- enduring
+  definition: continue to exist
+  synonyms: run (grade 0), prevail (grade 12), persist (grade 12)
+  neighbors: continue (grade 1)
+  reason: accepted_but_not_applied_band_reached_or_would_overshoot
+  explanation: this candidate passed the swap checks, but it was not applied because the passage was already in band or the next swap would overshoot
+  tried 'running' (grade 0, fit -6.249859809875488, source synonym)
+  tried 'continuing' (grade 1, fit -1.456899642944336, source neighbor)
+
+========================================================================
+business_register: Hard control: commercial negotiation register
+========================================================================
+Start grade: 10.98
+Target grade: 9
+Before: grade 10.94  lexile 1256.3  mean_log_freq 1.114  mean sentence length 12.57  in_band=False
+After:  grade 9.72  lexile 1192.8  mean_log_freq 1.243  mean sentence length 12.57  in_band=False
+Grade change: -1.22
+
+BEFORE
+------
+The protracted negotiation finally concluded after extensive confidential correspondence between both institutional counterparties. Executives characterized the eventual outcome as a deliberate attempt to negotiate favorable terms. Analysts nonetheless remained skeptical about the underlying motive behind this unprecedented contractual concession. The revised agreement establishes an elaborate framework for adjudicating subsequent commercial disputes expeditiously. Compliance officers must scrutinize the requisite quarterly documentation with considerable professional diligence. Persistently inadequate disclosure could precipitate onerous regulatory penalties and enduring reputational detriment. Prevailing commercial imperatives increasingly dictate the fundamental architecture of contemporary corporate arrangements.
+
+AFTER
+-----
+The protracted talks finally concluded after extensive confidential correspondence between both institutional counterparties. Executives characterized the eventual outcome as a deliberate attempt to negotiate favorable terms. Analysts nonetheless remained skeptical about the underlying motivation behind this unprecedented contractual concession. The revised agreement establishes an elaborate framework for resolving subsequent commercial disputes efficiently. Compliance officers must scrutinize the required quarterly documentation with considerable professional diligence. Persistently inadequate disclosure could precipitate taxing regulatory penalties and enduring reputational hurt. Prevailing commercial imperatives increasingly dictate the fundamental architecture of contemporary corporate arrangements.
+
+WORDS THAT WERE SWAPPED
+-----------------------
+- onerous -> taxing
+  definition: not easily borne; wearing
+  synonyms: taxing (grade 1), burdensome (grade 12)
+  neighbors: heavy (grade 2)
+  source=synonym  pass=1  fit=-1.1841821670532227  impact=1.8800893309222633  syn_grade=1  confidence=1.0  provisional=False  full_fix=True
+- requisite -> required
+  definition: necessary for relief or supply
+  synonyms: needed (grade 0), required (grade 2), needful (grade 12)
+  neighbors: necessary (grade 3)
+  source=synonym  pass=1  fit=4.8806562423706055  impact=1.5875553024443825  syn_grade=2  confidence=1.0  provisional=False  full_fix=True
+- negotiation -> talks
+  definition: a discussion intended to produce an agreement
+  synonyms: talks (grade 0), dialogue (grade 8)
+  source=synonym  pass=1  fit=-0.36878299713134766  impact=1.5746486018500074  syn_grade=0  confidence=0.4293575454185435  provisional=False  full_fix=True
+- detriment -> hurt
+  definition: a damage or loss
+  synonyms: hurt (grade 3)
+  source=synonym  pass=1  fit=-0.6540602048238116  impact=1.4947268000926868  syn_grade=3  confidence=1.0  provisional=False  full_fix=True
+- adjudicating -> resolving
+  definition: bring to an end; settle conclusively
+  synonyms: decide (grade 4), settle (grade 7), resolve (grade 9)
+  neighbors: end (grade 0), terminate (grade 12)
+  phrases: settle dispute (grade 8)
+  source=synonym  pass=1  fit=7.541525155305862  impact=1.0886570869544225  syn_grade=9  confidence=0.3369343979959619  provisional=False  full_fix=True
+- expeditiously -> efficiently
+  definition: with efficiency; in an efficient manner
+  synonyms: efficiently (grade 11)
+  source=synonym  pass=1  fit=4.540339469909668  impact=0.7385795091170444  syn_grade=11  confidence=1.0  provisional=False  full_fix=False
+- motive -> motivation
+  definition: the psychological feature that arouses an organism to action toward a desired goal; the reason for the action; that which gives purpose and direction to behavior
+  synonyms: need (grade 0), motivation (grade 8)
+  source=synonym  pass=1  fit=1.1477279663085938  impact=0.2582934379061451  syn_grade=8  confidence=0.3668154380984028  provisional=False  full_fix=True
+
+WORDS THAT WERE NOT SWAPPED
+---------------------------
+- concluded
+  definition: decide by reasoning; draw or come to a conclusion
+  synonyms: reason (grade 0)
+  neighbors: think (grade 0)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- confidential
+  definition: entrusted with private information and the confidence of another
+  neighbors: private (grade 1)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- characterized
+  definition: describe or portray the character or the qualities or peculiarities of
+  synonyms: qualify (grade 8), characterise (grade 12)
+  neighbors: remember (grade 0)
+  reason: poor_fit
+  explanation: easier synonyms existed, but none passed MIN_FIT / MIN_IMPACT in this sentence
+  tried 'qualified' (grade 8, fit -6.481168985366821, source synonym)
+  tried 'remembered' (grade 0, fit -6.683460474014282, source neighbor)
+- eventual
+  definition: expected to follow in the indefinite future from causes already operating
+  neighbors: ultimate (grade 6)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- deliberate
+  definition: think about carefully; weigh
+  synonyms: consider (grade 2), debate (grade 5), moot (grade 12)
+  neighbors: discuss (grade 5)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- negotiate
+  definition: discuss the terms of an arrangement
+  neighbors: discuss (grade 5)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- favorable
+  definition: encouraging or approving or pleasing
+  synonyms: favourable (grade 12)
+  neighbors: approving (grade 9), affirmative (grade 12), indulgent (grade 12)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- skeptical
+  definition: denying or questioning the tenets of especially a religion
+  synonyms: sceptical (grade 12)
+  neighbors: incredulous (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- underlying
+  definition: be or form the base for
+  neighbors: be (grade 0)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- unprecedented
+  definition: having no precedent; novel
+  neighbors: new (grade 0)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- concession
+  definition: the act of conceding or yielding
+  synonyms: yielding (grade 9), conceding (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- revised
+  definition: revise or reorganize, especially for the purpose of updating and improving
+  neighbors: reorganize (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- scrutinize
+  definition: to look at critically or searchingly, or in minute detail
+  neighbors: see (grade 0), examine (grade 8)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- documentation
+  definition: confirmation that some fact or statement is true through the use of documentary evidence
+  synonyms: certification (grade 10), corroboration (grade 12)
+  reason: too_few_sentences
+  explanation: this sense does not have enough example sentences to swap
+- inadequate
+  definition: lacking the requisite qualities or resources to meet a task
+  synonyms: unequal (grade 12)
+  neighbors: wanting (grade 0), lacking (grade 3), understaffed (grade 12), incapable (grade 12), incompetent (grade 12), deficient (grade 12)
+  phrases: not enough (grade 0), not good (grade 0)
+  reason: gray_zone_not_repaired
+  explanation: fit was in the gray zone, but grammar repair did not change the sentence
+  tried 'not enough' (grade 0, fit -3.668614387512207, source phrase)
+  tried 'not good' (grade 0, fit -3.947927474975586, source phrase)
+  tried 'wanting' (grade 0, fit -7.397314548492432, source neighbor)
+  tried 'lacking' (grade 3, fit -2.7483320236206055, source neighbor)
+- disclosure
+  definition: the speech act of making something evident
+  synonyms: revealing (grade 7), revelation (grade 10)
+  reason: poor_fit
+  explanation: easier synonyms existed, but none passed MIN_FIT / MIN_IMPACT in this sentence
+  tried 'revealing' (grade 7, fit -9.359452724456787, source synonym)
+- precipitate
+  definition: bring about abruptly
+  neighbors: effect (grade 2)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- enduring
+  definition: continue to exist
+  synonyms: suffer (grade 6)
+  neighbors: experience (grade 0), see (grade 0)
+  reason: no_easier_synonym
+  explanation: the chosen sense has no synonym easier than this word's own grade
+- Prevailing
+  definition: be larger in number, quantity, power, status or importance
+  synonyms: rule (grade 3), reign (grade 9), dominate (grade 11), predominate (grade 12)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- scrutinize
+  definition: to look at critically or searchingly, or in minute detail
+  neighbors: see (grade 0), examine (grade 8)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- inadequate
+  definition: lacking the requisite qualities or resources to meet a task
+  synonyms: unequal (grade 12)
+  neighbors: wanting (grade 0), lacking (grade 3), understaffed (grade 12), incapable (grade 12), incompetent (grade 12), deficient (grade 12)
+  phrases: not enough (grade 0), not good (grade 0)
+  reason: accepted_but_not_applied_band_reached_or_would_overshoot
+  explanation: this candidate passed the swap checks, but it was not applied because the passage was already in band or the next swap would overshoot
+  tried 'not enough' (grade 0, fit -3.513493061065674, source phrase)
+  tried 'not good' (grade 0, fit -4.287968158721924, source phrase)
+  tried 'wanting' (grade 0, fit -7.309319972991943, source neighbor)
+  tried 'lacking' (grade 3, fit -2.4907703399658203, source neighbor)
+
+========================================================================
+easy_primary: Easy control: primary narrative
+========================================================================
+Start grade: 1.06
+Target grade: 1
+Before: grade 1.02  lexile 364.2  mean_log_freq 2.33  mean sentence length 5.8  in_band=True
+After:  grade 1.02  lexile 364.2  mean_log_freq 2.33  mean sentence length 5.8  in_band=True
+Grade change: +0.00
+
+BEFORE
+------
+Mia has a red dog. The dog is named Sam. Sam likes to run in the park. Mia throws a ball for him. Sam runs fast and brings it back. They play until the sun goes down. Then Mia gives Sam some water. Sam drinks it all. He wags his tail at her. Mia laughs and pats his head. They walk home together. Sam sleeps by the door. Mia reads a book about dogs. She wants to teach Sam a new trick. Tomorrow they will try again.
+
+AFTER
+-----
+Mia has a red dog. The dog is named Sam. Sam likes to run in the park. Mia throws a ball for him. Sam runs fast and brings it back. They play until the sun goes down. Then Mia gives Sam some water. Sam drinks it all. He wags his tail at her. Mia laughs and pats his head. They walk home together. Sam sleeps by the door. Mia reads a book about dogs. She wants to teach Sam a new trick. Tomorrow they will try again.
+
+WORDS THAT WERE SWAPPED
+-----------------------
+  (none)
+
+WORDS THAT WERE NOT SWAPPED
+---------------------------
+- wags
+  definition: move from side to side
+  neighbors: jiggle (grade 12), wiggle (grade 12)
+  reason: no_synonyms
+  explanation: this sense has no synonyms or phrases
+- laughs
+  definition: the sound of laughing
+  synonyms: laughter (grade 9)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- pats
+  definition: hit lightly
+  synonyms: dab (grade 12)
+  neighbors: strike (grade 5)
+  reason: poor_fit
+  explanation: easier synonyms existed, but none passed MIN_FIT / MIN_IMPACT in this sentence
+  tried 'strikes' (grade 5, fit -5.323618412017822, source neighbor)
+- sleeps
+  definition: a natural and periodic state of rest during which consciousness of the world is suspended
+  synonyms: slumber (grade 12)
+  reason: low_confidence
+  explanation: the top meaning did not beat the runner-up by enough (MARGIN), so we refused to guess
+- teach
+  definition: impart skills or knowledge to
+  synonyms: learn (grade 1), instruct (grade 12)
+  neighbors: inform (grade 9)
+  reason: poor_fit
+  explanation: easier synonyms existed, but none passed MIN_FIT / MIN_IMPACT in this sentence
+  tried 'learn' (grade 1, fit -6.100966900587082, source synonym)

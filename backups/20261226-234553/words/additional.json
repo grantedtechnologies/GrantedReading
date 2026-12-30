@@ -1,0 +1,33 @@
+{
+  "id": "additional",
+  "word": "additional",
+  "WordGrade": 2,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "extra.s.03",
+      "POS": "s",
+      "Definition": "further or added",
+      "Synonyms": {
+        "2": [
+          "extra"
+        ]
+      },
+      "NeighborSynonyms": {
+        "12": [
+          "additive"
+        ]
+      },
+      "NumSentences": 0,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkeAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkeAAAAAAAAAA==/",
+  "_etag": "\"01001adf-0000-0800-0000-6b26fd580000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717336
+}

@@ -1,0 +1,23 @@
+{
+  "id": "afternoon",
+  "lemma": "afternoon",
+  "content": "afternoon",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:25.326848+00:00",
+  "last_seen": "2026-12-27T03:33:25.326848+00:00",
+  "examples": [
+    "But one rainy afternoon, everything went wrong."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8cAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8cAAAAAAAAAA==/",
+  "_etag": "\"450087cc-0000-0800-0000-6b3087050000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342405
+}

@@ -1,0 +1,29 @@
+{
+  "id": "camping",
+  "word": "camping",
+  "WordGrade": 4,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "camping.n.01",
+      "POS": "n",
+      "Definition": "the act of encamping and living in tents in a camp",
+      "Synonyms": {
+        "12": [
+          "encampment"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 13,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlfAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlfAQAAAAAAAA==/",
+  "_etag": "\"1c00847f-0000-0800-0000-6b308be40000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343652
+}

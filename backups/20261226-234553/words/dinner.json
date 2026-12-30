@@ -1,0 +1,36 @@
+{
+  "id": "dinner",
+  "word": "dinner",
+  "WordGrade": 4,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "dinner.n.01",
+      "POS": "n",
+      "Definition": "the main meal of the day served in the evening or at midday",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 20,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "dinner.n.02",
+      "POS": "n",
+      "Definition": "a party of people assembled to have dinner together",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 7,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmGAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmGAAAAAAAAAA==/",
+  "_etag": "\"01002ce0-0000-0800-0000-6b2758910000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797740689
+}

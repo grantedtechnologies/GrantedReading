@@ -1,0 +1,23 @@
+{
+  "id": "huge",
+  "lemma": "huge",
+  "content": "huge",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:44.399280+00:00",
+  "last_seen": "2026-12-27T03:33:44.399280+00:00",
+  "examples": [
+    "Mom had made a huge batch of her famous trail mix."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9bAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9bAAAAAAAAAA==/",
+  "_etag": "\"4500c9cc-0000-0800-0000-6b3087180000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342424
+}

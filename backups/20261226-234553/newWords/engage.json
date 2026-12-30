@@ -1,0 +1,23 @@
+{
+  "id": "engage",
+  "lemma": "engage",
+  "content": "engage",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:25.835911+00:00",
+  "last_seen": "2026-12-27T05:03:25.835911+00:00",
+  "examples": [
+    "The audience, once engaged, grew restless as the team scrambled to salvage the situation."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s81AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s81AQAAAAAAAA==/",
+  "_etag": "\"4500e3e0-0000-0800-0000-6b309c1e0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347806
+}

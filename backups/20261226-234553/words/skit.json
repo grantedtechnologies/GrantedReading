@@ -1,0 +1,25 @@
+{
+  "id": "skit",
+  "word": "skit",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "skit.n.01",
+      "POS": "n",
+      "Definition": "a short theatrical episode",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 2,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlJAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlJAAAAAAAAAA==/",
+  "_etag": "\"010046df-0000-0800-0000-6b2706c00000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797719744
+}

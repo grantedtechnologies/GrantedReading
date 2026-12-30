@@ -1,0 +1,23 @@
+{
+  "id": "tax",
+  "lemma": "tax",
+  "content": "tax",
+  "pos": [
+    "VERB"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:35:41.697369+00:00",
+  "last_seen": "2026-12-27T05:35:41.697369+00:00",
+  "examples": [
+    "Persistently inadequate disclosure could precipitate taxing regulatory penalties and enduring reputational hurt."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9iAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9iAQAAAAAAAA==/",
+  "_etag": "\"450009ed-0000-0800-0000-6b30a3ad0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349741
+}

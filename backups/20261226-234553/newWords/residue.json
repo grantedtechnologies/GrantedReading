@@ -1,0 +1,25 @@
+{
+  "id": "residue",
+  "lemma": "residue",
+  "content": "residue",
+  "pos": [
+    "X",
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-23T06:16:33.757547+00:00",
+  "last_seen": "2026-12-23T06:17:08.488642+00:00",
+  "examples": [
+    "test sentence",
+    "They utilized a sophisticated apparatus to scrutinize the residue."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8IAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8IAAAAAAAAAA==/",
+  "_etag": "\"3f0015e1-0000-0800-0000-6b2b67640000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798006628
+}

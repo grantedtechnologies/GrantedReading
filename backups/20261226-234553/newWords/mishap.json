@@ -1,0 +1,23 @@
+{
+  "id": "mishap",
+  "lemma": "mishap",
+  "content": "mishap",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:05.555363+00:00",
+  "last_seen": "2026-12-27T05:17:56.534380+00:00",
+  "examples": [
+    "The team’s confidence wavered as they tried to explain the mishap, their once-clear hypothesis now clouded by uncertainty."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+yAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+yAAAAAAAAAA==/",
+  "_etag": "\"450053e2-0000-0800-0000-6b309f840000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348676
+}

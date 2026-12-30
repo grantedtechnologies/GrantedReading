@@ -1,0 +1,25 @@
+{
+  "id": "soccer",
+  "word": "soccer",
+  "WordGrade": 6,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "soccer.n.01",
+      "POS": "n",
+      "Definition": "a football game in which two teams of 11 players try to kick or head a ball into the opponents' goal",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqlIAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqlIAAAAAAAAAA==/",
+  "_etag": "\"010045df-0000-0800-0000-6b2706c00000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797719744
+}

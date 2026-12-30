@@ -1,0 +1,23 @@
+{
+  "id": "material",
+  "lemma": "material",
+  "content": "material",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:17.411884+00:00",
+  "last_seen": "2026-12-27T05:35:45.316796+00:00",
+  "examples": [
+    "The project, designed to test how different materials affect the speed of a rolling object, had been meticulously planned."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8BAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8BAQAAAAAAAA==/",
+  "_etag": "\"450010ed-0000-0800-0000-6b30a3b10000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349745
+}

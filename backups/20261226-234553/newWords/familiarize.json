@@ -1,0 +1,23 @@
+{
+  "id": "familiarize",
+  "lemma": "familiarize",
+  "content": "familiarize",
+  "pos": [
+    "VERB"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:55.242912+00:00",
+  "last_seen": "2026-12-27T05:17:45.352109+00:00",
+  "examples": [
+    "The first few days may feel overwhelming as you try to catch up with the pace of the game and familiarize yourself with the team’s dynamics."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s90AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s90AAAAAAAAAA==/",
+  "_etag": "\"4500bee1-0000-0800-0000-6b309f790000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348665
+}

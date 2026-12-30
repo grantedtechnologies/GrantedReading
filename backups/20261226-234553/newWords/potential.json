@@ -1,0 +1,23 @@
+{
+  "id": "potential",
+  "lemma": "potential",
+  "content": "potential",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:34.630023+00:00",
+  "last_seen": "2026-12-27T05:35:58.775886+00:00",
+  "examples": [
+    "What began as a potential failure turned into a demonstration of ingenuity, proving that even when things go wrong, there’s always an opportunity to learn and grow."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9NAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9NAQAAAAAAAA==/",
+  "_etag": "\"450029ed-0000-0800-0000-6b30a3bf0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349759
+}

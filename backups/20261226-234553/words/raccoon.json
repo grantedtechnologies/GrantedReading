@@ -1,0 +1,36 @@
+{
+  "id": "raccoon",
+  "word": "raccoon",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "raccoon.n.01",
+      "POS": "n",
+      "Definition": "the fur of the North American racoon",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "raccoon.n.02",
+      "POS": "n",
+      "Definition": "an omnivorous nocturnal mammal native to North America and Central America",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 1,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqk6AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqk6AAAAAAAAAA==/",
+  "_etag": "\"010036df-0000-0800-0000-6b26fd5d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717341
+}

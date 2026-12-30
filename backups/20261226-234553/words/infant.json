@@ -1,0 +1,32 @@
+{
+  "id": "infant",
+  "word": "infant",
+  "WordGrade": 10,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "baby.n.01",
+      "POS": "n",
+      "Definition": "a very young child (birth to 1 year) who has not yet begun to walk or talk",
+      "Synonyms": {
+        "0": [
+          "baby"
+        ],
+        "9": [
+          "babe"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 0,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkJAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkJAAAAAAAAAA==/",
+  "_etag": "\"010005df-0000-0800-0000-6b26fd540000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717332
+}

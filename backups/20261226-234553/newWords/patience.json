@@ -1,0 +1,23 @@
+{
+  "id": "patience",
+  "lemma": "patience",
+  "content": "patience",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:54.275803+00:00",
+  "last_seen": "2026-12-27T05:17:48.692496+00:00",
+  "examples": [
+    "Taking care of a neighbor's pet for a week is a responsibility that demands both patience and care."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9xAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9xAAAAAAAAAA==/",
+  "_etag": "\"4500dee1-0000-0800-0000-6b309f7c0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348668
+}

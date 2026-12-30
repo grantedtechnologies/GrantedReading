@@ -1,0 +1,23 @@
+{
+  "id": "camping",
+  "lemma": "camping",
+  "content": "camping",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:28.915051+00:00",
+  "last_seen": "2026-12-27T03:33:28.915051+00:00",
+  "examples": [
+    "For weeks, the Miller family had been looking forward to their weekend camping trip."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8mAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8mAAAAAAAAAA==/",
+  "_etag": "\"450091cc-0000-0800-0000-6b3087090000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342409
+}

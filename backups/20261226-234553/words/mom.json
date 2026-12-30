@@ -1,0 +1,44 @@
+{
+  "id": "mom",
+  "word": "mom",
+  "WordGrade": 1,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "ma.n.01",
+      "POS": "n",
+      "Definition": "informal terms for a mother",
+      "Synonyms": {
+        "5": [
+          "ma"
+        ],
+        "7": [
+          "mum"
+        ],
+        "8": [
+          "mama"
+        ],
+        "11": [
+          "mommy"
+        ],
+        "12": [
+          "mamma",
+          "momma",
+          "mammy",
+          "mummy"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 20,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmkAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmkAAAAAAAAAA==/",
+  "_etag": "\"1c00e27f-0000-0800-0000-6b308bfd0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343677
+}

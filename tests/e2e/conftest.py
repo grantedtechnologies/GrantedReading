@@ -331,7 +331,7 @@ def base_url(e2e_env):
         os.getenv("RUNPOD_WEBHOOK_SECRET") or "e2e-runpod-webhook-secret",
     )
     # redis_client prefers REDIS_HOST over a localhost REDIS_URL — clear cloud
-    # leftovers so login sessions use local Redis (db 15).
+    # leftovers so quota / pending checkout use local Redis (db 15).
     env["REDIS_URL"] = os.getenv("REDIS_URL") or "redis://localhost:6379/15"
     for key in (
         "REDIS_HOST",

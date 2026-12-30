@@ -1,0 +1,61 @@
+{
+  "id": "realized",
+  "word": "realized",
+  "WordGrade": 5,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "accomplished.s.02",
+      "POS": "s",
+      "Definition": "successfully completed or brought to an end",
+      "Synonyms": {
+        "1": [
+          "completed"
+        ],
+        "9": [
+          "accomplished",
+          "realised"
+        ]
+      },
+      "NeighborSynonyms": {
+        "1": [
+          "complete"
+        ]
+      },
+      "NumSentences": 8,
+      "CanSwap": true,
+      "PhraseSynonyms": {
+        "0": [
+          {
+            "phrase": "done with",
+            "head": "done",
+            "transitive_ok": true
+          }
+        ],
+        "2": [
+          {
+            "phrase": "complete goal",
+            "head": "complete",
+            "transitive_ok": true
+          }
+        ],
+        "3": [
+          {
+            "phrase": "end mission",
+            "head": "end",
+            "transitive_ok": true
+          }
+        ]
+      },
+      "PhraseStatus": "built",
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmUAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmUAQAAAAAAAA==/",
+  "_etag": "\"1c00ff7f-0000-0800-0000-6b308c020000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343682
+}

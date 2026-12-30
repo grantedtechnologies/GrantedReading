@@ -15,7 +15,3 @@ rewritefeature/*.npy
 rewritefeature/*.npz
 rewritefeature/*.pdf
 .DS_Store
-
-# Synonym table builder: pre-merge backup only (sense_vectors.npy and
-# word_means.npz are tracked; synonyms.json VectorRow indexes into them).
-rebuild_table/*.premerge.npy

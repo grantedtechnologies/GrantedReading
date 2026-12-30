@@ -1,0 +1,31 @@
+{
+  "id": "rainy",
+  "word": "rainy",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "showery.s.01",
+      "POS": "s",
+      "Definition": "(of weather) wet by periods of rain",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "6": [
+          "wet"
+        ]
+      },
+      "NumSentences": 3,
+      "CanSwap": false,
+      "PhraseSynonyms": {},
+      "PhraseStatus": "built",
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqmTAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqmTAQAAAAAAAA==/",
+  "_etag": "\"1c00fb7f-0000-0800-0000-6b308c020000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798343682
+}

@@ -1,0 +1,23 @@
+{
+  "id": "flawed",
+  "lemma": "flawed",
+  "content": "flawed",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:09.116179+00:00",
+  "last_seen": "2026-12-27T05:35:40.509600+00:00",
+  "examples": [
+    "The experiment, though flawed, became a lesson in resilience."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-KAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-KAAAAAAAAAA==/",
+  "_etag": "\"450006ed-0000-0800-0000-6b30a3ac0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798349740
+}

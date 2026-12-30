@@ -115,11 +115,19 @@ def test_webhook_rejects_a_tampered_body(client):
 def test_checkout_refuses_a_teacher_who_is_already_pro(client, monkeypatch):
     import app as app_module
 
+    monkeypatch.setattr(app_module.db, "find_teacher_by_id", lambda teacher_id: {
+        "teacher_id": 3,
+        "email": "t@x.test",
+        "verified": 1,
+    })
     monkeypatch.setattr(app_module, "_verified_teacher", lambda: {"teacher_id": 3, "email": "t@x.test"})
     monkeypatch.setattr(billing, "is_paid_pro", lambda teacher_id: True)
     monkeypatch.setattr(
         billing, "create_checkout_session", lambda *a: pytest.fail("must not start a second subscription")
     )
+    from tests.conftest_auth import login_as
+
+    login_as(client, 3)
     response = client.post("/billing/create-checkout-session", json={})
     assert response.status_code == 409
 

@@ -1,0 +1,23 @@
+{
+  "id": "campfire",
+  "lemma": "campfire",
+  "content": "campfire",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:37.464822+00:00",
+  "last_seen": "2026-12-27T03:33:37.464822+00:00",
+  "examples": [
+    "She had been dreaming of roasting marshmallows by a campfire."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9FAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9FAAAAAAAAAA==/",
+  "_etag": "\"4500b1cc-0000-0800-0000-6b3087110000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342417
+}

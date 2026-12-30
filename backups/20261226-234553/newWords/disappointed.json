@@ -1,0 +1,23 @@
+{
+  "id": "disappointed",
+  "lemma": "disappointed",
+  "content": "disappointed",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:36.015195+00:00",
+  "last_seen": "2026-12-27T03:33:36.015195+00:00",
+  "examples": [
+    "Ellie, their youngest, was really disappointed."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8-AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8-AAAAAAAAAA==/",
+  "_etag": "\"4500abcc-0000-0800-0000-6b3087100000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342416
+}

@@ -1,0 +1,23 @@
+{
+  "id": "hood",
+  "lemma": "hood",
+  "content": "hood",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:58.308270+00:00",
+  "last_seen": "2026-12-27T05:17:52.150039+00:00",
+  "examples": [
+    "A sudden noise echoed from beneath the hood, followed by a sharp hiss of steam."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+BAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+BAAAAAAAAAA==/",
+  "_etag": "\"450010e2-0000-0800-0000-6b309f800000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348672
+}

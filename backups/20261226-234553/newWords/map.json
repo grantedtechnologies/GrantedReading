@@ -1,0 +1,24 @@
+{
+  "id": "map",
+  "lemma": "map",
+  "content": "map",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 4,
+  "status": "pending",
+  "first_seen": "2026-12-24T00:48:35.279668+00:00",
+  "last_seen": "2026-12-27T05:03:25.584882+00:00",
+  "examples": [
+    "After they obtained additional supplies, they used a map to discover the rest of the trail.",
+    "They had no cell service, no maps, and no idea how far they were from the nearest town."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8TAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8TAAAAAAAAAA==/",
+  "_etag": "\"4500e1e0-0000-0800-0000-6b309c1d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347805
+}

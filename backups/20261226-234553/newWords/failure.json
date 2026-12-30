@@ -1,0 +1,23 @@
+{
+  "id": "failure",
+  "lemma": "failure",
+  "content": "failure",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:35.389231+00:00",
+  "last_seen": "2026-12-27T05:03:35.389231+00:00",
+  "examples": [
+    "What began as a potential failure turned into a demonstration of ingenuity, proving that even when things go wrong, there’s always an opportunity to learn and grow."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9PAQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9PAQAAAAAAAA==/",
+  "_etag": "\"450000e1-0000-0800-0000-6b309c270000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798347815
+}

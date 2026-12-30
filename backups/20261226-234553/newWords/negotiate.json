@@ -1,0 +1,23 @@
+{
+  "id": "negotiate",
+  "lemma": "negotiate",
+  "content": "negotiate",
+  "pos": [
+    "VERB"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:07.162221+00:00",
+  "last_seen": "2026-12-27T05:17:45.840600+00:00",
+  "examples": [
+    "Executives characterized the eventual outcome as a deliberate attempt to negotiate favorable terms."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s++AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s++AAAAAAAAAA==/",
+  "_etag": "\"4500c3e1-0000-0800-0000-6b309f7a0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348666
+}

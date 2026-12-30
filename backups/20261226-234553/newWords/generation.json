@@ -1,0 +1,23 @@
+{
+  "id": "generation",
+  "lemma": "generation",
+  "content": "generation",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 2,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:16.149819+00:00",
+  "last_seen": "2026-12-27T05:17:52.837681+00:00",
+  "examples": [
+    "Each ingredient carries a story, and each movement in the kitchen echoes memories passed down through generations."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s-5AAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s-5AAAAAAAAAA==/",
+  "_etag": "\"45001be2-0000-0800-0000-6b309f810000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348673
+}

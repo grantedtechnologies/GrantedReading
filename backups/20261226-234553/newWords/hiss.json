@@ -1,0 +1,23 @@
+{
+  "id": "hiss",
+  "lemma": "hiss",
+  "content": "hiss",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:59.055195+00:00",
+  "last_seen": "2026-12-27T05:17:52.790720+00:00",
+  "examples": [
+    "A sudden noise echoed from beneath the hood, followed by a sharp hiss of steam."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+FAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+FAAAAAAAAAA==/",
+  "_etag": "\"450019e2-0000-0800-0000-6b309f800000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348672
+}

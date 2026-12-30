@@ -1,0 +1,23 @@
+{
+  "id": "rainy",
+  "lemma": "rainy",
+  "content": "rainy",
+  "pos": [
+    "ADJ"
+  ],
+  "count": 1,
+  "status": "pending",
+  "first_seen": "2026-12-27T03:33:24.552264+00:00",
+  "last_seen": "2026-12-27T03:33:24.552264+00:00",
+  "examples": [
+    "But one rainy afternoon, everything went wrong."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s8bAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s8bAAAAAAAAAA==/",
+  "_etag": "\"450086cc-0000-0800-0000-6b3087040000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798342404
+}

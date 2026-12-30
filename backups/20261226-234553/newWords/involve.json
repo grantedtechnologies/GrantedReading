@@ -1,0 +1,23 @@
+{
+  "id": "involve",
+  "lemma": "involve",
+  "content": "involve",
+  "pos": [
+    "VERB"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:03:03.289881+00:00",
+  "last_seen": "2026-12-27T05:17:54.684691+00:00",
+  "examples": [
+    "A backup plan had been prepared, but it involved a second object that had not been tested, leading to further confusion."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s+gAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s+gAAAAAAAAAA==/",
+  "_etag": "\"450033e2-0000-0800-0000-6b309f820000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348674
+}

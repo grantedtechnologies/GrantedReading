@@ -1,0 +1,31 @@
+{
+  "id": "resounding",
+  "word": "resounding",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "resonant.s.01",
+      "POS": "s",
+      "Definition": "characterized by resonance",
+      "Synonyms": {
+        "12": [
+          "resonant",
+          "resonating",
+          "reverberating"
+        ]
+      },
+      "NeighborSynonyms": {},
+      "NumSentences": 12,
+      "CanSwap": true,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqndAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqndAAAAAAAAAA==/",
+  "_etag": "\"0200d125-0000-0800-0000-6b2805fd0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797785085
+}

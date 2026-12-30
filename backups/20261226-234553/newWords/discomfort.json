@@ -1,0 +1,23 @@
+{
+  "id": "discomfort",
+  "lemma": "discomfort",
+  "content": "discomfort",
+  "pos": [
+    "NOUN"
+  ],
+  "count": 3,
+  "status": "pending",
+  "first_seen": "2026-12-27T05:02:55.153076+00:00",
+  "last_seen": "2026-12-27T05:17:49.310222+00:00",
+  "examples": [
+    "Each morning, you’ll wake up early to prepare meals, ensure the space is clean, and check for any signs of discomfort or illness."
+  ],
+  "reasons": [
+    "not_in_table"
+  ],
+  "_rid": "igw+APb31s9zAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+APb31s8=/docs/igw+APb31s9zAAAAAAAAAA==/",
+  "_etag": "\"4500e6e1-0000-0800-0000-6b309f7d0000\"",
+  "_attachments": "attachments/",
+  "_ts": 1798348669
+}

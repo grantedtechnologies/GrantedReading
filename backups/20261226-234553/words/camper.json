@@ -1,0 +1,36 @@
+{
+  "id": "camper",
+  "word": "camper",
+  "WordGrade": 12,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "camper.n.01",
+      "POS": "n",
+      "Definition": "someone living temporarily in a tent or lodge for recreation",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 0,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "camper.n.02",
+      "POS": "n",
+      "Definition": "a recreational vehicle equipped for camping out while traveling",
+      "Synonyms": {},
+      "NeighborSynonyms": {},
+      "NumSentences": 0,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqkbAAAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqkbAAAAAAAAAA==/",
+  "_etag": "\"010017df-0000-0800-0000-6b26fd570000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797717335
+}

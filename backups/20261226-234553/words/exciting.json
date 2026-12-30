@@ -1,0 +1,56 @@
+{
+  "id": "exciting",
+  "word": "exciting",
+  "WordGrade": 6,
+  "EmbeddingModel": "distilbert-base-uncased",
+  "WordMean": null,
+  "Senses": [
+    {
+      "VectorSource": null,
+      "Synset": "exciting.a.01",
+      "POS": "a",
+      "Definition": "creating or arousing excitement",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "4": [
+          "electric"
+        ],
+        "12": [
+          "electrifying",
+          "thrilling",
+          "exhilarating",
+          "heady",
+          "intoxicating",
+          "glamorous",
+          "breathless",
+          "breathtaking",
+          "tickling",
+          "tingling"
+        ]
+      },
+      "NumSentences": 12,
+      "CanSwap": false,
+      "Vector": null
+    },
+    {
+      "VectorSource": null,
+      "Synset": "exciting.s.01",
+      "POS": "s",
+      "Definition": "stimulating interest and discussion",
+      "Synonyms": {},
+      "NeighborSynonyms": {
+        "12": [
+          "stimulating"
+        ]
+      },
+      "NumSentences": 4,
+      "CanSwap": false,
+      "Vector": null
+    }
+  ],
+  "_rid": "igw+AJyqVqk0AQAAAAAAAA==",
+  "_self": "dbs/igw+AA==/colls/igw+AJyqVqk=/docs/igw+AJyqVqk0AQAAAAAAAA==/",
+  "_etag": "\"0300203e-0000-0800-0000-6b283a860000\"",
+  "_attachments": "attachments/",
+  "_ts": 1797798534
+}

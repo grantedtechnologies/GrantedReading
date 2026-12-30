@@ -1,4 +1,4 @@
-"""Helpers for Redis-backed auth in Flask tests."""
+"""Helpers for Flask signed-cookie auth in tests."""
 from __future__ import annotations
 
 import cache
@@ -15,12 +15,21 @@ def install_fake_redis(monkeypatch, fake_client):
 
 
 def login_as(client, teacher_id, *, email="t@x.test", name="Test Teacher"):
-    token = sessions.create_session(
-        int(teacher_id),
-        mysql_session_id="test-mysql-session",
-        user_agent="pytest",
-        teacher_email=email,
-        teacher_name=name,
-    )
-    client.set_cookie(sessions.COOKIE_NAME, token)
-    return token
+    """Put a Flask-Login user id in the signed session cookie."""
+    del email, name
+    with client.session_transaction() as sess:
+        sess["_user_id"] = str(int(teacher_id))
+        sess["_fresh"] = True
+        sess["mysql_session_id"] = "test-mysql-session"
+    try:
+        import app as app_module
+
+        idle = int(app_module.app.config["PERMANENT_SESSION_LIFETIME"].total_seconds())
+        cache.get_redis().set(
+            "session:test-mysql-session",
+            str(int(teacher_id)),
+            ex=idle,
+        )
+    except Exception:
+        pass
+    return str(int(teacher_id))
