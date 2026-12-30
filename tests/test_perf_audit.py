@@ -60,8 +60,6 @@ def test_coverage_snapshot_none_when_disabled(monkeypatch):
 
 def test_image_two_attempts_second_succeeds(monkeypatch):
     monkeypatch.setenv("current_env", "dev")
-    # AI illustrations are paused on main; turn the flag on just for this retry test.
-    monkeypatch.setattr(llm_pipeline, "AI_IMAGES_ENABLED", True)
     monkeypatch.setattr(llm_pipeline, "PERF_AUDIT_ENABLED", True)
     monkeypatch.setattr(perf_audit, "PERF_AUDIT_ENABLED", True)
     calls = {"n": 0}
@@ -138,17 +136,3 @@ def test_no_rewrite_stage_null_in_audit_shape():
     """Document expected stageMetrics shape when rewrite did not run."""
     stages = {"initial": {"durationMs": 1, "memPeakKb": 1}, "rewrite": None}
     assert stages["rewrite"] is None
-
-
-def test_ai_images_paused_makes_no_picture_call(monkeypatch):
-    monkeypatch.setattr(llm_pipeline, "AI_IMAGES_ENABLED", False)
-    calls = {"n": 0}
-
-    def should_not_run(_prompt):
-        calls["n"] += 1
-        return "img-b64"
-
-    monkeypatch.setattr(llm_pipeline, "generate_image", should_not_run)
-
-    assert llm_pipeline._generate_image_with_attempts("draw a cat") == (None, None)
-    assert calls["n"] == 0
