@@ -3157,19 +3157,22 @@
   }
 
   let warmupSent = false;
+  function sendWarmup() {
+    // Wake the image generator the first time the teacher picks a student.
+    // Fire-and-forget: ignore the response and never show errors.
+    if (warmupSent) return;
+    warmupSent = true;
+    fetch("/api/warmup", { method: "POST" }).catch(() => {});
+  }
+
   document.getElementById("class-select").addEventListener("change", (event) => {
     fillStudentOptions(event.target.value);
-    // Wake the image generator the first time the teacher picks a class.
-    // Fire-and-forget: ignore the response and never show errors.
-    if (!warmupSent && event.target.value) {
-      warmupSent = true;
-      fetch("/api/warmup", { method: "POST" }).catch(() => {});
-    }
   });
 
   document.getElementById("student-select").addEventListener("change", (event) => {
     const student = students.find((item) => String(item.student_id) === event.target.value);
     applyStudent(student || null);
+    if (event.target.value) sendWarmup();
   });
 
   async function loadRoster() {

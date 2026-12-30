@@ -1554,7 +1554,7 @@ def _claim_warmup_slot(teacher_id) -> bool:
 @app.route("/api/warmup", methods=["POST"])
 @login_required
 def api_warmup():
-    """Start a RunPod image worker early so the first real picture is faster.
+    """Start a RunPod image worker when a student is picked, before generate.
 
     Always 202 for signed-in users, even when throttled, so the page never
     has anything to handle.
